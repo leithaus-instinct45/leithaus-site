@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="dir-a">
-<div class="sky" aria-hidden="true"><div class="halo"></div><div class="spread"></div><div class="glow"></div><div class="sun"></div><div class="haze"></div><div class="floor"></div><div class="corner"></div><div class="dither"></div><div class="scrim"></div></div>
+<div class="sky" aria-hidden="true"><div class="halo"></div><div class="spread"></div><div class="glow"></div><div class="sun"></div><div class="haze"></div><div class="floor"></div><div class="corner"></div><div class="veil"></div><div class="dither"></div><div class="scrim"></div></div>
 <div class="page">
   <header>
     <svg class="logo" viewBox="0 0 986 266" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Leithaus"><title>Leithaus</title><path d="M123.709 0V77.1466C114.828 78.5718 106.428 82.1373 99.2334 87.5353C95.0407 90.6718 91.3063 94.3783 88.1383 98.5474V0H123.709Z" fill="#F6F0F0"/>
@@ -56,4 +56,16 @@
     <a href="mailto:hello@leithaus.business" dir="ltr">hello@leithaus.business</a>
   </footer>
 </div>
+<script>
+/* the opening veil is only there for the entrance: drop it when the move ends so the
+   resting frame is the plain approved rendering, with nothing left compositing on top */
+addEventListener('DOMContentLoaded',function(){
+  var veil=document.querySelector('.sky .veil');
+  if(!veil)return;
+  veil.addEventListener('animationend',function(e){
+    if(e.animationName==='reveal')return;
+    veil.style.display='none';
+  },{once:true});
+});
+</script>
 </body></html>

@@ -130,16 +130,33 @@ body{min-height:100vh;min-height:100svh;font-family:'Alexandria','IBM Plex Sans'
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .sky .scrim{
   background:linear-gradient(180deg, rgba(10,10,10,.34) 0%, rgba(10,10,10,.13) 11%, rgba(10,10,10,0) 24%)}
-/* ===== the rise: compositor-only. four promoted layers, translate + opacity, nothing else ===== */
+/* ===== the opening: dark first, then the light comes in from the bottom-left corner =====
+   learning library · batch 3 p9 (the twelve principles): slow in / slow out, staging (one
+   thing moves with intent, everything else holds), follow-through (the light leads, the
+   frame settles after it).
+   learning library · batch 3 p10 (duration and easing): entering motion uses the Emphasized
+   decelerate curve; the source calls that table a starting point, not a law, and says it is
+   for app UI, so the brand entrance keeps the curve's shape and runs longer than 400ms.
+   learning library · batch 3 p6 (visual hierarchy): the type is the fixed anchor; only the
+   light moves, so the reading order never changes while the page opens.
+   Mechanic: a night veil sits over the finished sky and recedes along the same diagonal the
+   gradient runs on - a soft edge, one direction, no centre, no blur, no glow. At rest the
+   veil is gone, so the frame it lands on is the approved frame, untouched. */
 .sky .sun,.sky .glow,.sky .floor,.sky .spread{will-change:transform,opacity;backface-visibility:hidden}
+.sky .veil{display:none;background:var(--night)}
 @media (prefers-reduced-motion:no-preference){
-  .sky .halo{animation:rise 7.4s cubic-bezier(.22,.61,.24,1) both}
-  .sky .glow{animation:rise2 7.4s .10s cubic-bezier(.22,.61,.24,1) both}
-  .sky .sun{animation:rise3 7.4s .20s cubic-bezier(.22,.61,.24,1) both}
+  .sky .veil{display:block;
+    -webkit-mask-image:linear-gradient(to top right,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 36%,#000 65%);
+    mask-image:linear-gradient(to top right,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 36%,#000 65%);
+    -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+    -webkit-mask-size:300% 300%;mask-size:300% 300%;
+    -webkit-mask-position:100% 0%;mask-position:100% 0%;
+    will-change:mask-position;
+    animation:reveal 4s cubic-bezier(.65,.02,.35,1) both}
 }
-@keyframes rise{from{transform:translate3d(0,11%,0);opacity:.46}to{transform:translate3d(0,0,0);opacity:1}}
-@keyframes rise2{from{transform:translate3d(0,9%,0);opacity:.30}to{transform:translate3d(0,0,0);opacity:1}}
-@keyframes rise3{from{transform:translate3d(0,7%,0);opacity:.22}to{transform:translate3d(0,0,0);opacity:1}}
+@keyframes reveal{
+  from{-webkit-mask-position:100% 0%;mask-position:100% 0%}
+  to{-webkit-mask-position:0% 100%;mask-position:0% 100%}}
 
 /* ===== page ===== */
 .page{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
@@ -204,3 +221,4 @@ body.dir-a .base a{border-bottom:0;border-top:1px solid rgba(246,240,240,.45);pa
   body.dir-a .type{grid-column:1/-1}
   .logo{width:128px}
 }
+
