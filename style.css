@@ -1,82 +1,151 @@
-:root{--night:#0A0A0A;--ember:#4A0607;--crimson:#9C1112;--flame:#FD361B;--sun:#FE9003;--snow:#FFF6EC;--mist:rgba(255,246,236,.62)}
+:root{--night:#0A0A0A;--ember:#4A0607;--crimson:#9C1112;--flame:#FD361B;--sun:#FE9003;--snow:#F6F0F0;--mist:rgba(246,240,240,.62)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--night);color:var(--snow);-webkit-text-size-adjust:100%}
 body{min-height:100vh;min-height:100svh;font-family:'Alexandria','IBM Plex Sans',system-ui,sans-serif;overflow-x:hidden;position:relative}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opacity:.10;mix-blend-mode:overlay;
- background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 
 /* ===== sky: a real sunrise — warm core just off-frame, light spilling in, night on the far side ===== */
 .sky{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--night)}
 .sky>div{position:absolute;inset:0}
-.sky .halo{inset:-6%;
-  background:radial-gradient(80% 68% at -5% 106%,
-    #FFC97F 0%, #FE9003 6%, #FE6017 16%, #FD361B 28%,
-    #C21518 41%, #7A0B0C 56%, #330506 72%, #0A0A0A 92%)}
-.sky .spread{inset:auto;left:-46%;bottom:-58%;width:150%;height:120%;border-radius:50%;
-  background:radial-gradient(circle at 50% 50%, rgba(255,196,132,.22) 0%, rgba(254,144,3,.13) 34%, rgba(253,54,27,.07) 58%, rgba(253,54,27,0) 78%);
-  filter:blur(50px)}
-.sky .sun{inset:auto;left:-165px;bottom:-215px;width:430px;height:430px;border-radius:50%;
-  background:radial-gradient(circle at 50% 50%,
-     rgba(255,250,242,.98) 0%, rgba(255,232,198,.9) 14%, rgba(255,196,132,.66) 32%,
-     rgba(254,150,20,.34) 52%, rgba(254,96,23,.10) 70%, rgba(254,96,23,0) 84%);
-  filter:blur(26px)}
-.sky .glow{inset:auto;left:-290px;bottom:-350px;width:720px;height:720px;border-radius:50%;
-  background:radial-gradient(circle at 50% 50%, rgba(255,190,120,.30) 0%, rgba(254,144,3,.20) 40%, rgba(254,96,23,.10) 62%, rgba(253,54,27,0) 80%);
-  filter:blur(40px)}
-.sky .haze{inset:auto;left:-16%;bottom:0;width:74%;height:52%;
-  background:radial-gradient(50% 50% at 40% 88%, rgba(254,144,3,.18) 0%, rgba(253,54,27,.09) 42%, transparent 74%);
-  filter:blur(60px)}
-.sky .floor{inset:auto 0 0 0;height:22%;
-  background:linear-gradient(0deg, rgba(255,206,150,.42) 0%, rgba(254,144,3,.20) 16%, rgba(253,54,27,.06) 44%, transparent 76%);
-  filter:blur(18px);
-  -webkit-mask-image:linear-gradient(to right, #000 0%, #000 30%, rgba(0,0,0,.38) 54%, rgba(0,0,0,.04) 78%, transparent 90%);
-  mask-image:linear-gradient(to right, #000 0%, #000 30%, rgba(0,0,0,.38) 54%, rgba(0,0,0,.04) 78%, transparent 90%)}
-.sky .corner{
-  background:
-    radial-gradient(58% 52% at 101% 101%, rgba(6,6,6,.97) 0%, rgba(6,6,6,.9) 30%, rgba(7,7,7,.62) 52%, rgba(8,8,8,.26) 70%, rgba(9,9,9,.06) 84%, transparent 94%),
-    linear-gradient(270deg, rgba(8,8,8,.46) 0%, rgba(8,8,8,.14) 20%, transparent 38%)}
-.sky .dither{opacity:.20;mix-blend-mode:soft-light;
+/* ===== sky: v1 palette, light anchored at the extreme bottom-left corner ===== */
+/* ===== sky: one diagonal ramp, warm at the bottom-left, night at the top-right ===== */
+/* stops sampled off the Leithaus logo post along its diagonal: #DD630E at the warm
+   corner through maroon and crimson to #090909. One direction, no radial centre,
+   no boundary; grain over the whole surface. */
+.sky .halo{inset:-14% -12%;
+  background:linear-gradient(to top right,
+    #DD630E 0.0%,
+    #DD620E 1.0%,
+    #DE600F 2.0%,
+    #DE5D11 3.0%,
+    #DF5B12 4.0%,
+    #DF5A12 5.0%,
+    #DF5813 6.0%,
+    #DE5414 7.0%,
+    #DE5015 8.0%,
+    #DE4F15 9.0%,
+    #DE4C15 10.0%,
+    #DE4816 11.0%,
+    #DE4516 12.0%,
+    #DE4316 13.0%,
+    #DE3E17 14.0%,
+    #DE3B17 15.0%,
+    #DD3917 16.0%,
+    #DC3517 17.0%,
+    #DA3117 18.0%,
+    #DA3017 19.0%,
+    #D52E17 20.0%,
+    #CF2A16 21.0%,
+    #CA2816 22.0%,
+    #C82716 23.0%,
+    #C12415 24.0%,
+    #B82114 25.0%,
+    #B52014 26.0%,
+    #B11E14 27.0%,
+    #A91B13 28.0%,
+    #A21812 29.0%,
+    #9F1712 30.0%,
+    #951411 31.0%,
+    #8A1010 32.0%,
+    #881010 33.0%,
+    #810F10 34.0%,
+    #790E0F 35.0%,
+    #750E0F 36.0%,
+    #730E0F 37.0%,
+    #6F0E0E 38.0%,
+    #6B0E0E 39.0%,
+    #690E0E 40.0%,
+    #640E0E 41.0%,
+    #5D0D0D 42.0%,
+    #580D0D 43.0%,
+    #550D0D 44.0%,
+    #4C0C0C 45.0%,
+    #460C0C 46.0%,
+    #430C0C 47.0%,
+    #3B0B0B 48.0%,
+    #340B0B 49.0%,
+    #320B0B 50.0%,
+    #2C0B0B 51.0%,
+    #230A0A 52.0%,
+    #1D0A0A 53.0%,
+    #1B0A0A 54.0%,
+    #140A0A 55.0%,
+    #0C0909 56.0%,
+    #090909 57.0%,
+    #090909 58.0%,
+    #090909 59.0%,
+    #090909 60.0%,
+    #090909 61.0%,
+    #090909 62.0%,
+    #090909 63.0%,
+    #090909 64.0%,
+    #090909 65.0%,
+    #090909 66.0%,
+    #090909 67.0%,
+    #090909 68.0%,
+    #090909 69.0%,
+    #090909 70.0%,
+    #090909 71.0%,
+    #090909 72.0%,
+    #090909 73.0%,
+    #090909 74.0%,
+    #090909 75.0%,
+    #090909 76.0%,
+    #090909 77.0%,
+    #090909 78.0%,
+    #090909 79.0%,
+    #090909 80.0%,
+    #090909 81.0%,
+    #090909 82.0%,
+    #090909 83.0%,
+    #090909 84.0%,
+    #090909 85.0%,
+    #090909 86.0%,
+    #090909 87.0%,
+    #090909 88.0%,
+    #090909 89.0%,
+    #090909 90.0%,
+    #090909 91.0%,
+    #090909 92.0%,
+    #090909 93.0%,
+    #090909 94.0%,
+    #090909 95.0%,
+    #090909 96.0%,
+    #090909 97.0%,
+    #090909 98.0%,
+    #090909 99.0%,
+    #090909 100.0%)}
+.sky .glow{inset:-14% -12%;
+  background:linear-gradient(to top right, rgba(255,196,120,.24) 0%, rgba(254,144,3,.12) 7%, rgba(253,54,27,.06) 16%, rgba(156,17,18,.02) 30%, rgba(10,10,10,0) 46%)}
+.sky .sun{inset:-14% -12%;
+  background:linear-gradient(to top right, rgba(255,214,150,.18) 0%, rgba(255,176,72,.09) 5%, rgba(254,96,23,.04) 12%, rgba(254,96,23,0) 24%)}
+.sky .spread{inset:0;
+  background:linear-gradient(180deg, rgba(10,10,10,.34) 0%, rgba(10,10,10,.12) 15%, rgba(10,10,10,0) 32%)}
+.sky .haze{inset:0;
+  background:linear-gradient(to top right, rgba(74,6,7,0) 26%, rgba(74,6,7,.08) 58%, rgba(60,6,7,.04) 82%, rgba(10,10,10,0) 100%)}
+.sky .floor{inset:auto 0 0 0;height:26%;
+  background:linear-gradient(0deg, rgba(254,144,3,.06) 0%, rgba(253,54,27,.03) 30%, rgba(156,17,18,0) 66%)}
+.sky .corner{inset:0;
+  background:linear-gradient(to top right, rgba(9,9,9,0) 52%, rgba(9,9,9,.34) 70%, rgba(9,9,9,.70) 88%, rgba(9,9,9,.90) 100%)}
+.sky .dither{opacity:.20;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .sky .scrim{
-  background:
-    radial-gradient(72% 86% at 80% 38%, rgba(10,10,10,.78) 0%, rgba(10,10,10,.46) 44%, rgba(10,10,10,.10) 70%, rgba(10,10,10,0) 86%),
-    linear-gradient(180deg, rgba(10,10,10,.72) 0%, rgba(10,10,10,.42) 22%, rgba(10,10,10,.12) 46%, rgba(10,10,10,0) 68%)}
-
-/* birds — depth: they sit inside the light, softened by distance */
-.flock{position:absolute;inset:0;pointer-events:none}
-.b{position:absolute;overflow:visible;fill:#170603}
-.b1{left:12.5%;bottom:31%;width:24px;opacity:.55;transform:rotate(-7deg);filter:blur(.4px)}
-.b2{left:19%;bottom:38%;width:19px;opacity:.46;transform:rotate(-13deg);filter:blur(.5px)}
-.b3{left:24.5%;bottom:29%;width:14px;opacity:.38;transform:rotate(-3deg);filter:blur(.7px)}
-.b4{left:29%;bottom:44%;width:16px;opacity:.32;transform:rotate(-17deg);filter:blur(.9px)}
-.b5{left:35%;bottom:36%;width:11px;opacity:.26;transform:rotate(-9deg);filter:blur(1px)}
-.b6{left:7%;bottom:22%;width:15px;opacity:.42;transform:rotate(-2deg);filter:blur(.6px)}
-.b7{left:40%;bottom:49%;width:9px;opacity:.2;transform:rotate(-20deg);filter:blur(1.2px)}
-
-/* ===== the rise: slow, staggered, the light spreading out of the corner ===== */
+  background:linear-gradient(180deg, rgba(10,10,10,.34) 0%, rgba(10,10,10,.13) 11%, rgba(10,10,10,0) 24%)}
+/* ===== the rise: compositor-only. four promoted layers, translate + opacity, nothing else ===== */
+.sky .sun,.sky .glow,.sky .floor,.sky .spread{will-change:transform,opacity;backface-visibility:hidden}
 @media (prefers-reduced-motion:no-preference){
-  .sky .sun{animation:riseSun 6s cubic-bezier(.16,.8,.2,1) both}
-  .sky .glow{animation:riseGlow 7.5s .2s cubic-bezier(.16,.8,.2,1) both,breathe 16s 8s ease-in-out infinite alternate}
-  .sky .spread{animation:spread 11s .1s cubic-bezier(.22,.7,.2,1) both}
-  .sky .floor{animation:riseFloor 8s .5s cubic-bezier(.16,.8,.2,1) both}
-  .sky .haze{animation:riseHaze 9s .8s cubic-bezier(.16,.8,.2,1) both}
-  .sky .halo{animation:warm 9s cubic-bezier(.16,.8,.2,1) both}
-  .flock{animation:drift 30s ease-in-out infinite alternate}
+  .sky .halo{animation:rise 7.4s cubic-bezier(.22,.61,.24,1) both}
+  .sky .glow{animation:rise2 7.4s .10s cubic-bezier(.22,.61,.24,1) both}
+  .sky .sun{animation:rise3 7.4s .20s cubic-bezier(.22,.61,.24,1) both}
 }
-@keyframes riseSun{from{transform:translateY(34%);opacity:.1}to{transform:none;opacity:1}}
-@keyframes riseGlow{from{transform:translateY(26%);opacity:.12}to{transform:none;opacity:1}}
-@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.035)}}
-@keyframes spread{from{transform:scale(.72);opacity:0}to{transform:scale(1.04);opacity:1}}
-@keyframes riseFloor{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
-@keyframes riseHaze{from{transform:translateY(10%);opacity:0}to{transform:none;opacity:1}}
-@keyframes warm{from{opacity:.62}to{opacity:1}}
-@keyframes drift{from{transform:translate(-9px,3px)}to{transform:translate(11px,-6px)}}
+@keyframes rise{from{transform:translate3d(0,11%,0);opacity:.46}to{transform:translate3d(0,0,0);opacity:1}}
+@keyframes rise2{from{transform:translate3d(0,9%,0);opacity:.30}to{transform:translate3d(0,0,0);opacity:1}}
+@keyframes rise3{from{transform:translate3d(0,7%,0);opacity:.22}to{transform:translate3d(0,0,0);opacity:1}}
 
 /* ===== page ===== */
 .page{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
  padding:max(28px,env(safe-area-inset-top)) clamp(24px,6vw,88px) max(28px,env(safe-area-inset-bottom))}
 header{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.02em;color:var(--mist)}
-.mark{font-family:'IBM Plex Sans',sans-serif;font-weight:400;letter-spacing:.38em;font-size:12px;color:var(--snow)}
+.logo{display:block;width:clamp(128px,16vw,208px);height:auto;flex:none}
 .soon i{font-style:normal;color:var(--flame);margin:0 .3em}
 .soon span{font-family:'IBM Plex Sans',sans-serif;font-weight:300}
 main{padding:clamp(40px,9vh,120px) 0 clamp(120px,26vh,260px)}
@@ -84,25 +153,54 @@ main{padding:clamp(40px,9vh,120px) 0 clamp(120px,26vh,260px)}
 .line{text-align:right;font-weight:300;font-size:clamp(26px,4.6vw,60px);line-height:1.18;margin-top:clamp(16px,3vh,36px);letter-spacing:-.01em;color:var(--snow)}
 .line em{font-style:normal;font-weight:500;background:linear-gradient(95deg,var(--sun),var(--flame) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
 footer{display:flex;justify-content:flex-start}
-footer a{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:clamp(15px,1.4vw,18px);letter-spacing:.02em;color:var(--snow);text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(255,246,236,.45);transition:border-color .3s,color .3s}
+footer a{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:clamp(15px,1.4vw,18px);letter-spacing:.02em;color:var(--snow);text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(246,240,240,.45);transition:border-color .3s,color .3s}
 footer a:hover,footer a:focus-visible{border-color:var(--sun);color:#fff;outline:none}
 
-@media (max-width:768px){
-  .sky .sun{left:-135px;bottom:-180px;width:420px;height:420px;filter:blur(12px)}
-  .sky .glow{left:-185px;bottom:-235px;width:560px;height:560px;filter:blur(30px)}
-  .sky .spread{left:-70%;bottom:-52%;width:200%;height:110%;filter:blur(34px)}
-  .sky .haze{left:-20%;width:100%;height:50%}
-  .sky .scrim{background:
-    radial-gradient(80% 64% at 64% 44%, rgba(10,10,10,.66) 0%, rgba(10,10,10,.38) 46%, rgba(10,10,10,.06) 74%, transparent 88%),
-    linear-gradient(180deg, rgba(10,10,10,.48) 0%, rgba(10,10,10,.22) 24%, rgba(10,10,10,.04) 50%, rgba(10,10,10,0) 70%)}
-  .sky .corner{background:
-    radial-gradient(70% 60% at 101% 101%, rgba(6,6,6,.95) 0%, rgba(6,6,6,.85) 30%, rgba(7,7,7,.55) 54%, rgba(8,8,8,.2) 74%, transparent 92%),
-    linear-gradient(270deg, rgba(8,8,8,.38) 0%, rgba(8,8,8,.10) 26%, transparent 52%)}
-  .b1{left:6%;bottom:30%;width:30px;opacity:.55}
-  .b2{left:22%;bottom:37%;width:22px;opacity:.46}
-  .b3{left:33%;bottom:28%;width:16px;opacity:.38}
-  .b4{left:47%;bottom:40%;width:18px;opacity:.3}
-  .b5{left:60%;bottom:33%;width:11px;opacity:.22}
-  .b6{left:4%;bottom:21%;width:15px;opacity:.38}
-  .b7{left:70%;bottom:44%;width:9px;opacity:.18}
+/* =====================================================================
+   TYPE SCALE — from the learning library
+   batch 2 (typography) p5: Arabic = 1.08 x Latin, titles lh 1.35,
+     body + small label lh 1.8, role ladder (main title / title-1 /
+     body / small label), small label Arabic 13 / Latin 12 at weight 500
+   batch 2 p6: Alexandria for Arabic headings, IBM Plex Sans for English,
+     one size ladder for both, tested side by side
+   batch 3 (grids) p6: margins wider than you imagine, one gutter
+     everywhere, everything on the grid
+   batch 8 m4 p4-5: name decisions, not values
+   ladder = 16px base, 1.25 steps: 16 - 20 - 25 - 31 - 39 - 49 - 61 - 76 - 95 - 119 - 149
+   ===================================================================== */
+:root{
+  --step10:clamp(64px,11.6vw,149px);          /* headline  = 16 x 1.25^10 */
+  --step6:calc(var(--step10) / 2.4414);        /* tagline   = 16 x 1.25^6  */
+  --body:16px;                                 /* email     = base        */
+  --label-ar:13px;                             /* eyebrow Arabic          */
+  --label-en:12px;                             /* eyebrow Latin (13/1.08) */
+  --margin:clamp(40px,8vw,112px);
+  --gutter:24px;
+}
+.name{font-size:var(--step10);line-height:1.35;letter-spacing:0;margin-right:-0.06em}
+.line{font-size:var(--step6);line-height:1.35}
+.soon{font-size:var(--label-ar);line-height:1.8;letter-spacing:0;font-weight:500}
+.soon span[dir="ltr"]{font-size:var(--label-en);letter-spacing:.02em}
+footer a{font-size:var(--body);line-height:1.8}
+
+/* ===== direction A · single axis on a 12-column grid ===== */
+body.dir-a .page{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);
+ grid-template-rows:auto 1fr auto;justify-content:normal;
+ padding-left:var(--margin);padding-right:var(--margin)}
+body.dir-a header,body.dir-a main,body.dir-a footer{grid-column:1/-1}
+body.dir-a .stage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);
+ align-items:center;padding:0}
+body.dir-a .type{grid-column:span 10;width:100%;text-align:right}
+body.dir-a .base{display:flex;justify-content:flex-start}
+body.dir-a .base a{border-bottom:0;border-top:1px solid rgba(246,240,240,.45);padding:14px 0 0}
+
+/* ===== phone · same ladder, three steps down; 6-column grid =====
+   batch 3 p6 (responsive): columns, gutters and margins change with
+   screen width; the breakpoint is where they change */
+@media (max-width:600px){
+  :root{--step10:76.29px;--step6:31.25px;--margin:32px;--gutter:16px}
+  body.dir-a .page{grid-template-columns:repeat(6,minmax(0,1fr))}
+  body.dir-a .stage{grid-template-columns:repeat(6,minmax(0,1fr))}
+  body.dir-a .type{grid-column:1/-1}
+  .logo{width:128px}
 }
