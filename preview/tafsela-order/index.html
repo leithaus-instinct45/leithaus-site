@@ -737,7 +737,7 @@
   function summaryLine(id){
     if (id==='gown') return [state.fabric, state.size].filter(function(x){return !!x;}).join(' · ');
     if (id==='who')  return [(state.pname||'').trim(), uniValue(), state.year ? ('دفعة '+state.year) : ''].filter(function(x){return !!x;}).join(' · ');
-    if (id==='add')  return addsCount() ? (addsCount() + ' إضافة') : '';
+    if (id==='add')  return addsCount() ? (ar(addsCount()) + ' إضافات') : '';
     if (id==='tier') return tierName();
     return '';
   }
