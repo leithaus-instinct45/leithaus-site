@@ -388,6 +388,20 @@
   .recap .rl{padding:10px 0;}
   .recap .rv{font-size:14.5px;}
   .sec-head h2{font-size:23px;}
+
+  .sizegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+  .sz{display:flex;flex-direction:column;gap:4px;align-items:center;background:rgba(255,250,227,.045);
+      border:1.5px solid rgba(255,250,227,.16);border-radius:14px;padding:9px 8px;}
+  .sz span{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.02em;}
+  .sz input{width:100%;text-align:center;font-family:inherit;font-size:17px;font-weight:800;color:var(--cream);
+      background:transparent;border:none;outline:none;padding:2px;}
+  .szsum{margin-top:11px;font-size:13px;font-weight:700;color:var(--sage);}
+  .field select{width:100%;font-family:inherit;font-size:15px;font-weight:600;color:var(--cream);
+      background:rgba(255,250,227,.05);border:1.5px solid rgba(255,250,227,.18);border-radius:14px;padding:12px 14px;
+      -webkit-appearance:none;appearance:none;}
+  .field select:focus{outline:none;border-color:var(--coral);}
+  .field input[type="date"]{color-scheme:dark;}
+  .row .v[data-empty]{color:rgba(255,250,227,.28);font-weight:600;}
 </style>
 </head>
 <body>
@@ -446,9 +460,6 @@
         </label>
         <label>رقم الواتساب
           <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx">
-        </label>
-        <label>عدد الطلاب التقريبي
-          <input id="fQty" type="text" inputmode="numeric" placeholder="مثال: ٣٠">
         </label>
       </div>
 
@@ -635,8 +646,11 @@
     "جامعة وادي النيل (مصر)"
   ];
 
-  var YEARS   = ['2026','2027','2028','2029','2030'];
-  var SIZES   = ['S','M','L','XL','2XL','3XL'];
+  var YEARS = ['2026','2027','2028','2029','2030'];
+  var AUD = ['دفعة','شلة','مؤسسة'];
+  var BATCH_CHIPS = ['أقل من 50','50–100','100–200','200–400','أكثر من 400'];
+  var SIZES = ['S','M','L','XL','2XL','3XL'];
+  var COLORS = ['أسود','كحلي','عنابي','زيتي','بيج','محتاج ترشيح'];
   var PRODUCTS = [
     {name:'هودي', img:'prod-hoodie.jpg', alt:'هودي تفصيلة بلونين مع طبعة دفعة',
      desc:'أتقله وأدفاه في التلاتة. بيتلبس الشتا كله، وبيفضل ملبوس بعد التخرج سنين.',
@@ -654,7 +668,14 @@
           {n:'قطن ممشط',   d:'أملس وأنعم من الجيرسي العادي، وبيصمد في الغسيل أكتر.'},
           {n:'مخلوط',      d:'قطن مع بوليستر: أقل تهوية، بس أقل كرمشة وأرخص في الدفعات الكبيرة.'}]}
   ];
-  var FABRIC_HINT = 'الخامة بتتحدد على حسب القطعة، وكل واحدة ليها فرق حقيقي في الدفا والتقفيلة.';
+  var EXEC = [
+    {n:'تطريز', d:'الخيط بيتطرز على القماش: بارز وبيتحمل الغسيل سنين، وأحسن للاسم واللوجو.'},
+    {n:'طباعة', d:'الحبر بيتطبع على القماش: بياخد تفاصيل وألوان أكتر، وأخف على القطعة.'}
+  ];
+  var DES_CONTENT = ['الاسم بس','لوجو الكلية','لوجو + اسم + سنة','شعار الدفعة','تصميم خاص'];
+  var DES_PLACE = ['صدر','ضهر','كم'];
+  var DES_NAMING = ['كل طالب اسمه','اسم واحد للكل'];
+  var GOVS = ['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','البحيرة','المنوفية','الغربية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','بني سويف','الفيوم','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
   var ADDS = [
     {id:'hoodie',   name:'هودي مطبوع',     note:'عليه اسم الكلية والسنة، وبيتلبس بعد التخرج', img:'add-hoodie.jpg'},
     {id:'keychain', name:'ميدالية بالصورة', note:'أكريليك بصورة الطالب واسمه',                 img:'add-keychain.jpg'},
@@ -668,15 +689,27 @@
     {id:'full',  name:'كامل',  desc:'+ بروبس التصوير والنضارة',      adds:['keychain','cert','props','shades']}
   ];
   var STAGES = [
-    {id:'product', label:'المنتج',   q:'المنتج: القطعة والمقاس',                hint:'اختار القطعة اللي دفعتكم محتاجاها. الصور دي من شغل تفصيلة الحقيقي.'},
-    {id:'who',     label:'التخصيص',  q:'التخصيص: الاسم والجامعة والكلية والسنة', hint:'اللي بتكتبه هنا هو اللي بيتطبع على القطعة.'},
-    {id:'add',     label:'الإضافات', q:'الإضافات',                               hint:'كل إضافة لوحدها، زوّد أو شيل براحتك.'},
-    {id:'tier',    label:'الباكدج',  q:'الباكدج',                                hint:'الباكدج بتجمع لك إضافات جاهزة، وبعدها تقدر تعدل براحتك.'},
-    {id:'confirm', label:'التأكيد',  q:'راجع الكيت',                             hint:'مراجعة سريعة قبل ما تبعت. الاسم والرقم تحت في الملخص.'}
+    {id:'who',      q:'الطلب لمين؟',                       hint:'عشان نظبط الكمية والتنفيذ على حجم الطلب.'},
+    {id:'school',   q:'الجامعة والكلية والسنة',            hint:'اللي بتكتبه هنا هو اللي بيتطبع على القطعة.'},
+    {id:'product',  q:'المنتج إيه؟',                       hint:'اختار القطعة اللي دفعتكم محتاجاها. الصور دي من شغل تفصيلة الحقيقي.'},
+    {id:'fabric',   q:'الخامة إيه؟',                       hint:'الخامة بتتحدد على حسب القطعة، وكل واحدة ليها فرق حقيقي في الدفا والتقفيلة.'},
+    {id:'exec',     q:'التنفيذ إيه؟',                      hint:'تطريز ولا طباعة — الفرق في الشكل وفي عمر القطعة.'},
+    {id:'design',   q:'الديزاين؟',                         hint:'إيه اللي بيتكتب، وفين مكانه، وباسم مين.'},
+    {id:'size',     q:'اللون والمقاسات',                   hint:'اللون واحد للدفعة، والمقاسات بتتوزع على عدد القطع.'},
+    {id:'add',      q:'الإضافات',                          hint:'كل إضافة لوحدها، زوّد أو شيل براحتك.'},
+    {id:'tier',     q:'الباكدج',                           hint:'الباكدج بتجمع لك إضافات جاهزة، وبعدها تقدر تعدل براحتك.'},
+    {id:'delivery', q:'التسليم',                           hint:'بنحجز التاريخ من بدري، وعينة قبل التنفيذ متاحة.'},
+    {id:'confirm',  q:'راجع الطلب',                        hint:'مراجعة سريعة قبل ما تبعت. الاسم والرقم تحت في الملخص.'}
   ];
 
-  var state = {product:null, fabric:null, size:null, pname:'', uni:null, uniOther:'', college:'', year:null,
-               adds:{}, tier:null, contact:'', phone:'', qty:''};
+  var state = {
+    aud:null, count:null, countNum:null,
+    uni:null, uniOther:'', college:'', year:null,
+    product:null, fabric:null, exec:null,
+    dcontent:null, dplace:null, dnaming:null,
+    color:null, sizes:{}, adds:{}, tier:null,
+    date:'', gov:'', contact:'', phone:''
+  };
   var openStep = 0;
 
   var stepsEl  = document.getElementById('steps');
@@ -692,7 +725,6 @@
   var persoV   = document.getElementById('persoV');
   var nameEl   = document.getElementById('fName');
   var phoneEl  = document.getElementById('fPhone');
-  var qtyEl    = document.getElementById('fQty');
   var uniSearchEl = null, uniListEl = null;
 
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
@@ -705,6 +737,9 @@
   }
   function addsList(){ return ADDS.filter(function(a){ return state.adds[a.id]; }); }
   function addsCount(){ return addsList().length; }
+  function sizeTotal(){ var t=0; for (var k in state.sizes){ t += (parseInt(state.sizes[k],10)||0); } return t; }
+  function sizeText(){ return SIZES.filter(function(s){ return (parseInt(state.sizes[s],10)||0) > 0; })
+      .map(function(s){ return s + ' ' + ar(state.sizes[s]); }).join(' · '); }
   function sameSet(a, b){
     if (a.length !== b.length) return false;
     for (var i=0;i<a.length;i++){ if (b.indexOf(a[i]) < 0) return false; }
@@ -718,12 +753,22 @@
     var cur = addsList().map(function(a){ return a.id; });
     return sameSet(cur, t.adds) ? t.name : 'مخصص';
   }
+  function countLabel(){
+    if (state.countNum) return ar(state.countNum) + ' قطعة';
+    return state.count || '';
+  }
   function done(id){
-    if (id==='product') return !!(state.product && state.fabric && state.size);
-    if (id==='who')     return !!(state.pname.trim() && uniValue() && state.year);
-    if (id==='add')     return addsCount() > 0;
-    if (id==='tier')    return !!state.tier;
-    if (id==='confirm') return !!(state.contact.trim() && digits(state.phone).length >= 9 && state.qty.trim());
+    if (id==='who')      return !!(state.aud && state.count);
+    if (id==='school')   return !!(uniValue() && state.year);
+    if (id==='product')  return !!state.product;
+    if (id==='fabric')   return !!state.fabric;
+    if (id==='exec')     return !!state.exec;
+    if (id==='design')   return !!(state.dcontent && state.dplace && state.dnaming);
+    if (id==='size')     return !!(state.color && sizeTotal() > 0);
+    if (id==='add')      return addsCount() > 0;
+    if (id==='tier')     return !!state.tier;
+    if (id==='delivery') return !!(state.date && state.gov);
+    if (id==='confirm')  return !!(state.contact.trim() && digits(state.phone).length >= 9);
     return false;
   }
   function filledCount(){ return STAGES.filter(function(s){ return done(s.id); }).length; }
@@ -733,49 +778,149 @@
       return '<button class="chip'+(cur===o?' on':'')+'" type="button" data-pick="'+field+'" data-v="'+esc(o)+'" aria-pressed="'+(cur===o)+'">'+esc(o)+'</button>';
     }).join('') + '</div>';
   }
+  function optList(field, opts, cur){
+    return '<div class="fab">' + opts.map(function(o){
+      var on = (cur === o.n);
+      return '<button class="fopt'+(on?' on':'')+'" type="button" data-pick="'+field+'" data-v="'+esc(o.n)+'" aria-pressed="'+on+'">'
+        + '<span class="fn">'+esc(o.n)+'</span><span class="fd">'+esc(o.d)+'</span></button>';
+    }).join('') + '</div>';
+  }
 
-  function whoFieldsHTML(){
+  function whoBody(){
+    var h = '<div class="grp"><span class="grp-l">الطلب لمين</span>' + chips('aud', AUD, state.aud) + '</div>';
+    if (state.aud === 'دفعة'){
+      h += '<div class="grp"><span class="grp-l">عدد القطع التقريبي</span>' + chips('count', BATCH_CHIPS, state.count) + '</div>';
+    } else if (state.aud === 'شلة' || state.aud === 'مؤسسة'){
+      var min = state.aud === 'شلة' ? '10' : '1';
+      h += '<div class="grp"><span class="grp-l">عدد القطع</span>'
+        + '<div class="field"><input id="countInput" type="text" inputmode="numeric" placeholder="'+(state.aud==='شلة'?'من ١٠ قطع وأكثر':'عدد القطع')+'" value="'+esc(state.countNum? ar(state.countNum):'')+'">'
+        + '<p class="mini">'+(state.aud==='شلة'?'أقل طلب للشلة ١٠ قطع.':'')+'</p></div></div>';
+    }
+    return h;
+  }
+
+  function schoolBody(){
     var otherOpen = (state.uni === 'أخرى');
-    return '<div class="who-fields">'
-      + '<div class="field">'
-      +   '<label for="pnameInput">اسم الطالب على القطعة <span class="opt">بيتطبع زي ما تكتبه</span></label>'
-      +   '<input id="pnameInput" type="text" autocomplete="off" placeholder="الاسم زي ما تحب يطلع" value="'+esc(state.pname)+'">'
-      + '</div>'
-      + '<div class="field">'
-      +   '<label for="collegeInput">الكلية <span class="opt">اختياري</span></label>'
-      +   '<input id="collegeInput" type="text" placeholder="مثال: كلية الألسن" value="'+esc(state.college)+'">'
-      + '</div>'
-      + '<div class="field">'
-      +   '<label for="uniSearch">الجامعة <span class="opt">لو مش موجودة اختار «أخرى»</span></label>'
-      +   '<div class="pick">'
-      +     '<input id="uniSearch" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="uniList" aria-autocomplete="list" placeholder="اكتب اسم الجامعة" value="'+esc(state.uni || '')+'">'
-      +     '<div class="pick-list" id="uniList" role="listbox" hidden></div>'
-      +   '</div>'
+    var h = '<div class="who-fields">'
+      + '<div class="field"><label for="uniSearch">الجامعة <span class="opt">لو مش موجودة اختار «أخرى»</span></label>'
+      +   '<div class="pick"><input id="uniSearch" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="uniList" aria-autocomplete="list" placeholder="اكتب اسم الجامعة" value="'+esc(state.uni || '')+'">'
+      +   '<div class="pick-list" id="uniList" role="listbox" hidden></div></div>'
       +   '<input id="uniOther" class="uni-other" type="text" placeholder="اكتب اسم الجامعة بالكامل" value="'+esc(state.uniOther || '')+'"'+(otherOpen?'':' hidden')+'>'
       + '</div>'
+      + '<div class="field"><label for="collegeInput">الكلية <span class="opt">اختياري</span></label>'
+      +   '<input id="collegeInput" type="text" placeholder="مثال: كلية الألسن" value="'+esc(state.college)+'"></div>'
       + '</div>';
+    h += '<div class="grp"><span class="grp-l">سنة التخرج</span>' + chips('year', YEARS, state.year) + '</div>';
+    return h;
   }
 
   function prevHTML(){
     var sub = [uniValue() || 'الجامعة', (state.college||'').trim() || 'الكلية', state.year ? ('دفعة ' + state.year) : 'السنة'].join(' · ');
-    return '<div class="prev">'
-      + '<span class="pt">الطبعة على القطعة</span>'
-      + '<span class="pn" id="prevName">' + esc((state.pname||'').trim() || 'اسم الطالب') + '</span>'
-      + '<span class="ps" id="prevSub">' + esc(sub) + '</span>'
-      + '</div>';
+    return '<div class="prev"><span class="pt">الطبعة على القطعة</span>'
+      + '<span class="pn" id="prevName">' + esc('اسم الطالب') + '</span>'
+      + '<span class="ps" id="prevSub">' + esc(sub) + '</span></div>';
+  }
+
+  function productBody(){
+    var h = '<div class="prod-row">' + PRODUCTS.map(function(p){
+      var on = (state.product === p.name);
+      return '<button class="ph'+(on?' on':'')+'" type="button" data-pick="product" data-v="'+esc(p.name)+'" aria-pressed="'+on+'">'
+        + '<span class="frame"><img src="'+p.img+'" alt="'+esc(p.alt)+'" width="800" height="800" loading="lazy" decoding="async">'
+        + '<span class="check">✓</span></span>'
+        + '<span class="cap">'+esc(p.name)+'</span>'
+        + '<span class="pdesc">'+esc(p.desc)+'</span></button>';
+    }).join('') + '</div>';
+    return h;
+  }
+
+  function fabricBody(){
+    var cur = null;
+    for (var i=0;i<PRODUCTS.length;i++){ if (PRODUCTS[i].name === state.product) cur = PRODUCTS[i]; }
+    if (!cur) return '<p class="mini">اختار القطعة الأول من خطوة المنتج عشان تشوف الخامات اللي تنفع ليها.</p>';
+    return '<p class="mini" style="margin-top:0;margin-bottom:12px">الخامات دي للـ' + esc(cur.name) + '.</p>' + optList('fabric', cur.fab, state.fabric);
+  }
+
+  function sizeBody(){
+    var h = '<div class="grp"><span class="grp-l">اللون</span>' + chips('color', COLORS, state.color) + '</div>';
+    h += '<div class="grp"><span class="grp-l">توزيع المقاسات</span><div class="sizegrid">'
+      + SIZES.map(function(s){
+          var v = state.sizes[s] ? ar(state.sizes[s]) : '';
+          return '<label class="sz"><span>'+s+'</span><input type="text" inputmode="numeric" data-size="'+s+'" value="'+esc(v)+'" placeholder="٠"></label>';
+        }).join('') + '</div>';
+    h += '<p class="szsum" id="szSum">' + sizeSumText() + '</p></div>';
+    return h;
+  }
+
+  function sizeSumText(){
+    var t = sizeTotal();
+    if (!t) return 'اكتب عدد القطع في كل مقاس.';
+    if (state.countNum){
+      var d = state.countNum - t;
+      if (d === 0) return 'تمام: ' + ar(t) + ' قطعة، مطابقة للعدد.';
+      if (d > 0)  return 'فاضل ' + ar(d) + ' من ' + ar(state.countNum) + '.';
+      return 'زيادة ' + ar(-d) + ' عن ' + ar(state.countNum) + '.';
+    }
+    return 'الإجمالي ' + ar(t) + ' قطعة.';
+  }
+
+  function designBody(){
+    var h = '<div class="grp"><span class="grp-l">إيه اللي بيتكتب</span>' + chips('dcontent', DES_CONTENT, state.dcontent) + '</div>';
+    h += '<div class="grp"><span class="grp-l">مكانه فين</span>' + chips('dplace', DES_PLACE, state.dplace) + '</div>';
+    h += '<div class="grp"><span class="grp-l">الأسماء</span>' + chips('dnaming', DES_NAMING, state.dnaming) + '</div>';
+    h += '<p class="mini">لو عندك لوجو الكلية، ابعته على واتساب مع الطلب وإحنا نظبطه على التصميم.</p>';
+    return h;
+  }
+
+  function addBody(){
+    return '<span class="refbadge">تصور مبدئي</span>'
+      + '<div class="adds">' + ADDS.map(function(a){
+          var on = !!state.adds[a.id];
+          return '<button class="add'+(on?' on':'')+'" type="button" data-add="'+a.id+'" aria-pressed="'+on+'">'
+            + '<img src="'+a.img+'" alt="'+esc(a.name)+'" width="700" height="700" loading="lazy" decoding="async">'
+            + '<span class="tx"><span class="an">'+esc(a.name)+'</span><span class="ad">'+esc(a.note)+'</span></span>'
+            + '<span class="bx" aria-hidden="true">✓</span></button>';
+        }).join('') + '</div>'
+      + '<p class="mini">الصور دي تصور مبدئي من مرجع العميل للشكل اللي مستهدفينه، مش المنتج النهائي.</p>';
+  }
+
+  function tierBody(){
+    return '<div class="tiers">' + TIERS.map(function(t){
+        var on = (state.tier === t.id);
+        return '<button class="tier'+(on?' on':'')+'" type="button" data-tier="'+t.id+'" aria-pressed="'+on+'">'
+          + '<span class="tn">'+esc(t.name)+'</span><span class="td">'+esc(t.desc)+'</span>'
+          + '<span class="td">'+(t.adds.length ? (ar(t.adds.length)+' إضافات') : 'من غير إضافات')+'</span></button>';
+      }).join('') + '</div>'
+      + '<p class="mini">الباكدج بتحدد الإضافات، وتقدر تزوّد أو تشيل أي إضافة بعدها من خطوة الإضافات.</p>';
+  }
+
+  function deliveryBody(){
+    var h = '<div class="who-fields">'
+      + '<div class="field"><label for="dateInput">التاريخ المطلوب للتسليم</label>'
+      +   '<input id="dateInput" type="date" value="'+esc(state.date)+'"></div>'
+      + '<div class="field"><label for="govSelect">المحافظة</label>'
+      +   '<select id="govSelect"><option value="">اختار المحافظة</option>'
+      +   GOVS.map(function(g){ return '<option value="'+esc(g)+'"'+(state.gov===g?' selected':'')+'>'+esc(g)+'</option>'; }).join('')
+      +   '</select></div></div>';
+    h += '<p class="mini">بنعرض عليك عينة قبل التنفيذ الكامل، تتصور وتتبعت لك على واتساب قبل ما نبدأ الدفعة.</p>';
+    return h;
   }
 
   function recapHTML(){
-    var rows = [];
-    rows.push(['المنتج', state.product || '—']);
-    rows.push(['الخامة', state.fabric || '—']);
-    rows.push(['المقاس', state.size || '—']);
-    rows.push(['الاسم على القطعة', (state.pname||'').trim() || '—']);
-    rows.push(['الجامعة', uniValue() || '—']);
-    rows.push(['الكلية', (state.college||'').trim() || '—']);
-    rows.push(['سنة التخرج', state.year || '—']);
-    rows.push(['الإضافات', addsCount() ? addsList().map(function(a){ return a.name; }).join('، ') : '—']);
-    rows.push(['الباكدج', tierName() || '—']);
+    var rows = [
+      ['الطلب لمين', state.aud ? (state.aud + (countLabel()? ' · ' + countLabel() : '')) : '—'],
+      ['الجامعة', uniValue() || '—'],
+      ['الكلية', (state.college||'').trim() || '—'],
+      ['سنة التخرج', state.year || '—'],
+      ['المنتج', state.product || '—'],
+      ['الخامة', state.fabric || '—'],
+      ['التنفيذ', state.exec || '—'],
+      ['الديزاين', [state.dcontent, state.dplace, state.dnaming].filter(function(x){return !!x;}).join(' · ') || '—'],
+      ['اللون', state.color || '—'],
+      ['المقاسات', sizeText() || '—'],
+      ['الإضافات', addsCount() ? addsList().map(function(a){ return a.name; }).join('، ') : '—'],
+      ['الباكدج', tierName() || '—'],
+      ['التسليم', [state.date, state.gov].filter(function(x){return !!x;}).join(' · ') || '—']
+    ];
     return rows.map(function(r){
       return '<div class="rl"><span class="rk">'+esc(r[0])+'</span><span class="rv">'+esc(r[1])+'</span></div>';
     }).join('');
@@ -785,75 +930,34 @@
     var s = null;
     for (var i=0;i<STAGES.length;i++){ if (STAGES[i].id===id) s = STAGES[i]; }
     var h = '<p class="hint">' + esc(s.hint) + '</p>';
-    if (id === 'product'){
-      h += '<div class="prod-row">' + PRODUCTS.map(function(p){
-        var on = (state.product === p.name);
-        return '<button class="ph'+(on?' on':'')+'" type="button" data-pick="product" data-v="'+esc(p.name)+'" aria-pressed="'+on+'">'
-          + '<span class="frame"><img src="'+p.img+'" alt="'+esc(p.alt)+'" width="800" height="800" loading="lazy" decoding="async">'
-          + '<span class="check">✓</span></span>'
-          + '<span class="cap">'+esc(p.name)+'</span>'
-          + '<span class="pdesc">'+esc(p.desc)+'</span></button>';
-      }).join('') + '</div>';
-      var cur = null;
-      for (var pi=0; pi<PRODUCTS.length; pi++){ if (PRODUCTS[pi].name === state.product) cur = PRODUCTS[pi]; }
-      h += '<div class="grp"><span class="grp-l">الخامة</span>';
-      if (!cur){
-        h += '<p class="mini">اختار القطعة الأول عشان تشوف الخامات اللي تنفع ليها.</p>';
-      } else {
-        h += '<div class="fab">' + cur.fab.map(function(f){
-          var on = (state.fabric === f.n);
-          return '<button class="fopt'+(on?' on':'')+'" type="button" data-pick="fabric" data-v="'+esc(f.n)+'" aria-pressed="'+on+'">'
-            + '<span class="fn">'+esc(f.n)+'</span><span class="fd">'+esc(f.d)+'</span></button>';
-        }).join('') + '</div>';
-      }
-      h += '</div>';
-      h += '<div class="grp"><span class="grp-l">المقاس</span>' + chips('size', SIZES, state.size) + '</div>';
-      h += '<p class="mini">المقاس النهائي بيتأكد معاك على واتساب قبل التنفيذ.</p>';
-      return h;
-    }
-    if (id === 'who'){
-      h += prevHTML() + whoFieldsHTML();
-      h += '<div class="grp"><span class="grp-l">سنة التخرج</span>' + chips('year', YEARS, state.year) + '</div>';
-      return h;
-    }
-    if (id === 'add'){
-      h = '<span class="refbadge">تصور مبدئي</span>' + h;
-      h += '<div class="adds">' + ADDS.map(function(a){
-        var on = !!state.adds[a.id];
-        return '<button class="add'+(on?' on':'')+'" type="button" data-add="'+a.id+'" aria-pressed="'+on+'">'
-          + '<img src="'+a.img+'" alt="'+esc(a.name)+'" width="58" height="58" loading="lazy" decoding="async">'
-          + '<span class="tx"><span class="an">'+esc(a.name)+'</span><span class="ad">'+esc(a.note)+'</span></span>'
-          + '<span class="bx" aria-hidden="true">✓</span>'
-          + '</button>';
-      }).join('') + '</div>';
-      h += '<p class="mini">الصور دي تصور مبدئي من مرجع العميل للشكل اللي مستهدفينه، مش المنتج النهائي.</p>';
-      return h;
-    }
-    if (id === 'tier'){
-      h += '<div class="tiers">' + TIERS.map(function(t){
-        var on = (state.tier === t.id);
-        return '<button class="tier'+(on?' on':'')+'" type="button" data-tier="'+t.id+'" aria-pressed="'+on+'">'
-          + '<span class="tn">'+esc(t.name)+'</span>'
-          + '<span class="td">'+esc(t.desc)+'</span>'
-          + '<span class="td">'+(t.adds.length ? (ar(t.adds.length)+' إضافات') : 'من غير إضافات')+'</span>'
-          + '</button>';
-      }).join('') + '</div>';
-      h += '<p class="mini">الباكدج بتحدد الإضافات، وتقدر تزوّد أو تشيل أي إضافة بعدها من خطوة الإضافات.</p>';
-      return h;
-    }
-    if (id === 'confirm'){
-      h += '<div class="recap">' + recapHTML() + '</div>';
-      h += '<p class="mini">لو كل حاجة تمام، كمّل الاسم والرقم وعدد الطلاب في الملخص على الجنب، ودوس «ابعت الطلب على واتساب».</p>';
-      return h;
+    if (id==='who')      return h + whoBody();
+    if (id==='school')   return h + schoolBody();
+    if (id==='product')  return h + productBody();
+    if (id==='fabric')   return h + fabricBody();
+    if (id==='exec')     return h + optList('exec', EXEC, state.exec);
+    if (id==='design')   return h + designBody();
+    if (id==='size')     return h + sizeBody();
+    if (id==='add')      return h + addBody();
+    if (id==='tier')     return h + tierBody();
+    if (id==='delivery') return h + deliveryBody();
+    if (id==='confirm'){
+      return h + '<div class="recap">' + recapHTML() + '</div>'
+        + '<p class="mini">لو كل حاجة تمام، كمّل اسمك ورقمك في الملخص على الجنب، ودوس «ابعت الطلب على واتساب».</p>';
     }
     return h;
   }
 
   function summaryLine(id){
-    if (id==='product') return [state.product, state.fabric, state.size].filter(function(x){return !!x;}).join(' · ');
-    if (id==='who')  return [(state.pname||'').trim(), uniValue(), state.year ? ('دفعة '+state.year) : ''].filter(function(x){return !!x;}).join(' · ');
-    if (id==='add')  return addsCount() ? (ar(addsCount()) + ' إضافات') : '';
-    if (id==='tier') return tierName();
+    if (id==='who')      return state.aud ? (state.aud + (countLabel()? ' · ' + countLabel() : '')) : '';
+    if (id==='school')   return [uniValue(), state.year ? ('دفعة '+state.year) : ''].filter(function(x){return !!x;}).join(' · ');
+    if (id==='product')  return state.product || '';
+    if (id==='fabric')   return state.fabric || '';
+    if (id==='exec')     return state.exec || '';
+    if (id==='design')   return [state.dcontent, state.dplace].filter(function(x){return !!x;}).join(' · ');
+    if (id==='size')     return [state.color, sizeTotal() ? (ar(sizeTotal())+' قطعة') : ''].filter(function(x){return !!x;}).join(' · ');
+    if (id==='add')      return addsCount() ? (ar(addsCount()) + ' إضافات') : '';
+    if (id==='tier')     return tierName();
+    if (id==='delivery') return [state.date, state.gov].filter(function(x){return !!x;}).join(' · ');
     return '';
   }
 
@@ -875,7 +979,7 @@
   function rowHTML(k, v, jump){
     return '<li><button class="row" type="button" data-jump="'+jump+'">'
       + '<span class="k">'+esc(k)+'</span>'
-      + '<span class="v'+(v?'':' empty')+'">'+(v?esc(v):'—')+'</span></button></li>';
+      + '<span class="v"'+(v?'':' data-empty="1"')+'>'+(v?esc(v):'—')+'</span></button></li>';
   }
 
   function renderSummary(){
@@ -886,15 +990,17 @@
       if (addNames.length > 2) addTxt += ' +' + ar(addNames.length-2);
     }
     rowsEl.innerHTML = [
-      rowHTML('المنتج', state.product || '', 0),
-      rowHTML('الخامة', state.fabric || '', 0),
-      rowHTML('المقاس', state.size || '', 0),
-      rowHTML('الاسم على القطعة', (state.pname||'').trim(), 1),
+      rowHTML('الطلب لمين', state.aud ? (state.aud + (countLabel()? ' · ' + countLabel() : '')) : '', 0),
       rowHTML('الجامعة', uniValue(), 1),
-      rowHTML('الكلية', (state.college||'').trim(), 1),
       rowHTML('سنة التخرج', state.year || '', 1),
-      rowHTML('الإضافات', addTxt, 2),
-      rowHTML('الباكدج', tierName(), 3)
+      rowHTML('المنتج', state.product || '', 2),
+      rowHTML('الخامة', state.fabric || '', 3),
+      rowHTML('التنفيذ', state.exec || '', 4),
+      rowHTML('الديزاين', [state.dcontent, state.dplace, state.dnaming].filter(function(x){return !!x;}).join(' · '), 5),
+      rowHTML('اللون والمقاسات', [state.color, sizeText()].filter(function(x){return !!x;}).join(' · '), 6),
+      rowHTML('الإضافات', addTxt, 7),
+      rowHTML('الباكدج', tierName(), 8),
+      rowHTML('التسليم', [state.date, state.gov].filter(function(x){return !!x;}).join(' · '), 9)
     ].join('');
 
     var n = filledCount(), total = STAGES.length;
@@ -905,8 +1011,7 @@
     mbarState.textContent = n === 0 ? 'لسه فاضي' : (n === total ? 'جاهز للإرسال' : 'مكتمل ' + ar(n) + ' من ' + ar(total));
     totCount.textContent = ar(addsCount());
 
-    var pv = [(state.pname||'').trim(), uniValue(), (state.college||'').trim(), state.year ? ('دفعة '+state.year) : '']
-      .filter(function(x){ return !!x; });
+    var pv = [uniValue(), (state.college||'').trim(), state.year ? ('دفعة '+state.year) : ''].filter(function(x){ return !!x; });
     if (pv.length){ persoEl.className = 'perso on'; persoV.textContent = pv.join(' · '); }
     else { persoEl.className = 'perso'; persoV.textContent = ''; }
 
@@ -928,7 +1033,6 @@
       if (sum && window.innerWidth < 1000) sum.scrollIntoView({behavior:'smooth', block:'start'});
     }
   }
-
   function touch(stepId){
     if (done(stepId) && openStep === idxOf(stepId)) advance(idxOf(stepId));
   }
@@ -971,25 +1075,19 @@
     if (uniSearchEl) uniSearchEl.setAttribute('aria-expanded', 'false');
   }
   function refreshLive(){
-    var pn = document.getElementById('prevName');
     var ps = document.getElementById('prevSub');
-    if (pn) pn.textContent = (state.pname||'').trim() || 'اسم الطالب';
     if (ps) ps.textContent = [uniValue() || 'الجامعة', (state.college||'').trim() || 'الكلية', state.year ? ('دفعة ' + state.year) : 'السنة'].join(' · ');
   }
   function pickUni(name){
     state.uni = name;
     var otherEl = document.getElementById('uniOther');
     if (uniSearchEl) uniSearchEl.value = name;
-    if (name === 'أخرى'){
-      if (otherEl){ otherEl.hidden = false; otherEl.focus(); }
-    } else {
-      state.uniOther = '';
-      if (otherEl){ otherEl.value = ''; otherEl.hidden = true; }
-    }
+    if (name === 'أخرى'){ if (otherEl){ otherEl.hidden = false; otherEl.focus(); } }
+    else { state.uniOther = ''; if (otherEl){ otherEl.value = ''; otherEl.hidden = true; } }
     closeUniList();
     refreshLive();
     renderSummary();
-    touch('who');
+    touch('school');
   }
 
   stepsEl.addEventListener('click', function(e){
@@ -997,38 +1095,36 @@
     if (p){
       var field = p.getAttribute('data-pick');
       var v = p.getAttribute('data-v');
-      if (field === 'product'){
+      if (field === 'aud'){
+        if (state.aud !== v){ state.count = null; state.countNum = null; }
+        state.aud = (state.aud === v) ? null : v;
+      } else if (field === 'count'){
+        state.count = (state.count === v) ? null : v;
+      } else if (field === 'product'){
         if (state.product !== v){ state.fabric = null; }
         state.product = (state.product === v) ? null : v;
-      } else if (field === 'fabric' || field === 'size' || field === 'year'){
+      } else if (field === 'dcontent' || field === 'dplace' || field === 'dnaming' ||
+                 field === 'color' || field === 'fabric' || field === 'exec' || field === 'year'){
         state[field] = (state[field] === v) ? null : v;
       }
-      var stageId = (field === 'product' || field === 'size') ? 'product' : 'who';
+      var stage = {aud:'who', count:'who', year:'school', product:'product', fabric:'fabric', exec:'exec',
+                   dcontent:'design', dplace:'design', dnaming:'design', color:'size'}[field] || 'who';
       render();
-      touch(stageId);
+      touch(stage);
       return;
     }
     var a = e.target.closest('[data-add]');
-    if (a){
-      var aid = a.getAttribute('data-add');
-      state.adds[aid] = !state.adds[aid];
-      render();
-      return;
-    }
+    if (a){ var aid = a.getAttribute('data-add'); state.adds[aid] = !state.adds[aid]; render(); return; }
     var t = e.target.closest('[data-tier]');
     if (t){
-      var tid = t.getAttribute('data-tier');
-      var tier = null;
+      var tid = t.getAttribute('data-tier'), tier = null;
       for (var i=0;i<TIERS.length;i++){ if (TIERS[i].id===tid) tier = TIERS[i]; }
       if (tier){
         var fresh = {};
         tier.adds.forEach(function(x){ fresh[x] = true; });
-        state.adds = fresh;
-        state.tier = tid;
+        state.adds = fresh; state.tier = tid;
       }
-      render();
-      touch('tier');
-      return;
+      render(); touch('tier'); return;
     }
     var u = e.target.closest('[data-uni]');
     if (u){ e.preventDefault(); pickUni(u.getAttribute('data-uni')); return; }
@@ -1051,25 +1147,48 @@
 
   stepsEl.addEventListener('input', function(e){
     var t = e.target;
-    if (!t || !t.id) return;
-    if (t.id === 'pnameInput'){
-      state.pname = t.value;
-      refreshLive(); renderSummary(); touch('who');
-    } else if (t.id === 'collegeInput'){
-      state.college = t.value;
-      refreshLive(); renderSummary();
-    } else if (t.id === 'uniSearch'){
-      uniSearchEl = t;
-      uniListEl = document.getElementById('uniList');
+    if (!t) return;
+    if (t.id === 'countInput'){
+      var d = digits(t.value);
+      state.countNum = d ? parseInt(d,10) : null;
+      if (state.aud === 'شلة' && state.countNum && state.countNum < 10){
+        state.count = null;
+      } else {
+        state.count = state.countNum ? String(state.countNum) : null;
+      }
+      renderSummary();
+      touch('who');
+      return;
+    }
+    if (t.id === 'collegeInput'){ state.college = t.value; refreshLive(); renderSummary(); return; }
+    if (t.id === 'uniSearch'){
+      uniSearchEl = t; uniListEl = document.getElementById('uniList');
       if (state.uni && t.value.trim() !== state.uni){
         state.uni = null; state.uniOther = '';
         var o = document.getElementById('uniOther');
         if (o){ o.value = ''; o.hidden = true; }
       }
-      renderUniList(); refreshLive(); renderSummary();
-    } else if (t.id === 'uniOther'){
-      state.uniOther = t.value;
-      refreshLive(); renderSummary(); touch('who');
+      renderUniList(); refreshLive(); renderSummary(); return;
+    }
+    if (t.id === 'uniOther'){ state.uniOther = t.value; refreshLive(); renderSummary(); touch('school'); return; }
+    if (t.id === 'dateInput'){ state.date = t.value; renderSummary(); touch('delivery'); return; }
+    if (t.getAttribute && t.getAttribute('data-size')){
+      var s = t.getAttribute('data-size');
+      var n = digits(t.value);
+      if (n) state.sizes[s] = parseInt(n,10); else delete state.sizes[s];
+      var el = document.getElementById('szSum');
+      if (el) el.textContent = sizeSumText();
+      renderSummary();
+      touch('size');
+      return;
+    }
+  });
+
+  stepsEl.addEventListener('change', function(e){
+    if (e.target && e.target.id === 'govSelect'){
+      state.gov = e.target.value;
+      renderSummary();
+      touch('delivery');
     }
   });
 
@@ -1094,23 +1213,36 @@
     L.push('');
     L.push('الاسم: ' + (state.contact.trim() || '—'));
     L.push('رقم الواتساب: ' + (state.phone.trim() || '—'));
-    L.push('عدد الطلاب التقريبي: ' + (state.qty.trim() || '—'));
     L.push('');
-    L.push('— المنتج —');
-    L.push('المنتج: ' + (state.product || '—'));
-    L.push('الخامة: ' + (state.fabric || '—'));
-    L.push('المقاس: ' + (state.size || '—'));
-    L.push('');
-    L.push('— التخصيص —');
-    L.push('الاسم على القطعة: ' + ((state.pname||'').trim() || '—'));
+    L.push('— الطلب لمين —');
+    L.push('النوع: ' + (state.aud || '—'));
+    L.push('العدد: ' + (countLabel() || '—'));
     L.push('الجامعة: ' + (uniValue() || '—'));
     L.push('الكلية: ' + ((state.college||'').trim() || '—'));
     L.push('سنة التخرج: ' + (state.year || '—'));
+    L.push('');
+    L.push('— المنتج —');
+    L.push('القطعة: ' + (state.product || '—'));
+    L.push('الخامة: ' + (state.fabric || '—'));
+    L.push('التنفيذ: ' + (state.exec || '—'));
+    L.push('');
+    L.push('— الديزاين —');
+    L.push('المحتوى: ' + (state.dcontent || '—'));
+    L.push('المكان: ' + (state.dplace || '—'));
+    L.push('الأسماء: ' + (state.dnaming || '—'));
+    L.push('');
+    L.push('— اللون والمقاسات —');
+    L.push('اللون: ' + (state.color || '—'));
+    L.push('المقاسات: ' + (sizeText() || '—'));
     L.push('');
     L.push('— الإضافات (' + ar(addsCount()) + ') —');
     if (addsCount()){ addsList().forEach(function(a){ L.push('• ' + a.name); }); }
     else { L.push('• مفيش إضافات'); }
     L.push('الباكدج: ' + (tierName() || '—'));
+    L.push('');
+    L.push('— التسليم —');
+    L.push('التاريخ المطلوب: ' + (state.date || '—'));
+    L.push('المحافظة: ' + (state.gov || '—'));
     L.push('');
     L.push('السعر بيتحدد بعد مراجعة الطلب.');
     return L.join('\n');
@@ -1120,19 +1252,16 @@
   function showError(text){ msgEl.className = 'msg err'; msgEl.textContent = text; }
 
   document.getElementById('sendBtn').addEventListener('click', function(){
-    var name = state.contact.trim(), phone = state.phone.trim(), qty = state.qty.trim();
     msgEl.className = 'msg'; msgEl.textContent = '';
-    if (!name){ showError('اكتب اسمك الأول.'); nameEl.focus(); return; }
-    if (digits(phone).length < 9){ showError('رقم الواتساب مش كامل — اكتبه بالكود زي 01xxxxxxxxx.'); phoneEl.focus(); return; }
-    if (!qty){ showError('اكتب عدد الطلاب التقريبي.'); qtyEl.focus(); return; }
-    if (!state.product || !state.fabric || !state.size){ showError('كمّل القطعة والخامة والمقاس من خطوة المنتج.'); openStep = 0; renderSteps(); return; }
+    if (!state.contact.trim()){ showError('اكتب اسمك الأول.'); nameEl.focus(); return; }
+    if (digits(state.phone).length < 9){ showError('رقم الواتساب مش كامل — اكتبه بالكود زي 01xxxxxxxxx.'); phoneEl.focus(); return; }
+    if (!done('who')){ showError('اختار الطلب لمين والعدد.'); openStep = 0; renderSteps(); return; }
+    if (!state.product){ showError('اختار القطعة من خطوة المنتج.'); openStep = idxOf('product'); renderSteps(); return; }
     var url = waUrl();
     var w = window.open(url, '_blank');
     peekBody.textContent = buildMessage();
-    if (w){
-      msgEl.className = 'msg';
-      msgEl.textContent = 'فتحنا واتساب والرسالة جاهزة — دوس إرسال هناك.';
-    } else {
+    if (w){ msgEl.className = 'msg'; msgEl.textContent = 'فتحنا واتساب والرسالة جاهزة — دوس إرسال هناك.'; }
+    else {
       msgEl.className = 'msg';
       msgEl.innerHTML = 'المتصفح منع الفتح التلقائي. <a href="' + esc(url) + '" target="_blank" rel="noopener">دوس هنا لفتح واتساب</a>.';
     }
@@ -1140,7 +1269,6 @@
 
   nameEl.addEventListener('input', function(){ state.contact = nameEl.value; renderSummary(); });
   phoneEl.addEventListener('input', function(){ state.phone = phoneEl.value; renderSummary(); });
-  qtyEl.addEventListener('input', function(){ state.qty = qtyEl.value; renderSummary(); });
 
   render();
 })();
