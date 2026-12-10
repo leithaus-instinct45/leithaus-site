@@ -12,6 +12,7 @@
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="ابني طلبك — تفصيلة جراديويشن">
 <meta property="og:description" content="كل دفعة ليها حكاية، وكل حكاية ليها تفصيلة. ابني طلبك في ٦ خطوات وابعته على واتساب.">
+<meta property="og:image" content="https://leithaus.business/preview/tafsela-order/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fustat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -50,7 +51,11 @@
   .preview i{width:6px;height:6px;border-radius:50%;background:var(--lav);display:block;}
 
   /* ---------- hero ---------- */
-  .hero{padding:34px 0 8px;}
+  .hero{padding:34px 0 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center;}
+  @media (min-width:1000px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);gap:40px;}}
+  .hero-shot{position:relative;margin:0;border-radius:26px;overflow:hidden;border:1px solid rgba(255,250,227,.14);background:#121212;box-shadow:0 24px 60px rgba(0,0,0,.42);}
+  .hero-shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;}
+  .hero-shot figcaption{position:absolute;bottom:10px;inset-inline-start:10px;font-size:11.5px;font-weight:700;color:var(--cream);background:rgba(25,25,25,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,250,227,.18);border-radius:999px;padding:5px 12px;}
   .hero .eyebrow{font-size:13px;font-weight:700;color:var(--sage);letter-spacing:.02em;}
   .hero h1{margin-top:10px;font-size:31px;font-weight:800;line-height:1.35;text-wrap:balance;}
   .hero h1 em{font-style:normal;color:var(--coral);}
@@ -117,39 +122,47 @@
   .chip:active{transform:scale(.98);}
   .chip.on{background:var(--coral);border-color:var(--coral);color:var(--ink);}
 
-  /* product placeholders */
+  /* product cards */
   .prod-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;}
   .prod-row::-webkit-scrollbar{height:0;}
   .ph{
-    flex:0 0 80%;scroll-snap-align:center;display:flex;flex-direction:column;gap:0;
+    flex:0 0 74%;scroll-snap-align:center;display:flex;flex-direction:column;gap:0;
     font-family:inherit;color:inherit;cursor:pointer;padding:0;border:none;background:none;text-align:center;
     -webkit-tap-highlight-color:transparent;
   }
   .ph .frame{
-    position:relative;width:100%;aspect-ratio:4/3;border-radius:22px;
-    border:1.5px dashed rgba(189,199,255,.38);
-    background:
-      repeating-linear-gradient(135deg,rgba(255,250,227,.045) 0 2px,transparent 2px 9px),
-      rgba(255,250,227,.03);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
-    transition:border-color .2s,background .2s,transform .2s;
+    position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:22px;overflow:hidden;
+    border:1.5px solid rgba(255,250,227,.12);background:#141414;
+    transition:border-color .2s,box-shadow .2s,transform .2s;
   }
-  .ph:hover .frame{border-color:rgba(255,131,125,.6);transform:translateY(-2px);}
-  .ph .frame svg{color:var(--sage);opacity:.85;}
-  .ph .frame b{font-size:13.5px;font-weight:700;color:var(--muted);}
-  .ph .frame small{font-size:11px;font-weight:600;color:var(--faint);letter-spacing:.06em;}
-  .ph .tag{
-    position:absolute;top:9px;inset-inline-start:9px;font-size:9.5px;font-weight:700;letter-spacing:.08em;
-    color:var(--lav);background:rgba(189,199,255,.12);border:1px solid rgba(189,199,255,.3);
-    border-radius:999px;padding:2px 8px;direction:ltr;
+  .ph .frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease;}
+  .ph:hover .frame{border-color:rgba(255,131,125,.55);transform:translateY(-2px);}
+  .ph:hover .frame img{transform:scale(1.03);}
+  .ph .check{
+    position:absolute;top:9px;inset-inline-end:9px;width:26px;height:26px;border-radius:50%;
+    background:var(--coral);color:var(--ink);display:none;align-items:center;justify-content:center;
+    font-size:14px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.35);
   }
   .ph .cap{margin-top:9px;font-size:14.5px;font-weight:700;color:var(--muted);}
-  .ph.on .frame{border-style:solid;border-color:var(--coral);background:rgba(255,131,125,.10);box-shadow:0 10px 26px rgba(255,131,125,.16);}
+  .ph.on .frame{border-color:var(--coral);box-shadow:0 0 0 2px rgba(255,131,125,.4),0 12px 30px rgba(255,131,125,.18);}
+  .ph.on .check{display:flex;}
   .ph.on .cap{color:var(--coral);}
-  .ph.on .frame b{color:var(--cream);}
   @media (min-width:620px){
     .prod-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;}
     .ph{flex:1 1 0;width:auto;}
+  }
+
+  /* ---------- work gallery ---------- */
+  .work{margin-top:38px;}
+  .work-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;}
+  .work-row::-webkit-scrollbar{height:0;}
+  .work figure{margin:0;flex:0 0 68%;scroll-snap-align:center;}
+  .work img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;border:1px solid rgba(255,250,227,.10);background:#141414;}
+  .work figcaption{margin-top:7px;font-size:11.5px;font-weight:600;color:var(--faint);line-height:1.55;}
+  @media (min-width:620px){
+    .work-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:visible;}
+    .work figure{flex:1 1 0;width:auto;}
+    .work figcaption{font-size:12.5px;}
   }
 
   /* ---------- summary ---------- */
@@ -238,6 +251,7 @@
   </header>
 
   <section class="hero">
+   <div class="hero-text">
     <p class="eyebrow">كل دفعة ليها حكاية، وكل حكاية ليها تفصيلة.</p>
     <h1>اطلب لبس تخرجك <em>بتفصيلتكم</em></h1>
     <p class="lead">اختار لمين الطلب، ونوع القطعة، والخامة والتنفيذ والتغليف. الملخص بيتكتب لوحده، وفي الآخر بتوصلنا طلبك على واتساب — وإحنا نراجع الطلب ونرجعلك بالسعر.</p>
@@ -250,6 +264,11 @@
       <li>جامعات في القاهرة والمحافظات</li>
       <li>طباعة وتطريز وتغليف باسمكم</li>
     </ul>
+   </div>
+   <figure class="hero-shot">
+     <img src="hero.jpg" alt="هوديز دفعة كاملة بتطريز تفصيلة، مصفوفة جنب بعض" width="1200" height="675" fetchpriority="high" decoding="async">
+     <figcaption>من شغل تفصيلة الحقيقي</figcaption>
+   </figure>
   </section>
 
   <div class="layout">
@@ -291,6 +310,27 @@
     </aside>
   </div>
 
+  <section class="work">
+    <div class="sec-head">
+      <h2>من شغلنا</h2>
+      <span class="sub">صور حقيقية من قطع تفصيلة</span>
+    </div>
+    <div class="work-row">
+      <figure>
+        <img src="work-1.jpg" alt="جاكيت بيسبول بتطريز على الكم وتفصيلة كتف" width="600" height="600" loading="lazy" decoding="async">
+        <figcaption>بيسبول بتطريز على الكم وتفصيلة كتف</figcaption>
+      </figure>
+      <figure>
+        <img src="work-2.jpg" alt="هودي عنابي بتطريز تفصيلة على الكم" width="600" height="600" loading="lazy" decoding="async">
+        <figcaption>هودي عنابي بتطريز على الكم</figcaption>
+      </figure>
+      <figure>
+        <img src="work-3.jpg" alt="شال تخرج مطرز باسم الدفعة" width="600" height="600" loading="lazy" decoding="async">
+        <figcaption>شال تخرج مطرز</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <footer>
     تفصيلة © ٢٠٢٦ · نسخة تجريبية للعرض، مش الصفحة الرسمية.<br>
     الصفحة الرسمية: <a href="https://tafselagraduation.github.io/" target="_blank" rel="noopener">tafselagraduation.github.io</a>
@@ -307,7 +347,7 @@
   var WA_NUMBER = '201129234241';
   var STEPS = [
     {id:'who',    label:'الطلب لمين',        q:'الطلب لمين؟',            hint:'عشان نعرف نظبط الشكل والكمية على مين بالظبط.', opts:['شلة أصحاب','دفعة تخرج','مؤسسة']},
-    {id:'product',label:'المنتج',            q:'المنتج إيه؟',            hint:'الصور الحقيقية لسه مش متوفرة، فالبلوكات دي مكانها — بنسيبها فاضية بدل ما نحط صور مش بتاعتنا.', opts:['هودي','بيسبول','كرو نيك'], photos:true},
+    {id:'product',label:'المنتج',            q:'المنتج إيه؟',            hint:'الصور دي من شغل تفصيلة الحقيقي. اختار نوع القطعة اللي دفعتكم محتاجاها.', opts:['هودي','بيسبول','كرو نيك'], photos:true},
     {id:'qty',    label:'عدد القطع',         q:'عدد القطع التقريبي؟',    hint:'أقل طلب ١٠ قطع. الرقم التقريبي كفاية دلوقتي، بنظبطه بعدين مع بعض.', opts:['من 10 لـ 25','من 25 لـ 50','من 50 لـ 100','أكتر من 100']},
     {id:'fabric', label:'الخامة',            q:'الخامة إيه؟',            hint:'القطن الميلتون هو الأعلى، والمخلوط في النص. لو مش متأكد سيبها علينا.', opts:['قطن','مخلوط','محتاج ترشيح من تفصيلة']},
     {id:'print',  label:'التنفيذ',           q:'التنفيذ إيه؟',           hint:'طباعة على القماش الفاتح، DTF على الغامق، والتطريز متاح.', opts:['طباعة','تطريز','الاتنين']},
@@ -332,16 +372,19 @@
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
   function filled(){ return STEPS.filter(function(s){ return !!state[s.id]; }).length; }
 
-  var THREAD = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">'
-    + '<path d="M4 18c3-6 6-9 9-9s4 2 2 4-5 1-5-1 2-4 5-4 6 2 5 5"/>'
-    + '<circle cx="18.5" cy="18.5" r="1.6"/></svg>';
+  var IMGS = {
+    'هودي':   {src:'prod-hoodie.jpg',   alt:'هودي تفصيلة بلونين مع طبعة دفعة ٢٠٢٦'},
+    'بيسبول': {src:'prod-baseball.jpg', alt:'جاكيت بيسبول تفصيلة بخطوط على الكم وتفصيلة كتف'},
+    'كرو نيك':{src:'prod-crewneck.jpg', alt:'تيشيرت كرو نيك أسود بطبعة دفعة التخرج'}
+  };
 
   function bodyHTML(s){
     if (s.photos){
       return '<div class="prod-row">' + s.opts.map(function(o){
+        var im = IMGS[o] || {src:'hero.jpg', alt:o};
         return '<button class="ph'+(state[s.id]===o?' on':'')+'" type="button" data-pick="'+s.id+'" data-v="'+esc(o)+'" aria-pressed="'+(state[s.id]===o)+'">'
-          + '<span class="frame"><span class="tag">PLACEHOLDER</span>' + THREAD
-          + '<b>مكان صورة سامبل حقيقية</b><small>صورة القطعة النهائية</small></span>'
+          + '<span class="frame"><img src="'+im.src+'" alt="'+esc(im.alt)+'" width="800" height="800" loading="lazy" decoding="async">'
+          + '<span class="check">✓</span></span>'
           + '<span class="cap">'+esc(o)+'</span></button>';
       }).join('') + '</div>';
     }
