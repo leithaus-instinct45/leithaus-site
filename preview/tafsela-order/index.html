@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="ابني طلبك — تفصيلة جراديويشن">
-<meta property="og:description" content="كل دفعة ليها حكاية، وكل حكاية ليها تفصيلة. ابني طلبك في ٦ خطوات وابعته على واتساب.">
+<meta property="og:description" content="كل دفعة ليها حكاية، وكل حكاية ليها تفصيلة. ابني طلبك في ١١ خطوة وابعته على واتساب.">
 <meta property="og:image" content="https://leithaus.business/preview/tafsela-order/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -478,7 +478,7 @@
     <section class="builder" id="builder">
       <div class="sec-head">
         <h2>ابني كيت التخرج</h2>
-        <span class="sub">٥ خطوات</span>
+        <span class="sub">١١ خطوة</span>
       </div>
       <div class="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt">٠ من ٥</span></div>
       <div class="perso" id="perso"><span class="pk">الطبعة</span><span class="pv" id="persoV"></span></div>
@@ -706,7 +706,7 @@
   ];
   var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   var PRODUCTS = [
-    {name:'هودي', img:'prod-hoodie.jpg?v=2', alt:'هودي أسود بقصة واسعة — تصور مبدئي',
+    {name:'هودي', img:'prod-hoodie.jpg?v=3', alt:'هودي مطبوع عنابي بأمام وخلف',
      desc:'أتقله وأدفاه في التلاتة. بيتلبس الشتا كله، وبيفضل ملبوس بعد التخرج سنين.',
      fab:[{n:'ميلتون', d:'تريكو تقيل بوبرة من جوه: أدفأ حاجة، وبيحافظ على شكله بعد الغسيل.'},
           {n:'بلوش',   d:'وبرة طويلة ناعمة على الجلد: دافي جدًا، بس بيفقد نعومته بعد لبس قليل.'},
@@ -734,16 +734,15 @@
   var DES_NAMING = ['كل طالب اسمه','اسم واحد للكل'];
   var GOVS = ['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','البحيرة','المنوفية','الغربية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','بني سويف','الفيوم','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
   var ADDS = [
-    {id:'hoodie',   name:'هودي مطبوع',     note:'عليه اسم الكلية والسنة، وبيتلبس بعد التخرج', img:'add-hoodie.jpg?v=3'},
-    {id:'keychain', name:'ميدالية بالصورة', note:'أكريليك بصورة الطالب واسمه',                 img:'add-keychain.jpg?v=3'},
-    {id:'props',    name:'بروبس تصوير',     note:'بروبس فوتوبوث لصور يوم التخرج',             img:'add-props.jpg?v=3'},
-    {id:'shades',   name:'نضارة Senior',    note:'مكتوب عليها سنة التخرج',                    img:'add-shades.jpg?v=3'},
-    {id:'cert',     name:'شهادة مطبوعة',    note:'شهادة تخرج باسم الطالب',                    img:'add-flat.jpg?v=3'}
+    {id:'keychain', name:'ميدالية بالصورة', note:'أكريليك بصورة الطالب واسمه',                 img:'add-keychain.jpg?v=4'},
+    {id:'props',    name:'بروبس تصوير',     note:'بروبس فوتوبوث لصور يوم التخرج',             img:'add-props.jpg?v=4'},
+    {id:'shades',   name:'نضارة Senior',    note:'مكتوب عليها سنة التخرج',                    img:'add-shades.jpg?v=4'},
+    {id:'cert',     name:'شهادة مطبوعة',    note:'شهادة تخرج باسم الطالب',                    img:'add-flat.jpg?v=4'}
   ];
   var TIERS = [
     {id:'basic', name:'أساسي', desc:'القطعة والتخصيص عليها',        adds:[]},
     {id:'plus',  name:'مميز',  desc:'+ الميدالية والشهادة',          adds:['keychain','cert']},
-    {id:'full',  name:'كامل',  desc:'+ بروبس التصوير والنضارة',      adds:['keychain','cert','props','shades']}
+    {id:'full',  name:'كامل',  desc:'+ الأربع إضافات كلها',           adds:['keychain','cert','props','shades']}
   ];
   var STAGES = [
     {id:'who',      q:'الطلب لمين؟',                       hint:'عشان نظبط الكمية والتنفيذ على حجم الطلب.'},
@@ -935,7 +934,7 @@
         + '<span class="cap">'+esc(p.name)+'</span>'
         + '<span class="pdesc">'+esc(p.desc)+'</span></button>';
     }).join('') + '</div>';
-    h += '<p class="mini">الصور دي صور مرجعية للشكل اللي مستهدفينه، مش شغل تفصيلة النهائي.</p>';
+    h += '<p class="mini">الهودي المطبوع في الصورة من شغل تفصيلة. الجاكيت والتيشرت صور مرجعية للشكل اللي مستهدفينه، مش شغل تفصيلة النهائي.</p>';
     return h;
   }
 
