@@ -259,11 +259,62 @@
     html{scroll-behavior:auto}
     *{transition:none!important}
   }
+
+  /* ---------- kit builder extras ---------- */
+  .perso{margin-top:12px;display:none;align-items:center;gap:9px;flex-wrap:wrap;
+    border:1.5px dashed rgba(255,131,125,.34);border-radius:16px;padding:9px 13px;background:rgba(255,131,125,.06);}
+  .perso.on{display:flex;}
+  .perso .pk{font-size:11.5px;font-weight:800;color:var(--coral);flex:0 0 auto;}
+  .perso .pv{font-size:13.5px;font-weight:700;color:var(--cream);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .grp{margin-top:14px;}
+  .grp:first-of-type{margin-top:0;}
+  .grp-l{display:block;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:9px;}
+  .mini{margin-top:11px;font-size:12px;color:var(--faint);line-height:1.7;}
+  .refbadge{display:inline-block;font-size:11px;font-weight:800;color:var(--lav);
+    border:1px solid rgba(189,199,255,.40);background:rgba(189,199,255,.10);border-radius:999px;padding:4px 10px;margin-bottom:11px;}
+  .prev{margin:2px 0 16px;border-radius:20px;padding:18px 16px;text-align:center;
+    background:linear-gradient(180deg,rgba(255,131,125,.10),rgba(255,250,227,.03));
+    border:1.5px solid rgba(255,131,125,.30);}
+  .prev .pt{display:block;font-size:11px;font-weight:800;color:var(--faint);letter-spacing:.04em;}
+  .prev .pn{display:block;margin-top:7px;font-size:25px;font-weight:800;color:var(--cream);line-height:1.3;word-break:break-word;}
+  .prev .ps{display:block;margin-top:5px;font-size:13px;font-weight:700;color:var(--coral);line-height:1.5;}
+  .adds{display:grid;gap:9px;grid-template-columns:minmax(0,1fr);}
+  @media (min-width:560px){.adds{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}}
+  .add{display:flex;align-items:center;gap:11px;width:100%;text-align:start;font-family:inherit;
+    background:rgba(255,250,227,.045);border:1.5px solid rgba(255,250,227,.16);border-radius:18px;
+    padding:9px;cursor:pointer;transition:border-color .18s,background .18s;-webkit-tap-highlight-color:transparent;}
+  .add:hover{border-color:rgba(255,131,125,.45);}
+  .add.on{border-color:var(--coral);background:rgba(255,131,125,.10);}
+  .add img{width:58px;height:58px;flex:0 0 auto;border-radius:12px;object-fit:cover;border:1px solid rgba(255,250,227,.14);}
+  .add .tx{min-width:0;flex:1;}
+  .add .an{display:block;font-size:14.5px;font-weight:800;color:var(--cream);line-height:1.4;}
+  .add .ad{display:block;font-size:12px;font-weight:600;color:var(--faint);line-height:1.5;margin-top:2px;}
+  .add .bx{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(255,250,227,.30);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:transparent;}
+  .add.on .bx{background:var(--coral);border-color:var(--coral);color:var(--ink);}
+  .add.on .an{color:var(--coral);}
+  .tiers{display:grid;gap:9px;grid-template-columns:minmax(0,1fr);}
+  @media (min-width:560px){.tiers{grid-template-columns:repeat(3,minmax(0,1fr));}}
+  .tier{text-align:start;font-family:inherit;background:rgba(255,250,227,.045);border:1.5px solid rgba(255,250,227,.16);
+    border-radius:18px;padding:14px;cursor:pointer;transition:border-color .18s,background .18s;}
+  .tier:hover{border-color:rgba(255,131,125,.45);}
+  .tier.on{border-color:var(--coral);background:rgba(255,131,125,.10);}
+  .tier .tn{display:block;font-size:16px;font-weight:800;color:var(--cream);}
+  .tier.on .tn{color:var(--coral);}
+  .tier .td{display:block;margin-top:5px;font-size:12.5px;font-weight:600;color:var(--faint);line-height:1.6;}
+  .sum-total{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    border-top:1px solid rgba(255,250,227,.12);padding-top:12px;}
+  .sum-total .tk{font-size:13px;font-weight:700;color:var(--muted);}
+  .sum-total .tv{font-size:19px;font-weight:800;color:var(--coral);}
+  .recap{margin-top:4px;}
+  .recap .rl{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(255,250,227,.10);}
+  .recap .rl:last-child{border-bottom:none;}
+  .recap .rk{font-size:13px;font-weight:600;color:var(--faint);}
+  .recap .rv{font-size:14px;font-weight:700;color:var(--cream);text-align:end;}
 </style>
 </head>
 <body>
 <div class="band top"></div><div class="band bot"></div>
-
 <div class="wrap">
   <header class="top">
     <div class="brand">
@@ -293,23 +344,24 @@
      <figcaption>من شغل تفصيلة الحقيقي</figcaption>
    </figure>
   </section>
-
   <div class="layout">
     <section class="builder" id="builder">
       <div class="sec-head">
-        <h2>ابني طلبك</h2>
-        <span class="sub">٦ خطوات قصيرة</span>
+        <h2>ابني كيت التخرج</h2>
+        <span class="sub">٥ خطوات</span>
       </div>
-      <div class="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt">٠ من ٦</span></div>
+      <div class="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt">٠ من ٥</span></div>
+      <div class="perso" id="perso"><span class="pk">الطبعة</span><span class="pv" id="persoV"></span></div>
       <div class="steps" id="steps"></div>
     </section>
 
     <aside class="sum" id="sum">
       <div class="sum-head">
-        <h3>ملخص طلبك</h3>
+        <h3>ملخص الكيت</h3>
         <span class="state" id="sumState">لسه فاضي</span>
       </div>
       <ul class="rows" id="sumRows"></ul>
+      <div class="sum-total"><span class="tk">القطع المختارة</span><span class="tv" id="totCount">٠</span></div>
 
       <div class="fields">
         <label>الاسم
@@ -317,6 +369,9 @@
         </label>
         <label>رقم الواتساب
           <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx">
+        </label>
+        <label>عدد الطلاب التقريبي
+          <input id="fQty" type="text" inputmode="numeric" placeholder="مثال: ٣٠">
         </label>
       </div>
 
@@ -329,11 +384,11 @@
         <pre id="peekBody"></pre>
       </details>
 
-      <p class="quote">السعر بييجي بعد مراجعة الطلب، مش قبلها. أسعار الخامات بتتغير، والألوان بتختلف حسب المتاح، والتنفيذ والكمية بيفرقوا — عشان كده مفيش أرقام على الصفحة. ابعت الطلب وإحنا نرجعلك بعرض واضح على واتساب.</p>
+      <p class="quote">السعر بييجي بعد مراجعة الطلب، مش قبلها. أسعار الخامات بتتغير، والألوان بتختلف حسب المتاح، والإضافات والكمية بيفرقوا — عشان كده مفيش أرقام على الصفحة. ابعت الكيت وإحنا نرجعلك بعرض واضح على واتساب.</p>
     </aside>
   </div>
 
-  <section class="work">
+<section class="work">
     <div class="sec-head">
       <h2>من شغلنا</h2>
       <span class="sub">صور حقيقية من قطع تفصيلة</span>
@@ -361,7 +416,7 @@
 </div>
 
 <div class="mbar">
-  <div class="txt"><b>ملخص الطلب</b><span id="mbarState">لسه فاضي</span></div>
+  <div class="txt"><b>ملخص الكيت</b><span id="mbarState">لسه فاضي</span></div>
   <a class="btn" href="#sum">شوف الملخص</a>
 </div>
 
@@ -503,94 +558,249 @@
     "جامعة وادي النيل (مصر)"
   ];
 
-  var STEPS = [
-    {id:'who',    label:'الطلب لمين',        q:'الطلب لمين؟',            hint:'عشان نعرف نظبط الشكل والكمية على مين بالظبط.', opts:['شلة أصحاب','دفعة تخرج','مؤسسة']},
-    {id:'product',label:'المنتج',            q:'المنتج إيه؟',            hint:'الصور دي من شغل تفصيلة الحقيقي. اختار نوع القطعة اللي دفعتكم محتاجاها.', opts:['هودي','بيسبول','كرو نيك'], photos:true},
-    {id:'qty',    label:'عدد القطع',         q:'عدد القطع التقريبي؟',    hint:'أقل طلب ١٠ قطع. الرقم التقريبي كفاية دلوقتي، بنظبطه بعدين مع بعض.', opts:['من 10 لـ 25','من 25 لـ 50','من 50 لـ 100','أكتر من 100']},
-    {id:'fabric', label:'الخامة',            q:'الخامة إيه؟',            hint:'القطن الميلتون هو الأعلى، والمخلوط في النص. لو مش متأكد سيبها علينا.', opts:['قطن','مخلوط','محتاج ترشيح من تفصيلة']},
-    {id:'print',  label:'التنفيذ',           q:'التنفيذ إيه؟',           hint:'طباعة على القماش الفاتح، DTF على الغامق، والتطريز متاح.', opts:['طباعة','تطريز','الاتنين']},
-    {id:'pack',   label:'التغليف',           q:'التغليف؟',               hint:'شنطة لكل قطعة، أو تغليف باسم كل طالب، أو بوكس بتفاصيل زيادة.', opts:['عادي','مخصص','محتاج ترشيح']}
+  var YEARS   = ['2026','2027','2028','2029','2030'];
+  var FABRICS = ['قطن ميلتون','مخلوط','أسبون','بلوش','محتاج ترشيح من تفصيلة'];
+  var SIZES   = ['S','M','L','XL','2XL','3XL'];
+  var ADDS = [
+    {id:'hoodie',   name:'هودي مطبوع',     note:'عليه اسم الكلية والسنة، وبيتلبس بعد التخرج', img:'add-hoodie.jpg'},
+    {id:'keychain', name:'ميدالية بالصورة', note:'أكريليك بصورة الطالب واسمه',                 img:'add-keychain.jpg'},
+    {id:'props',    name:'بروبس تصوير',     note:'بروبس فوتوبوث لصور يوم التخرج',             img:'add-props.jpg'},
+    {id:'shades',   name:'نضارة Senior',    note:'مكتوب عليها سنة التخرج',                    img:'add-shades.jpg'},
+    {id:'cert',     name:'شهادة مطبوعة',    note:'شهادة تخرج باسم الطالب',                    img:'add-flat.jpg'}
+  ];
+  var TIERS = [
+    {id:'basic', name:'أساسي', desc:'الروب والتخصيص والشهادة',   adds:['cert']},
+    {id:'plus',  name:'مميز',  desc:'+ الهودي والميدالية',        adds:['cert','hoodie','keychain']},
+    {id:'full',  name:'كامل',  desc:'+ بروبس التصوير والنضارة',   adds:['cert','hoodie','keychain','props','shades']}
+  ];
+  var STAGES = [
+    {id:'gown',    label:'الروب',    q:'الروب: الخامة والمقاس',                  hint:'الخامة هي اللي بتفرق في التقفيلة والسعر. لو مش متأكد سيبها علينا.'},
+    {id:'who',     label:'التخصيص',  q:'التخصيص: الاسم والجامعة والكلية والسنة', hint:'اللي بتكتبه هنا هو اللي بيتطبع على القطعة.'},
+    {id:'add',     label:'الإضافات', q:'الإضافات',                               hint:'كل إضافة لوحدها، زوّد أو شيل براحتك.'},
+    {id:'tier',    label:'الباكدج',  q:'الباكدج',                                hint:'الباكدج بتجمع لك إضافات جاهزة، وبعدها تقدر تعدل براحتك.'},
+    {id:'confirm', label:'التأكيد',  q:'راجع الكيت',                             hint:'مراجعة سريعة قبل ما تبعت. الاسم والرقم تحت في الملخص.'}
   ];
 
-  var state = {who:null, product:null, qty:null, fabric:null, print:null, pack:null, uni:null, uniOther:'', college:''};
+  var state = {fabric:null, size:null, pname:'', uni:null, uniOther:'', college:'', year:null,
+               adds:{}, tier:null, contact:'', phone:'', qty:''};
   var openStep = 0;
 
-  var stepsEl   = document.getElementById('steps');
-  var rowsEl    = document.getElementById('sumRows');
-  var progBar   = document.getElementById('progBar');
-  var progTxt   = document.getElementById('progTxt');
-  var sumState  = document.getElementById('sumState');
-  var mbarState = document.getElementById('mbarState');
-  var msgEl     = document.getElementById('msg');
-  var peekBody  = document.getElementById('peekBody');
-  var nameEl    = document.getElementById('fName');
-  var phoneEl   = document.getElementById('fPhone');
+  var stepsEl  = document.getElementById('steps');
+  var rowsEl   = document.getElementById('sumRows');
+  var progBar  = document.getElementById('progBar');
+  var progTxt  = document.getElementById('progTxt');
+  var sumState = document.getElementById('sumState');
+  var mbarState= document.getElementById('mbarState');
+  var msgEl    = document.getElementById('msg');
+  var peekBody = document.getElementById('peekBody');
+  var totCount = document.getElementById('totCount');
+  var persoEl  = document.getElementById('perso');
+  var persoV   = document.getElementById('persoV');
+  var nameEl   = document.getElementById('fName');
+  var phoneEl  = document.getElementById('fPhone');
+  var qtyEl    = document.getElementById('fQty');
+  var uniSearchEl = null, uniListEl = null;
 
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
-  function filled(){ return STEPS.filter(function(s){ return !!state[s.id]; }).length; }
+  function digits(s){ return String(s||'').replace(/[^0-9]/g,''); }
+  function idxOf(id){ for (var i=0;i<STAGES.length;i++){ if (STAGES[i].id===id) return i; } return 0; }
+  function uniValue(){
+    if (state.uni === 'أخرى'){ var o=(state.uniOther||'').trim(); return o || 'أخرى'; }
+    return state.uni || '';
+  }
+  function addsList(){ return ADDS.filter(function(a){ return state.adds[a.id]; }); }
+  function addsCount(){ return addsList().length; }
+  function sameSet(a, b){
+    if (a.length !== b.length) return false;
+    for (var i=0;i<a.length;i++){ if (b.indexOf(a[i]) < 0) return false; }
+    return true;
+  }
+  function tierName(){
+    if (!state.tier) return '';
+    var t = null;
+    for (var i=0;i<TIERS.length;i++){ if (TIERS[i].id===state.tier) t = TIERS[i]; }
+    if (!t) return '';
+    var cur = addsList().map(function(a){ return a.id; });
+    return sameSet(cur, t.adds) ? t.name : 'مخصص';
+  }
+  function done(id){
+    if (id==='gown')    return !!(state.fabric && state.size);
+    if (id==='who')     return !!(state.pname.trim() && uniValue() && state.year);
+    if (id==='add')     return addsCount() > 0;
+    if (id==='tier')    return !!state.tier;
+    if (id==='confirm') return !!(state.contact.trim() && digits(state.phone).length >= 9 && state.qty.trim());
+    return false;
+  }
+  function filledCount(){ return STAGES.filter(function(s){ return done(s.id); }).length; }
 
-  var IMGS = {
-    'هودي':   {src:'prod-hoodie.jpg',   alt:'هودي تفصيلة بلونين مع طبعة دفعة ٢٠٢٦'},
-    'بيسبول': {src:'prod-baseball.jpg', alt:'جاكيت بيسبول تفصيلة بخطوط على الكم وتفصيلة كتف'},
-    'كرو نيك':{src:'prod-crewneck.jpg', alt:'تيشيرت كرو نيك أسود بطبعة دفعة التخرج'}
-  };
+  function chips(field, opts, cur){
+    return '<div class="chips">' + opts.map(function(o){
+      return '<button class="chip'+(cur===o?' on':'')+'" type="button" data-pick="'+field+'" data-v="'+esc(o)+'" aria-pressed="'+(cur===o)+'">'+esc(o)+'</button>';
+    }).join('') + '</div>';
+  }
 
-  function bodyHTML(s){
-    if (s.photos){
-      return '<div class="prod-row">' + s.opts.map(function(o){
-        var im = IMGS[o] || {src:'hero.jpg', alt:o};
-        return '<button class="ph'+(state[s.id]===o?' on':'')+'" type="button" data-pick="'+s.id+'" data-v="'+esc(o)+'" aria-pressed="'+(state[s.id]===o)+'">'
-          + '<span class="frame"><img src="'+im.src+'" alt="'+esc(im.alt)+'" width="800" height="800" loading="lazy" decoding="async">'
-          + '<span class="check">✓</span></span>'
-          + '<span class="cap">'+esc(o)+'</span></button>';
-      }).join('') + '</div>';
+  function whoFieldsHTML(){
+    var otherOpen = (state.uni === 'أخرى');
+    return '<div class="who-fields">'
+      + '<div class="field">'
+      +   '<label for="pnameInput">اسم الطالب على القطعة <span class="opt">بيتطبع زي ما تكتبه</span></label>'
+      +   '<input id="pnameInput" type="text" autocomplete="off" placeholder="الاسم زي ما تحب يطلع" value="'+esc(state.pname)+'">'
+      + '</div>'
+      + '<div class="field">'
+      +   '<label for="collegeInput">الكلية <span class="opt">اختياري</span></label>'
+      +   '<input id="collegeInput" type="text" placeholder="مثال: كلية الألسن" value="'+esc(state.college)+'">'
+      + '</div>'
+      + '<div class="field">'
+      +   '<label for="uniSearch">الجامعة <span class="opt">لو مش موجودة اختار «أخرى»</span></label>'
+      +   '<div class="pick">'
+      +     '<input id="uniSearch" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="uniList" aria-autocomplete="list" placeholder="اكتب اسم الجامعة" value="'+esc(state.uni || '')+'">'
+      +     '<div class="pick-list" id="uniList" role="listbox" hidden></div>'
+      +   '</div>'
+      +   '<input id="uniOther" class="uni-other" type="text" placeholder="اكتب اسم الجامعة بالكامل" value="'+esc(state.uniOther || '')+'"'+(otherOpen?'':' hidden')+'>'
+      + '</div>'
+      + '</div>';
+  }
+
+  function prevHTML(){
+    var sub = [uniValue() || 'الجامعة', (state.college||'').trim() || 'الكلية', state.year ? ('دفعة ' + state.year) : 'السنة'].join(' · ');
+    return '<div class="prev">'
+      + '<span class="pt">الطبعة على القطعة</span>'
+      + '<span class="pn" id="prevName">' + esc((state.pname||'').trim() || 'اسم الطالب') + '</span>'
+      + '<span class="ps" id="prevSub">' + esc(sub) + '</span>'
+      + '</div>';
+  }
+
+  function recapHTML(){
+    var rows = [];
+    rows.push(['الخامة', state.fabric || '—']);
+    rows.push(['المقاس', state.size || '—']);
+    rows.push(['الاسم على القطعة', (state.pname||'').trim() || '—']);
+    rows.push(['الجامعة', uniValue() || '—']);
+    rows.push(['الكلية', (state.college||'').trim() || '—']);
+    rows.push(['سنة التخرج', state.year || '—']);
+    rows.push(['الإضافات', addsCount() ? addsList().map(function(a){ return a.name; }).join('، ') : '—']);
+    rows.push(['الباكدج', tierName() || '—']);
+    return rows.map(function(r){
+      return '<div class="rl"><span class="rk">'+esc(r[0])+'</span><span class="rv">'+esc(r[1])+'</span></div>';
+    }).join('');
+  }
+
+  function stageBody(id){
+    var s = null;
+    for (var i=0;i<STAGES.length;i++){ if (STAGES[i].id===id) s = STAGES[i]; }
+    var h = '<p class="hint">' + esc(s.hint) + '</p>';
+    if (id === 'gown'){
+      h += '<div class="grp"><span class="grp-l">الخامة</span>' + chips('fabric', FABRICS, state.fabric) + '</div>';
+      h += '<div class="grp"><span class="grp-l">المقاس</span>' + chips('size', SIZES, state.size) + '</div>';
+      h += '<p class="mini">المقاس النهائي بيتأكد معاك على واتساب قبل التنفيذ.</p>';
+      return h;
     }
-    return '<div class="chips">' + s.opts.map(function(o){
-      return '<button class="chip'+(state[s.id]===o?' on':'')+'" type="button" data-pick="'+s.id+'" data-v="'+esc(o)+'" aria-pressed="'+(state[s.id]===o)+'">'+esc(o)+'</button>';
-    }).join('') + '</div>' + (s.id === 'who' ? whoFieldsHTML() : '');
+    if (id === 'who'){
+      h += prevHTML() + whoFieldsHTML();
+      h += '<div class="grp"><span class="grp-l">سنة التخرج</span>' + chips('year', YEARS, state.year) + '</div>';
+      return h;
+    }
+    if (id === 'add'){
+      h = '<span class="refbadge">تصور مبدئي</span>' + h;
+      h += '<div class="adds">' + ADDS.map(function(a){
+        var on = !!state.adds[a.id];
+        return '<button class="add'+(on?' on':'')+'" type="button" data-add="'+a.id+'" aria-pressed="'+on+'">'
+          + '<img src="'+a.img+'" alt="'+esc(a.name)+'" width="58" height="58" loading="lazy" decoding="async">'
+          + '<span class="tx"><span class="an">'+esc(a.name)+'</span><span class="ad">'+esc(a.note)+'</span></span>'
+          + '<span class="bx" aria-hidden="true">✓</span>'
+          + '</button>';
+      }).join('') + '</div>';
+      h += '<p class="mini">الصور دي تصور مبدئي من مرجع العميل للشكل اللي مستهدفينه، مش المنتج النهائي.</p>';
+      return h;
+    }
+    if (id === 'tier'){
+      h += '<div class="tiers">' + TIERS.map(function(t){
+        var on = (state.tier === t.id);
+        return '<button class="tier'+(on?' on':'')+'" type="button" data-tier="'+t.id+'" aria-pressed="'+on+'">'
+          + '<span class="tn">'+esc(t.name)+'</span>'
+          + '<span class="td">'+esc(t.desc)+'</span>'
+          + '<span class="td">'+ar(t.adds.length)+' إضافات + الروب</span>'
+          + '</button>';
+      }).join('') + '</div>';
+      h += '<p class="mini">الباكدج بتحدد الإضافات، وتقدر تزوّد أو تشيل أي إضافة بعدها من خطوة الإضافات.</p>';
+      return h;
+    }
+    if (id === 'confirm'){
+      h += '<div class="recap">' + recapHTML() + '</div>';
+      h += '<p class="mini">لو كل حاجة تمام، كمّل الاسم والرقم وعدد الطلاب في الملخص على الجنب، ودوس «ابعت الطلب على واتساب».</p>';
+      return h;
+    }
+    return h;
+  }
+
+  function summaryLine(id){
+    if (id==='gown') return [state.fabric, state.size].filter(function(x){return !!x;}).join(' · ');
+    if (id==='who')  return [(state.pname||'').trim(), uniValue(), state.year ? ('دفعة '+state.year) : ''].filter(function(x){return !!x;}).join(' · ');
+    if (id==='add')  return addsCount() ? (addsCount() + ' إضافة') : '';
+    if (id==='tier') return tierName();
+    return '';
   }
 
   function renderSteps(){
-    stepsEl.innerHTML = STEPS.map(function(s, i){
-      var v = state[s.id], open = (i === openStep);
-      return '<div class="step'+(open?' open':'')+(v?' done':'')+'">'
+    stepsEl.innerHTML = STAGES.map(function(s, i){
+      var ok = done(s.id), open = (i === openStep);
+      return '<div class="step'+(open?' open':'')+(ok?' done':'')+'">'
         + '<button class="step-head" type="button" data-toggle="'+i+'" aria-expanded="'+open+'">'
-        +   '<span class="num">'+(v ? '✓' : ar(i+1))+'</span>'
-        +   '<span class="qh"><span class="q">'+esc(s.q)+'</span>'+(v?'<span class="picked">'+esc(v)+'</span>':'')+'</span>'
+        +   '<span class="num">'+(ok ? '✓' : ar(i+1))+'</span>'
+        +   '<span class="qh"><span class="q">'+esc(s.q)+'</span>'+(summaryLine(s.id)?'<span class="picked">'+esc(summaryLine(s.id))+'</span>':'')+'</span>'
         +   '<span class="chev" aria-hidden="true"></span>'
         + '</button>'
-        + '<div class="step-body"><p class="hint">'+esc(s.hint)+'</p>'+bodyHTML(s)+'</div>'
+        + '<div class="step-body">'+stageBody(s.id)+'</div>'
         + '</div>';
     }).join('');
     uniSearchEl = null; uniListEl = null;
   }
 
-  function renderSummary(){
-    var rows = [];
-    STEPS.forEach(function(s, i){
-      rows.push(rowHTML(s.label, state[s.id], i));
-      if (s.id === 'who' && needsSchool()){
-        rows.push(rowHTML('الجامعة', uniValue(), 0));
-        rows.push(rowHTML('الكلية', (state.college || '').trim(), 0));
-      }
-    });
-    rowsEl.innerHTML = rows.join('');
+  function rowHTML(k, v, jump){
+    return '<li><button class="row" type="button" data-jump="'+jump+'">'
+      + '<span class="k">'+esc(k)+'</span>'
+      + '<span class="v'+(v?'':' empty')+'">'+(v?esc(v):'—')+'</span></button></li>';
+  }
 
-    var n = filled(), total = STEPS.length;
+  function renderSummary(){
+    var addNames = addsList().map(function(a){ return a.name; });
+    var addTxt = '';
+    if (addNames.length){
+      addTxt = addNames.slice(0,2).join('، ');
+      if (addNames.length > 2) addTxt += ' +' + ar(addNames.length-2);
+    }
+    rowsEl.innerHTML = [
+      rowHTML('الخامة', state.fabric || '', 0),
+      rowHTML('المقاس', state.size || '', 0),
+      rowHTML('الاسم على القطعة', (state.pname||'').trim(), 1),
+      rowHTML('الجامعة', uniValue(), 1),
+      rowHTML('الكلية', (state.college||'').trim(), 1),
+      rowHTML('سنة التخرج', state.year || '', 1),
+      rowHTML('الإضافات', addTxt, 2),
+      rowHTML('الباكدج', tierName(), 3)
+    ].join('');
+
+    var n = filledCount(), total = STAGES.length;
     progBar.style.width = Math.round(n/total*100) + '%';
     progTxt.textContent = ar(n) + ' من ' + ar(total);
-    var label = n === 0 ? 'لسه فاضي' : (n === total ? 'جاهز للواتساب' : ar(n) + ' من ' + ar(total));
-    sumState.textContent = label;
+    sumState.textContent = n === 0 ? 'لسه فاضي' : (n === total ? 'جاهز للواتساب' : ar(n) + ' من ' + ar(total));
     sumState.className = 'state' + (n > 0 && n < total ? ' part' : '');
     mbarState.textContent = n === 0 ? 'لسه فاضي' : (n === total ? 'جاهز للإرسال' : 'مكتمل ' + ar(n) + ' من ' + ar(total));
+    totCount.textContent = ar(addsCount());
+
+    var pv = [(state.pname||'').trim(), uniValue(), (state.college||'').trim(), state.year ? ('دفعة '+state.year) : '']
+      .filter(function(x){ return !!x; });
+    if (pv.length){ persoEl.className = 'perso on'; persoV.textContent = pv.join(' · '); }
+    else { persoEl.className = 'perso'; persoV.textContent = ''; }
+
     peekBody.textContent = buildMessage();
   }
 
   function render(){ renderSteps(); renderSummary(); }
 
   function advance(from){
-    if (from + 1 < STEPS.length){
+    if (from + 1 < STAGES.length){
       openStep = from + 1;
       render();
       var el = stepsEl.children[openStep];
@@ -603,121 +813,8 @@
     }
   }
 
-  stepsEl.addEventListener('click', function(e){
-    var t = e.target.closest('[data-pick]');
-    if (t){
-      var id = t.getAttribute('data-pick');
-      state[id] = t.getAttribute('data-v');
-      var idx = STEPS.findIndex(function(s){ return s.id === id; });
-      if (id === 'who' && needsSchool()){ openStep = idx; render(); return; }
-      advance(idx);
-      return;
-    }
-    var h = e.target.closest('[data-toggle]');
-    if (h){
-      var i = +h.getAttribute('data-toggle');
-      openStep = (openStep === i) ? -1 : i;
-      renderSteps();
-    }
-  });
-
-  rowsEl.addEventListener('click', function(e){
-    var r = e.target.closest('[data-jump]');
-    if (!r) return;
-    var i = +r.getAttribute('data-jump');
-    openStep = i;
-    renderSteps();
-    var el = stepsEl.children[i];
-    if (el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'center'});
-  });
-
-  function buildMessage(){
-    var name  = (nameEl.value || '').trim();
-    var phone = (phoneEl.value || '').trim();
-    var L = [];
-    L.push('طلب جديد من صفحة تفصيلة جراديويشن');
-    L.push('');
-    L.push('الاسم: ' + (name || '—'));
-    L.push('رقم الواتساب: ' + (phone || '—'));
-    L.push('');
-    L.push('الطلب لمين: ' + (state.who || '—'));
-    if (needsSchool()){
-      L.push('الجامعة: ' + (uniValue() || '—'));
-      L.push('الكلية: ' + ((state.college || '').trim() || '—'));
-    }
-    L.push('المنتج: ' + (state.product || '—'));
-    L.push('عدد القطع التقريبي: ' + (state.qty || '—'));
-    L.push('الخامة: ' + (state.fabric || '—'));
-    L.push('التنفيذ: ' + (state.print || '—'));
-    L.push('التغليف: ' + (state.pack || '—'));
-    L.push('');
-    L.push('السعر بيتحدد بعد مراجعة الطلب.');
-    return L.join('\n');
-  }
-
-  function waUrl(){ return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(buildMessage()); }
-
-  function showError(text){ msgEl.className = 'msg err'; msgEl.textContent = text; }
-
-  document.getElementById('sendBtn').addEventListener('click', function(){
-    var name  = (nameEl.value || '').trim();
-    var phone = (phoneEl.value || '').trim();
-    var digits = phone.replace(/[^0-9]/g, '');
-    msgEl.className = 'msg'; msgEl.textContent = '';
-
-    if (!name){ showError('اكتب اسمك الأول.'); nameEl.focus(); return; }
-    if (digits.length < 9){ showError('رقم الواتساب مش كامل — اكتبه بالكود زي 01xxxxxxxxx.'); phoneEl.focus(); return; }
-    if (filled() === 0){ showError('اختار خطوة واحدة على الأقل من اللي فوق الأول.'); return; }
-
-    var url = waUrl();
-    var w = window.open(url, '_blank');
-    peekBody.textContent = buildMessage();
-
-    if (w){
-      msgEl.className = 'msg';
-      msgEl.textContent = 'فتحنا واتساب والرسالة جاهزة — دوس إرسال هناك.';
-    } else {
-      msgEl.className = 'msg';
-      msgEl.innerHTML = 'المتصفح منع الفتح التلقائي. <a href="' + esc(url) + '" target="_blank" rel="noopener">دوس هنا لفتح واتساب</a>.';
-    }
-  });
-
-  nameEl.addEventListener('input', function(){ peekBody.textContent = buildMessage(); });
-  phoneEl.addEventListener('input', function(){ peekBody.textContent = buildMessage(); });
-
-  /* ---------- الجامعة / الكلية ---------- */
-  var uniSearchEl = null, uniListEl = null;
-
-  function needsSchool(){ return state.who === 'دفعة تخرج' || state.who === 'مؤسسة'; }
-
-  function uniValue(){
-    if (state.uni === 'أخرى'){ var o = (state.uniOther || '').trim(); return o || 'أخرى'; }
-    return state.uni || '';
-  }
-
-  function rowHTML(k, v, jump){
-    return '<li><button class="row" type="button" data-jump="'+jump+'">'
-      + '<span class="k">'+esc(k)+'</span>'
-      + '<span class="v'+(v?'':' empty')+'">'+(v?esc(v):'—')+'</span></button></li>';
-  }
-
-  function whoFieldsHTML(){
-    if (!needsSchool()) return '';
-    var otherOpen = (state.uni === 'أخرى');
-    return '<div class="who-fields">'
-      + '<div class="field">'
-      +   '<label for="uniSearch">الجامعة <span class="opt">اختياري — لو مش موجودة اختار «أخرى»</span></label>'
-      +   '<div class="pick">'
-      +     '<input id="uniSearch" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="uniList" aria-autocomplete="list" placeholder="اكتب اسم الجامعة" value="'+esc(state.uni || '')+'">'
-      +     '<div class="pick-list" id="uniList" role="listbox" hidden></div>'
-      +   '</div>'
-      +   '<input id="uniOther" class="uni-other" type="text" placeholder="اكتب اسم الجامعة بالكامل" value="'+esc(state.uniOther || '')+'"'+(otherOpen?'':' hidden')+'>'
-      + '</div>'
-      + '<div class="field">'
-      +   '<label for="collegeInput">الكلية <span class="opt">اختياري</span></label>'
-      +   '<input id="collegeInput" type="text" placeholder="مثال: كلية الألسن" value="'+esc(state.college || '')+'">'
-      + '</div>'
-      + '</div>';
+  function touch(stepId){
+    if (done(stepId) && openStep === idxOf(stepId)) advance(idxOf(stepId));
   }
 
   function normAr(s){
@@ -731,7 +828,6 @@
       .trim()
       .toLowerCase();
   }
-
   function renderUniList(){
     if (!uniListEl) return;
     var raw = (uniSearchEl && uniSearchEl.value) ? uniSearchEl.value.trim() : '';
@@ -754,12 +850,16 @@
     uniListEl.hidden = false;
     if (uniSearchEl) uniSearchEl.setAttribute('aria-expanded', 'true');
   }
-
   function closeUniList(){
     if (uniListEl){ uniListEl.hidden = true; uniListEl.innerHTML = ''; }
     if (uniSearchEl) uniSearchEl.setAttribute('aria-expanded', 'false');
   }
-
+  function refreshLive(){
+    var pn = document.getElementById('prevName');
+    var ps = document.getElementById('prevSub');
+    if (pn) pn.textContent = (state.pname||'').trim() || 'اسم الطالب';
+    if (ps) ps.textContent = [uniValue() || 'الجامعة', (state.college||'').trim() || 'الكلية', state.year ? ('دفعة ' + state.year) : 'السنة'].join(' · ');
+  }
   function pickUni(name){
     state.uni = name;
     var otherEl = document.getElementById('uniOther');
@@ -771,8 +871,56 @@
       if (otherEl){ otherEl.value = ''; otherEl.hidden = true; }
     }
     closeUniList();
+    refreshLive();
     renderSummary();
+    touch('who');
   }
+
+  stepsEl.addEventListener('click', function(e){
+    var p = e.target.closest('[data-pick]');
+    if (p){
+      var field = p.getAttribute('data-pick');
+      var v = p.getAttribute('data-v');
+      if (field === 'fabric' || field === 'size' || field === 'year'){
+        state[field] = (state[field] === v) ? null : v;
+      }
+      var stageId = (field === 'fabric' || field === 'size') ? 'gown' : 'who';
+      render();
+      touch(stageId);
+      return;
+    }
+    var a = e.target.closest('[data-add]');
+    if (a){
+      var aid = a.getAttribute('data-add');
+      state.adds[aid] = !state.adds[aid];
+      render();
+      return;
+    }
+    var t = e.target.closest('[data-tier]');
+    if (t){
+      var tid = t.getAttribute('data-tier');
+      var tier = null;
+      for (var i=0;i<TIERS.length;i++){ if (TIERS[i].id===tid) tier = TIERS[i]; }
+      if (tier){
+        var fresh = {};
+        tier.adds.forEach(function(x){ fresh[x] = true; });
+        state.adds = fresh;
+        state.tier = tid;
+      }
+      render();
+      touch('tier');
+      return;
+    }
+    var u = e.target.closest('[data-uni]');
+    if (u){ e.preventDefault(); pickUni(u.getAttribute('data-uni')); return; }
+    var h = e.target.closest('[data-toggle]');
+    if (h){
+      var idx = +h.getAttribute('data-toggle');
+      openStep = (openStep === idx) ? -1 : idx;
+      renderSteps();
+      return;
+    }
+  });
 
   stepsEl.addEventListener('focusin', function(e){
     if (e.target && e.target.id === 'uniSearch'){
@@ -785,37 +933,94 @@
   stepsEl.addEventListener('input', function(e){
     var t = e.target;
     if (!t || !t.id) return;
-    if (t.id === 'uniSearch'){
+    if (t.id === 'pnameInput'){
+      state.pname = t.value;
+      refreshLive(); renderSummary(); touch('who');
+    } else if (t.id === 'collegeInput'){
+      state.college = t.value;
+      refreshLive(); renderSummary();
+    } else if (t.id === 'uniSearch'){
       uniSearchEl = t;
       uniListEl = document.getElementById('uniList');
       if (state.uni && t.value.trim() !== state.uni){
-        state.uni = null;
-        state.uniOther = '';
+        state.uni = null; state.uniOther = '';
         var o = document.getElementById('uniOther');
         if (o){ o.value = ''; o.hidden = true; }
       }
-      renderUniList();
-      renderSummary();
+      renderUniList(); refreshLive(); renderSummary();
     } else if (t.id === 'uniOther'){
       state.uniOther = t.value;
-      renderSummary();
-    } else if (t.id === 'collegeInput'){
-      state.college = t.value;
-      renderSummary();
+      refreshLive(); renderSummary(); touch('who');
     }
   });
 
-  stepsEl.addEventListener('click', function(e){
-    var u = e.target.closest('[data-uni]');
-    if (!u) return;
-    e.preventDefault();
-    pickUni(u.getAttribute('data-uni'));
+  rowsEl.addEventListener('click', function(e){
+    var r = e.target.closest('[data-jump]');
+    if (!r) return;
+    var i = +r.getAttribute('data-jump');
+    openStep = i;
+    renderSteps();
+    var el = stepsEl.children[i];
+    if (el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'center'});
   });
 
   document.addEventListener('click', function(e){
     if (e.target && e.target.closest && e.target.closest('.pick')) return;
     closeUniList();
   });
+
+  function buildMessage(){
+    var L = [];
+    L.push('طلب جديد من صفحة تفصيلة جراديويشن');
+    L.push('');
+    L.push('الاسم: ' + (state.contact.trim() || '—'));
+    L.push('رقم الواتساب: ' + (state.phone.trim() || '—'));
+    L.push('عدد الطلاب التقريبي: ' + (state.qty.trim() || '—'));
+    L.push('');
+    L.push('— الروب —');
+    L.push('الخامة: ' + (state.fabric || '—'));
+    L.push('المقاس: ' + (state.size || '—'));
+    L.push('');
+    L.push('— التخصيص —');
+    L.push('الاسم على القطعة: ' + ((state.pname||'').trim() || '—'));
+    L.push('الجامعة: ' + (uniValue() || '—'));
+    L.push('الكلية: ' + ((state.college||'').trim() || '—'));
+    L.push('سنة التخرج: ' + (state.year || '—'));
+    L.push('');
+    L.push('— الإضافات (' + ar(addsCount()) + ') —');
+    if (addsCount()){ addsList().forEach(function(a){ L.push('• ' + a.name); }); }
+    else { L.push('• مفيش إضافات'); }
+    L.push('الباكدج: ' + (tierName() || '—'));
+    L.push('');
+    L.push('السعر بيتحدد بعد مراجعة الطلب.');
+    return L.join('\n');
+  }
+
+  function waUrl(){ return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(buildMessage()); }
+  function showError(text){ msgEl.className = 'msg err'; msgEl.textContent = text; }
+
+  document.getElementById('sendBtn').addEventListener('click', function(){
+    var name = state.contact.trim(), phone = state.phone.trim(), qty = state.qty.trim();
+    msgEl.className = 'msg'; msgEl.textContent = '';
+    if (!name){ showError('اكتب اسمك الأول.'); nameEl.focus(); return; }
+    if (digits(phone).length < 9){ showError('رقم الواتساب مش كامل — اكتبه بالكود زي 01xxxxxxxxx.'); phoneEl.focus(); return; }
+    if (!qty){ showError('اكتب عدد الطلاب التقريبي.'); qtyEl.focus(); return; }
+    if (!state.fabric || !state.size){ showError('اختار الخامة والمقاس من خطوة الروب.'); openStep = 0; renderSteps(); return; }
+    var url = waUrl();
+    var w = window.open(url, '_blank');
+    peekBody.textContent = buildMessage();
+    if (w){
+      msgEl.className = 'msg';
+      msgEl.textContent = 'فتحنا واتساب والرسالة جاهزة — دوس إرسال هناك.';
+    } else {
+      msgEl.className = 'msg';
+      msgEl.innerHTML = 'المتصفح منع الفتح التلقائي. <a href="' + esc(url) + '" target="_blank" rel="noopener">دوس هنا لفتح واتساب</a>.';
+    }
+  });
+
+  nameEl.addEventListener('input', function(){ state.contact = nameEl.value; renderSummary(); });
+  phoneEl.addEventListener('input', function(){ state.phone = phoneEl.value; renderSummary(); });
+  qtyEl.addEventListener('input', function(){ state.qty = qtyEl.value; renderSummary(); });
 
   render();
 })();
