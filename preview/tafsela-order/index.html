@@ -111,6 +111,23 @@
   .step.open .step-body{display:block;}
   .hint{font-size:13px;color:var(--faint);font-weight:500;margin-bottom:12px;line-height:1.65;}
 
+  .who-fields{margin-top:16px;padding-top:16px;border-top:1px dashed rgba(255,250,227,.14);display:grid;gap:12px;grid-template-columns:minmax(0,1fr);}
+  @media (min-width:620px){.who-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}}
+  .field label{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:7px;}
+  .field label .opt{font-weight:600;color:var(--faint);font-size:12px;}
+  .field input{width:100%;font-family:inherit;font-size:15px;font-weight:600;color:var(--cream);background:rgba(255,250,227,.05);border:1.5px solid rgba(255,250,227,.18);border-radius:14px;padding:12px 14px;transition:border-color .18s,background .18s;}
+  .field input::placeholder{color:var(--faint);font-weight:500;}
+  .field input:focus{outline:none;border-color:var(--coral);background:rgba(255,250,227,.08);}
+  .field input.uni-other{margin-top:8px;}
+  .field input[hidden]{display:none;}
+  .pick{position:relative;}
+  .pick-list{margin-top:8px;max-height:230px;overflow:auto;border:1.5px solid var(--line);border-radius:16px;background:#131313;padding:6px;display:grid;gap:2px;overscroll-behavior:contain;}
+  .pick-list[hidden]{display:none;}
+  .pick-list button{font-family:inherit;font-size:14.5px;font-weight:600;color:var(--cream);background:none;border:none;border-radius:10px;padding:10px 12px;text-align:start;cursor:pointer;line-height:1.5;}
+  .pick-list button:hover,.pick-list button.on{background:rgba(255,131,125,.14);color:var(--coral);}
+  .pick-list .pick-other{color:var(--lav);border-top:1px solid rgba(255,250,227,.10);border-radius:0 0 10px 10px;margin-top:2px;padding-top:12px;}
+  .pick-list .none{font-size:13.5px;color:var(--faint);padding:10px 12px;}
+
   .chips{display:flex;flex-wrap:wrap;gap:9px;}
   .chip{
     font-family:inherit;font-size:15px;font-weight:700;color:var(--cream);cursor:pointer;
@@ -351,6 +368,141 @@
 <script>
 (function(){
   var WA_NUMBER = '201129234241';
+  var UNIS = [
+    "جامعة 6 أكتوبر",
+    "جامعة 6 أكتوبر التكنولوجية",
+    "أكاديمية أخبار اليوم",
+    "جامعة أخناتون",
+    "جامعة أسوان",
+    "جامعة أسوان الأهلية",
+    "جامعة أسيوط",
+    "جامعة أسيوط الأهلية",
+    "جامعة أسيوط الجديدة التكنولوجية",
+    "جامعة أكتوبر للعلوم الحديثة والآداب",
+    "جامعة إسلسكا (مصر)",
+    "أكاديمية اتيس لعلوم الطيران",
+    "جامعة الأزهر",
+    "جامعة الأقصر",
+    "الجامعة الألمانية بالقاهرة",
+    "الجامعة الأمريكية بالقاهرة",
+    "جامعة الأهرام الكندية",
+    "جامعة الإسكندرية",
+    "جامعة الإسكندرية الأهلية",
+    "جامعة الإسماعيلية الجديدة الأهلية",
+    "الجامعة البريطانية في مصر",
+    "الجامعات الأوروبية في مصر",
+    "أكاديمية الجزيرة",
+    "جامعة الجلالة",
+    "جامعة الجيزة الجديدة",
+    "الأكاديمية الحديثة (المعادي)",
+    "الجامعة الحديثة للتكنولوجيا والمعلومات",
+    "جامعة الحياة بالقاهرة",
+    "جامعة الدلتا التكنولوجية",
+    "جامعة الدلتا للعلوم والتكنولوجيا",
+    "الأكاديمية الدولية للهندسة وعلوم الإعلام",
+    "جامعة الريادة للعلوم والتكنولوجيا",
+    "جامعة الزقازيق",
+    "جامعة الزقازيق الأهلية",
+    "جامعة السلام (مصر)",
+    "جامعة السلام التكنولوجية",
+    "جامعة السويدي للتكنولوجيا",
+    "جامعة السويس",
+    "أكاديمية الشروق",
+    "جامعة الصالحية الجديدة",
+    "جامعة العاشر من رمضان",
+    "جامعة العاصمة (حلوان سابقاً)",
+    "جامعة العبور",
+    "الجامعة العربية المفتوحة (مصر)",
+    "الأكاديمية العربية للعلوم الإدارية والمالية والمصرفية",
+    "الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري",
+    "جامعة العريش",
+    "جامعة العلمين الدولية",
+    "الجامعة العمالية",
+    "جامعة الغردقة",
+    "الجامعة الفرنسية في مصر",
+    "جامعة الفنار",
+    "جامعة الفيوم",
+    "جامعة القاهرة",
+    "جامعة القاهرة الأهلية",
+    "أكاديمية القاهرة الجديدة",
+    "جامعة القاهرة الجديدة التكنولوجية",
+    "الجامعة الكندية (مصر)",
+    "جامعة اللوتس",
+    "جامعة المجد",
+    "جامعة المستقبل (مصر)",
+    "الجامعة المصرية الروسية",
+    "الجامعة المصرية الصينية",
+    "الجامعة المصرية للتعلم الإلكتروني",
+    "الأكاديمية المصرية للهندسة والتكنولوجيا المتقدمة",
+    "جامعة الملك سلمان الدولية",
+    "جامعة المنصورة",
+    "جامعة المنصورة الأهلية",
+    "جامعة المنصورة الجديدة",
+    "جامعة المنوفية",
+    "جامعة المنوفية الأهلية",
+    "جامعة المنيا",
+    "جامعة المنيا الأهلية",
+    "جامعة النهضة",
+    "جامعة النيل (مصر)",
+    "أكاديمية النيل للعلوم",
+    "جامعة الوادي الجديد",
+    "جامعة الوادي الجديد الأهلية",
+    "الجامعة الوطنية الأهلية للعلوم والتكنولوجيا",
+    "جامعة باديا",
+    "جامعة بدر بأسيوط",
+    "جامعة بدر بالقاهرة",
+    "جامعة برج العرب التكنولوجية",
+    "جامعة بنها",
+    "جامعة بنها الأهلية",
+    "جامعة بني سويف",
+    "جامعة بني سويف الأهلية",
+    "جامعة بني سويف التكنولوجية",
+    "جامعة بورسعيد",
+    "جامعة تورنتو متروبوليتان",
+    "جامعة جنوب الوادي الأهلية",
+    "جامعة حلوان الأهلية",
+    "جامعة حورس",
+    "جامعة دراية",
+    "جامعة دمنهور",
+    "جامعة دمياط",
+    "جامعة رشيد",
+    "جامعة رويال مصر",
+    "جامعة سفنكس",
+    "جامعة سمنود التكنولوجية",
+    "جامعة سنترال لانكشاير",
+    "جامعة سنجور",
+    "جامعة سوهاج",
+    "جامعة سوهاج الأهلية",
+    "جامعة سيناء",
+    "جامعة شرق بورسعيد الأهلية",
+    "جامعة شرق لندن",
+    "جامعة طنطا",
+    "جامعة طنطا الأهلية",
+    "جامعة طيبة التكنولوجية",
+    "جامعة عين شمس",
+    "جامعة عين شمس الأهلية",
+    "جامعة فاروس بالإسكندرية",
+    "جامعة قنا (جنوب الوادي سابقاً)",
+    "جامعة قناة السويس",
+    "جامعة كفر الشيخ",
+    "جامعة كفر الشيخ الأهلية",
+    "جامعة لندن العالمية",
+    "جامعة مايو",
+    "جامعة مدينة السادات",
+    "مدينة زويل للعلوم والتكنولوجيا",
+    "جامعة مصر الجديدة",
+    "جامعة مصر الدولية",
+    "جامعة مصر للعلوم والتكنولوجيا",
+    "جامعة مصر للمعلوماتية",
+    "جامعة مطروح",
+    "جامعة ممفيس (مصر)",
+    "جامعة ميريت",
+    "جامعة نماء للعلوم والتكنولوجيا",
+    "جامعة هليوبوليس",
+    "جامعة هيرتفوردشاير",
+    "جامعة وادي النيل (مصر)"
+  ];
+
   var STEPS = [
     {id:'who',    label:'الطلب لمين',        q:'الطلب لمين؟',            hint:'عشان نعرف نظبط الشكل والكمية على مين بالظبط.', opts:['شلة أصحاب','دفعة تخرج','مؤسسة']},
     {id:'product',label:'المنتج',            q:'المنتج إيه؟',            hint:'الصور دي من شغل تفصيلة الحقيقي. اختار نوع القطعة اللي دفعتكم محتاجاها.', opts:['هودي','بيسبول','كرو نيك'], photos:true},
@@ -360,7 +512,7 @@
     {id:'pack',   label:'التغليف',           q:'التغليف؟',               hint:'شنطة لكل قطعة، أو تغليف باسم كل طالب، أو بوكس بتفاصيل زيادة.', opts:['عادي','مخصص','محتاج ترشيح']}
   ];
 
-  var state = {who:null, product:null, qty:null, fabric:null, print:null, pack:null};
+  var state = {who:null, product:null, qty:null, fabric:null, print:null, pack:null, uni:null, uniOther:'', college:''};
   var openStep = 0;
 
   var stepsEl   = document.getElementById('steps');
@@ -396,7 +548,7 @@
     }
     return '<div class="chips">' + s.opts.map(function(o){
       return '<button class="chip'+(state[s.id]===o?' on':'')+'" type="button" data-pick="'+s.id+'" data-v="'+esc(o)+'" aria-pressed="'+(state[s.id]===o)+'">'+esc(o)+'</button>';
-    }).join('') + '</div>';
+    }).join('') + '</div>' + (s.id === 'who' ? whoFieldsHTML() : '');
   }
 
   function renderSteps(){
@@ -411,15 +563,19 @@
         + '<div class="step-body"><p class="hint">'+esc(s.hint)+'</p>'+bodyHTML(s)+'</div>'
         + '</div>';
     }).join('');
+    uniSearchEl = null; uniListEl = null;
   }
 
   function renderSummary(){
-    rowsEl.innerHTML = STEPS.map(function(s, i){
-      var v = state[s.id];
-      return '<li><button class="row" type="button" data-jump="'+i+'">'
-        + '<span class="k">'+esc(s.label)+'</span>'
-        + '<span class="v'+(v?'':' empty')+'">'+(v?esc(v):'—')+'</span></button></li>';
-    }).join('');
+    var rows = [];
+    STEPS.forEach(function(s, i){
+      rows.push(rowHTML(s.label, state[s.id], i));
+      if (s.id === 'who' && needsSchool()){
+        rows.push(rowHTML('الجامعة', uniValue(), 0));
+        rows.push(rowHTML('الكلية', (state.college || '').trim(), 0));
+      }
+    });
+    rowsEl.innerHTML = rows.join('');
 
     var n = filled(), total = STEPS.length;
     progBar.style.width = Math.round(n/total*100) + '%';
@@ -453,6 +609,7 @@
       var id = t.getAttribute('data-pick');
       state[id] = t.getAttribute('data-v');
       var idx = STEPS.findIndex(function(s){ return s.id === id; });
+      if (id === 'who' && needsSchool()){ openStep = idx; render(); return; }
       advance(idx);
       return;
     }
@@ -484,6 +641,10 @@
     L.push('رقم الواتساب: ' + (phone || '—'));
     L.push('');
     L.push('الطلب لمين: ' + (state.who || '—'));
+    if (needsSchool()){
+      L.push('الجامعة: ' + (uniValue() || '—'));
+      L.push('الكلية: ' + ((state.college || '').trim() || '—'));
+    }
     L.push('المنتج: ' + (state.product || '—'));
     L.push('عدد القطع التقريبي: ' + (state.qty || '—'));
     L.push('الخامة: ' + (state.fabric || '—'));
@@ -523,6 +684,138 @@
 
   nameEl.addEventListener('input', function(){ peekBody.textContent = buildMessage(); });
   phoneEl.addEventListener('input', function(){ peekBody.textContent = buildMessage(); });
+
+  /* ---------- الجامعة / الكلية ---------- */
+  var uniSearchEl = null, uniListEl = null;
+
+  function needsSchool(){ return state.who === 'دفعة تخرج' || state.who === 'مؤسسة'; }
+
+  function uniValue(){
+    if (state.uni === 'أخرى'){ var o = (state.uniOther || '').trim(); return o || 'أخرى'; }
+    return state.uni || '';
+  }
+
+  function rowHTML(k, v, jump){
+    return '<li><button class="row" type="button" data-jump="'+jump+'">'
+      + '<span class="k">'+esc(k)+'</span>'
+      + '<span class="v'+(v?'':' empty')+'">'+(v?esc(v):'—')+'</span></button></li>';
+  }
+
+  function whoFieldsHTML(){
+    if (!needsSchool()) return '';
+    var otherOpen = (state.uni === 'أخرى');
+    return '<div class="who-fields">'
+      + '<div class="field">'
+      +   '<label for="uniSearch">الجامعة <span class="opt">اختياري — لو مش موجودة اختار «أخرى»</span></label>'
+      +   '<div class="pick">'
+      +     '<input id="uniSearch" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="uniList" aria-autocomplete="list" placeholder="اكتب اسم الجامعة" value="'+esc(state.uni || '')+'">'
+      +     '<div class="pick-list" id="uniList" role="listbox" hidden></div>'
+      +   '</div>'
+      +   '<input id="uniOther" class="uni-other" type="text" placeholder="اكتب اسم الجامعة بالكامل" value="'+esc(state.uniOther || '')+'"'+(otherOpen?'':' hidden')+'>'
+      + '</div>'
+      + '<div class="field">'
+      +   '<label for="collegeInput">الكلية <span class="opt">اختياري</span></label>'
+      +   '<input id="collegeInput" type="text" placeholder="مثال: كلية الألسن" value="'+esc(state.college || '')+'">'
+      + '</div>'
+      + '</div>';
+  }
+
+  function normAr(s){
+    return String(s || '')
+      .replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/[^\u0621-\u064A0-9a-zA-Z ]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  function renderUniList(){
+    if (!uniListEl) return;
+    var raw = (uniSearchEl && uniSearchEl.value) ? uniSearchEl.value.trim() : '';
+    if (state.uni && raw === state.uni) raw = '';
+    var q = normAr(raw);
+    var items = UNIS;
+    if (q){
+      var words = q.split(' ');
+      items = UNIS.filter(function(n){
+        var t = normAr(n);
+        return words.every(function(w){ return t.indexOf(w) >= 0; });
+      });
+    }
+    var h = items.map(function(n){
+      return '<button type="button" role="option" data-uni="'+esc(n)+'"'+(state.uni===n?' class="on"':'')+'>'+esc(n)+'</button>';
+    }).join('');
+    if (!items.length) h = '<p class="none">مفيش نتيجة بالاسم ده — اختار «أخرى» واكتبها.</p>';
+    h += '<button type="button" role="option" class="pick-other" data-uni="أخرى">أخرى — اكتب اسم الجامعة بنفسك</button>';
+    uniListEl.innerHTML = h;
+    uniListEl.hidden = false;
+    if (uniSearchEl) uniSearchEl.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeUniList(){
+    if (uniListEl){ uniListEl.hidden = true; uniListEl.innerHTML = ''; }
+    if (uniSearchEl) uniSearchEl.setAttribute('aria-expanded', 'false');
+  }
+
+  function pickUni(name){
+    state.uni = name;
+    var otherEl = document.getElementById('uniOther');
+    if (uniSearchEl) uniSearchEl.value = name;
+    if (name === 'أخرى'){
+      if (otherEl){ otherEl.hidden = false; otherEl.focus(); }
+    } else {
+      state.uniOther = '';
+      if (otherEl){ otherEl.value = ''; otherEl.hidden = true; }
+    }
+    closeUniList();
+    renderSummary();
+  }
+
+  stepsEl.addEventListener('focusin', function(e){
+    if (e.target && e.target.id === 'uniSearch'){
+      uniSearchEl = e.target;
+      uniListEl = document.getElementById('uniList');
+      renderUniList();
+    }
+  });
+
+  stepsEl.addEventListener('input', function(e){
+    var t = e.target;
+    if (!t || !t.id) return;
+    if (t.id === 'uniSearch'){
+      uniSearchEl = t;
+      uniListEl = document.getElementById('uniList');
+      if (state.uni && t.value.trim() !== state.uni){
+        state.uni = null;
+        state.uniOther = '';
+        var o = document.getElementById('uniOther');
+        if (o){ o.value = ''; o.hidden = true; }
+      }
+      renderUniList();
+      renderSummary();
+    } else if (t.id === 'uniOther'){
+      state.uniOther = t.value;
+      renderSummary();
+    } else if (t.id === 'collegeInput'){
+      state.college = t.value;
+      renderSummary();
+    }
+  });
+
+  stepsEl.addEventListener('click', function(e){
+    var u = e.target.closest('[data-uni]');
+    if (!u) return;
+    e.preventDefault();
+    pickUni(u.getAttribute('data-uni'));
+  });
+
+  document.addEventListener('click', function(e){
+    if (e.target && e.target.closest && e.target.closest('.pick')) return;
+    closeUniList();
+  });
 
   render();
 })();
