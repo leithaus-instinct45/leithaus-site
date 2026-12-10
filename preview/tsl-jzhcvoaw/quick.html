@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>استفسار سريع — تفصيلة جراديويشن (نسخة خاصة)</title>
+<meta name="theme-color" content="#FFFAE3">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fustat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="quick.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="الرئيسية"><img src="logo-96.png" width="40" height="40" alt=""><span><b>تفصيلة جراديويشن</b><span>Tafsela Graduation</span></span></a>
+  <div class="tools"><button type="button" class="theme-toggle" data-theme-toggle aria-label="التبديل للوضع الداكن">☾</button></div>
+</div></header>
+
+<main class="wrap q">
+  <h1>استفسار سريع لدفعتك</h1>
+  <p class="sub">3 خطوات بس، وبعدها بتكمّل معانا على واتساب. مفيش طلب بيتسجّل غير لما تبعت الرسالة.</p>
+
+  <form id="qf" novalidate>
+    <fieldset>
+      <legend><b>١</b> اختار القطعة</legend>
+      <div class="opts" id="piece">
+        <label><input type="radio" name="piece" value="بيسبول جاكت كحلي"><span>بيسبول جاكت كحلي</span></label>
+        <label><input type="radio" name="piece" value="سويت كحلي"><span>سويت كحلي</span></label>
+        <label><input type="radio" name="piece" value="هودي أبيض"><span>هودي أبيض</span></label>
+        <label><input type="radio" name="piece" value="هودي أخضر"><span>هودي أخضر</span></label>
+        <label><input type="radio" name="piece" value="لسه بنختار"><span>لسه بنختار</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><b>٢</b> العدد التقريبي</legend>
+      <div class="opts" id="count">
+        <label><input type="radio" name="count" value="أقل من 20"><span>أقل من 20</span></label>
+        <label><input type="radio" name="count" value="20 – 50"><span>20 – 50</span></label>
+        <label><input type="radio" name="count" value="50 – 100"><span>50 – 100</span></label>
+        <label><input type="radio" name="count" value="أكتر من 100"><span>أكتر من 100</span></label>
+        <label><input type="radio" name="count" value="لسه بنحدد العدد"><span>لسه بنحدد العدد</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><b>٣</b> اسم الدفعة</legend>
+      <input id="batch" name="batch" type="text" autocomplete="off" placeholder="مثلًا: دفعة 2027 — كلية الألسن" aria-label="اسم الدفعة">
+    </fieldset>
+    <p class="err" id="err" role="alert" hidden>اختار القطعة والعدد واكتب اسم الدفعة الأول.</p>
+
+    <div class="review" id="review" hidden aria-live="polite">
+      <b>راجع قبل ما تبعت</b>
+      <p id="rv"></p>
+      <p class="note">الزر ده بيفتح واتساب برسالة جاهزة. الاستفسار ما بيتسجّلش غير لما تبعت الرسالة.</p>
+    </div>
+    <button type="submit" class="btn" id="go">راجع واستفسر على واتساب</button>
+  </form>
+  <p class="full">عايز تخصص طلبك بالكامل (الخامة والتنفيذ والتغليف)؟ <a href="order.html">كمّل بالطلب الكامل</a></p>
+</main>
+<script src="quick.js"></script>
+</body>
+</html>

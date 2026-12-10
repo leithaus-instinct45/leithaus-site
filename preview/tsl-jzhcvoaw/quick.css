@@ -1,0 +1,21 @@
+.q{padding-top:26px;padding-bottom:60px;max-width:640px;}
+.q h1{font-size:28px;font-weight:800;line-height:1.35;}
+.q .sub{margin-top:6px;color:var(--muted);}
+.q fieldset{margin-top:22px;border:1.5px solid var(--line);border-radius:20px;padding:16px;background:var(--card);}
+.q legend{padding:0 8px;font-weight:800;font-size:17px;}
+.q legend b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--coral);color:var(--on-coral);margin-inline-end:8px;font-size:14px;}
+.opts{display:flex;flex-wrap:wrap;gap:8px;}
+.opts label{position:relative;}
+.opts input{position:absolute;opacity:0;inset:0;cursor:pointer;}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;font-size:15px;}
+.opts input:checked+span{background:var(--coral);color:var(--on-coral);border-color:var(--coral);}
+.opts input:focus-visible+span{outline:3px solid var(--lav);outline-offset:2px;}
+#batch{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--fg);padding:10px 14px;font:500 16px 'Fustat',sans-serif;}
+#batch:focus-visible{outline:3px solid var(--lav);outline-offset:2px;}
+.err{margin-top:14px;color:var(--coral-text);font-weight:700;}
+.review{margin-top:18px;border:1.5px dashed var(--coral);border-radius:18px;padding:14px 16px;}
+.review p{margin-top:4px;}
+.review .note{color:var(--muted);font-size:14px;}
+#go{margin-top:18px;width:100%;}
+.full{margin-top:20px;text-align:center;color:var(--muted);}
+.full a{color:var(--coral-text);font-weight:800;}

@@ -1,0 +1,23 @@
+/* Shared design tokens — Light (default) and Dark. Brand: Coral #FF837D · Cream #FFFAE3 · Ink #191919 */
+:root,[data-theme="light"]{
+  --bg:#FFFAE3; --fg:#191919; --bg-rgb:255,250,227; --fg-rgb:25,25,25;
+  --coral:#FF837D; --coral-text:#A94240; --on-coral:#191919;
+  --sage:#376B5C; --lav:#4452C8; --lav-rgb:68,82,200;
+  --panel:#FFF3C9; --line:rgba(25,25,25,.16); --muted:rgba(25,25,25,.74); --faint:rgba(25,25,25,.62);
+  --card:rgba(25,25,25,.04); --card-b:rgba(25,25,25,.16);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#191919; --fg:#FFFAE3; --bg-rgb:25,25,25; --fg-rgb:255,250,227;
+  --coral:#FF837D; --coral-text:#FF837D; --on-coral:#191919;
+  --sage:#5D9B89; --lav:#BDC7FF; --lav-rgb:189,199,255;
+  --panel:#131313; --line:rgba(255,250,227,.16); --muted:rgba(255,250,227,.72); --faint:rgba(255,250,227,.6);
+  --card:rgba(255,250,227,.045); --card-b:rgba(255,250,227,.18);
+  color-scheme:dark;
+}
+/* the thread art is cream on transparent: invert it on the light theme */
+[data-theme="light"] .band{filter:invert(1);opacity:.1 !important;}
+
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;font-size:19px;line-height:1;}
+.theme-toggle:hover{background:var(--card);}
+.theme-toggle:focus-visible{outline:3px solid var(--lav);outline-offset:3px;}
