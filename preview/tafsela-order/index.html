@@ -402,6 +402,45 @@
   .field select:focus{outline:none;border-color:var(--coral);}
   .field input[type="date"]{color-scheme:dark;}
   .row .v[data-empty]{color:rgba(255,250,227,.28);font-weight:600;}
+
+  /* ---------- V1.1: colour palette, size guide, uploads ---------- */
+  .pal{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;}
+  @media (max-width:520px){.pal{grid-template-columns:repeat(6,minmax(0,1fr));}}
+  .sw{padding:0;border:2px solid rgba(255,250,227,.18);border-radius:12px;background:none;cursor:pointer;
+      aspect-ratio:1;display:block;overflow:hidden;transition:border-color .16s,transform .16s;}
+  .sw span{display:block;width:100%;height:100%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.22);}
+  .sw:hover{transform:translateY(-1px);border-color:rgba(255,131,125,.55);}
+  .sw.on{border-color:var(--coral);box-shadow:0 0 0 2px rgba(255,131,125,.38);}
+  .guide{margin-top:14px;border:1.5px solid rgba(255,250,227,.14);border-radius:16px;padding:0 14px;
+      background:rgba(255,250,227,.03);}
+  .guide summary{cursor:pointer;font-size:13.5px;font-weight:800;color:var(--cream);padding:13px 0;list-style:none;}
+  .guide summary::-webkit-details-marker{display:none;}
+  .guide summary::after{content:"+";float:inline-end;color:var(--coral);font-weight:800;font-size:16px;}
+  .guide[open] summary::after{content:"–";}
+  .guide[open]{padding-bottom:14px;}
+  .gt{width:100%;border-collapse:collapse;}
+  .gt th,.gt td{padding:7px 6px;text-align:center;font-size:13px;border-bottom:1px solid rgba(255,250,227,.08);}
+  .gt th{color:var(--faint);font-weight:700;font-size:12px;}
+  .gt td{color:var(--cream);font-weight:700;}
+  .gt td:first-child{color:var(--coral);font-weight:800;}
+  .upl{margin-top:10px;}
+  .upl-btn{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:inherit;
+      font-size:14px;font-weight:700;color:var(--cream);background:rgba(255,250,227,.05);
+      border:1.5px dashed rgba(255,250,227,.30);border-radius:14px;padding:11px 16px;}
+  .upl-btn:hover{border-color:var(--coral);color:var(--coral);}
+  .upl-btn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
+  .upl-prev{margin-top:11px;display:flex;align-items:center;gap:12px;}
+  .upl-prev img{width:76px;height:76px;object-fit:cover;border-radius:12px;border:1.5px solid rgba(255,250,227,.18);}
+  .upl-prev .mini{margin:0;word-break:break-all;}
+  .upl-x{margin-top:6px;font-family:inherit;font-size:12px;font-weight:700;color:var(--coral);
+      background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;}
+  .done-btn{display:block;width:100%;margin-top:16px;font-family:inherit;font-size:16px;font-weight:800;
+      color:var(--ink);background:var(--sage);border:none;border-radius:16px;padding:15px;cursor:pointer;
+      transition:filter .18s;}
+  .done-btn:hover{filter:brightness(1.06);}
+  .done-btn:active{transform:scale(.995);}
+  .sznote{margin-top:9px;font-size:12.5px;font-weight:700;color:var(--coral);min-height:0;}
+  .sznote:empty{display:none;}
 </style>
 </head>
 <body>
@@ -648,21 +687,36 @@
 
   var YEARS = ['2026','2027','2028','2029','2030'];
   var AUD = ['دفعة','شلة','مؤسسة'];
-  var BATCH_CHIPS = ['أقل من 50','50–100','100–200','200–400','أكثر من 400'];
-  var SIZES = ['S','M','L','XL','2XL','3XL'];
-  var COLORS = ['أسود','كحلي','عنابي','زيتي','بيج','محتاج ترشيح'];
+  var BATCH_CHIPS = ['من 10 لـ 50','من 50 لـ 100','من 100 لـ 200','من 200 لـ 400','أكثر من 400'];
+  var SIZES = ['M','L','XL','2XL','3XL'];
+  var PALETTE = [
+    {n:'أسود',h:'#141414'},{n:'رمادي غامق',h:'#3B3B3B'},{n:'رمادي',h:'#7C7C7C'},{n:'رمادي فاتح',h:'#C6C6C6'},
+    {n:'أبيض',h:'#F6F4EF'},{n:'كريمي',h:'#F0E4CC'},{n:'بيج',h:'#D8C3A5'},{n:'كراميل',h:'#B07B4F'},
+    {n:'بني',h:'#6B4A32'},{n:'كحلي',h:'#1C2A4A'},{n:'أزرق ملكي',h:'#25439B'},{n:'أزرق فاتح',h:'#7FA8D9'},
+    {n:'تركواز',h:'#2E8C8C'},{n:'أخضر بوتل',h:'#1F4D3B'},{n:'زيتي',h:'#5A6B3B'},{n:'أخضر فاتح',h:'#9BC08F'},
+    {n:'أصفر خردل',h:'#C9A227'},{n:'برتقالي',h:'#D2691E'},{n:'كورال',h:'#FF837D'},{n:'أحمر',h:'#B3261E'},
+    {n:'عنابي',h:'#6E1F2A'},{n:'وردي',h:'#E39AA6'},{n:'موف',h:'#6B4E71'},{n:'بنفسجي',h:'#4B2E83'}
+  ];
+  var SIZE_GUIDE = [
+    {s:'M',   w:'55 – 65',  l:'66', d:'57'},
+    {s:'L',   w:'65 – 75',  l:'68', d:'59'},
+    {s:'XL',  w:'75 – 85',  l:'70', d:'61'},
+    {s:'2XL', w:'85 – 95',  l:'72', d:'63'},
+    {s:'3XL', w:'95 – 110', l:'74', d:'65'}
+  ];
+  var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
   var PRODUCTS = [
-    {name:'هودي', img:'prod-hoodie.jpg', alt:'هودي تفصيلة بلونين مع طبعة دفعة',
+    {name:'هودي', img:'prod-hoodie.jpg?v=2', alt:'هودي أسود بقصة واسعة — تصور مبدئي',
      desc:'أتقله وأدفاه في التلاتة. بيتلبس الشتا كله، وبيفضل ملبوس بعد التخرج سنين.',
      fab:[{n:'ميلتون', d:'تريكو تقيل بوبرة من جوه: أدفأ حاجة، وبيحافظ على شكله بعد الغسيل.'},
           {n:'بلوش',   d:'وبرة طويلة ناعمة على الجلد: دافي جدًا، بس بيفقد نعومته بعد لبس قليل.'},
           {n:'مخلوط',  d:'قطن مع بوليستر: في النص في السعر والدفا، وأقل انكماش من القطن الصافي.'}]},
-    {name:'جاكيت بيسبول', img:'prod-baseball.jpg', alt:'جاكيت بيسبول تفصيلة بخطوط على الكم',
+    {name:'جاكيت بيسبول', img:'prod-baseball.jpg?v=2', alt:'جاكيت بيسبول بجسم أسود وأكمام كريمي — تصور مبدئي',
      desc:'سحاب وياقة وأكمام بلون تاني. بيتلبس فوق التيشرت في الربيع والخريف، وأخف من الهودي.',
      fab:[{n:'شل ميلتون', d:'وش خارجي تقيل وماسك نفسه: أدفأ وأشكل، وبيستحمل الاستخدام اليومي.'},
           {n:'شل قطن تريكو', d:'وش خفيف وناعم: مناسب للجو المعتدل، وبيطلع فيه الطبع أوضح.'},
           {n:'شل مخلوط', d:'قطن مع بوليستر: أرخص من الاتنين، وبيلبس حلو لو الجو مش بارد قوي.'}]},
-    {name:'تيشرت', img:'prod-crewneck.jpg', alt:'تيشرت كرو نيك أسود بطبعة دفعة',
+    {name:'تيشرت', img:'prod-tshirt.jpg?v=2', alt:'تيشرت أسود كرو نيك — تصور مبدئي',
      desc:'أخف وأرخص قطعة عندنا. بيتلبس طول الصيف، وبياخد الطبعة أوضح من التلاتة.',
      fab:[{n:'قطن جيرسي', d:'قطن تريكو خفيف بيتهوى: الاستخدام اليومي، وأرخص خامة.'},
           {n:'قطن ممشط',   d:'أملس وأنعم من الجيرسي العادي، وبيصمد في الغسيل أكتر.'},
@@ -677,11 +731,11 @@
   var DES_NAMING = ['كل طالب اسمه','اسم واحد للكل'];
   var GOVS = ['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','البحيرة','المنوفية','الغربية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','شمال سيناء','جنوب سيناء','بني سويف','الفيوم','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','مطروح'];
   var ADDS = [
-    {id:'hoodie',   name:'هودي مطبوع',     note:'عليه اسم الكلية والسنة، وبيتلبس بعد التخرج', img:'add-hoodie.jpg'},
-    {id:'keychain', name:'ميدالية بالصورة', note:'أكريليك بصورة الطالب واسمه',                 img:'add-keychain.jpg'},
-    {id:'props',    name:'بروبس تصوير',     note:'بروبس فوتوبوث لصور يوم التخرج',             img:'add-props.jpg'},
-    {id:'shades',   name:'نضارة Senior',    note:'مكتوب عليها سنة التخرج',                    img:'add-shades.jpg'},
-    {id:'cert',     name:'شهادة مطبوعة',    note:'شهادة تخرج باسم الطالب',                    img:'add-flat.jpg'}
+    {id:'hoodie',   name:'هودي مطبوع',     note:'عليه اسم الكلية والسنة، وبيتلبس بعد التخرج', img:'add-hoodie.jpg?v=2'},
+    {id:'keychain', name:'ميدالية بالصورة', note:'أكريليك بصورة الطالب واسمه',                 img:'add-keychain.jpg?v=2'},
+    {id:'props',    name:'بروبس تصوير',     note:'بروبس فوتوبوث لصور يوم التخرج',             img:'add-props.jpg?v=2'},
+    {id:'shades',   name:'نضارة Senior',    note:'مكتوب عليها سنة التخرج',                    img:'add-shades.jpg?v=2'},
+    {id:'cert',     name:'شهادة مطبوعة',    note:'شهادة تخرج باسم الطالب',                    img:'add-flat.jpg?v=2'}
   ];
   var TIERS = [
     {id:'basic', name:'أساسي', desc:'القطعة والتخصيص عليها',        adds:[]},
@@ -691,11 +745,11 @@
   var STAGES = [
     {id:'who',      q:'الطلب لمين؟',                       hint:'عشان نظبط الكمية والتنفيذ على حجم الطلب.'},
     {id:'school',   q:'الجامعة والكلية والسنة',            hint:'اللي بتكتبه هنا هو اللي بيتطبع على القطعة.'},
-    {id:'product',  q:'المنتج إيه؟',                       hint:'اختار القطعة اللي دفعتكم محتاجاها. الصور دي من شغل تفصيلة الحقيقي.'},
+    {id:'product',  q:'المنتج إيه؟',                       hint:'اختار القطعة اللي دفعتكم محتاجاها. الصور دي تصور مبدئي للشكل اللي مستهدفينه.'},
     {id:'fabric',   q:'الخامة إيه؟',                       hint:'الخامة بتتحدد على حسب القطعة، وكل واحدة ليها فرق حقيقي في الدفا والتقفيلة.'},
     {id:'exec',     q:'التنفيذ إيه؟',                      hint:'تطريز ولا طباعة — الفرق في الشكل وفي عمر القطعة.'},
     {id:'design',   q:'الديزاين؟',                         hint:'إيه اللي بيتكتب، وفين مكانه، وباسم مين.'},
-    {id:'size',     q:'اللون والمقاسات',                   hint:'اللون واحد للدفعة، والمقاسات بتتوزع على عدد القطع.'},
+    {id:'size',     q:'اللون والمقاسات',                   hint:'اختار اللون — واحد للقطعة كلها أو ألوان مختلطة — وقسّم المقاسات على عدد القطع.'},
     {id:'add',      q:'الإضافات',                          hint:'كل إضافة لوحدها، زوّد أو شيل براحتك.'},
     {id:'tier',     q:'الباكدج',                           hint:'الباكدج بتجمع لك إضافات جاهزة، وبعدها تقدر تعدل براحتك.'},
     {id:'delivery', q:'التسليم',                           hint:'بنحجز التاريخ من بدري، وعينة قبل التنفيذ متاحة.'},
@@ -707,7 +761,8 @@
     uni:null, uniOther:'', college:'', year:null,
     product:null, fabric:null, exec:null,
     dcontent:null, dplace:null, dnaming:null,
-    color:null, sizes:{}, adds:{}, tier:null,
+    colorMode:'one', color:null, cBody:null, cSleeve:null, colorNote:'', colorImg:null,
+    designImg:null, sizes:{}, adds:{}, tier:null,
     date:'', gov:'', contact:'', phone:''
   };
   var openStep = 0;
@@ -729,7 +784,51 @@
 
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
-  function digits(s){ return String(s||'').replace(/[^0-9]/g,''); }
+  function digits(s){
+    return String(s||'').replace(/[\u0660-\u0669]/g, function(c){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)); })
+      .replace(/[^0-9]/g,'');
+  }
+  function iso(s){ return '\u2066' + s + '\u2069'; }
+  function arDate(v){
+    if (!v) return '';
+    var p = String(v).split('-');
+    if (p.length !== 3) return String(v);
+    var d = parseInt(p[2],10), m = parseInt(p[1],10) - 1;
+    if (isNaN(d) || m < 0 || m > 11) return String(v);
+    return ar(d) + ' ' + MONTHS[m] + ' ' + ar(p[0]);
+  }
+  function colorLabel(){
+    var parts = [];
+    if (state.colorMode === 'mix'){
+      if (state.cBody) parts.push('الجسم ' + state.cBody);
+      if (state.cSleeve) parts.push('الأكمام ' + state.cSleeve);
+    } else if (state.color){
+      parts.push(state.color);
+    }
+    if (state.colorNote) parts.push('لون مطلوب: ' + state.colorNote);
+    return parts.join(' · ');
+  }
+  function colorReady(){
+    if (state.colorNote) return true;
+    if (state.colorMode === 'mix') return !!(state.cBody && state.cSleeve);
+    return !!state.color;
+  }
+  function palette(field, cur){
+    return '<div class="pal">' + PALETTE.map(function(c){
+      var on = (cur === c.n);
+      return '<button type="button" class="sw'+(on?' on':'')+'" data-pick="'+field+'" data-v="'+esc(c.n)+'"'
+        + ' title="'+esc(c.n)+'" aria-label="'+esc(c.n)+'" aria-pressed="'+on+'"><span style="background:'+c.h+'"></span></button>';
+    }).join('') + '</div>';
+  }
+  function uploadHTML(kind, label, hint){
+    var cur = state[kind];
+    return '<div class="upl">'
+      + '<label class="upl-btn"><input type="file" accept="image/*" data-upload="'+kind+'"><span>'+esc(label)+'</span></label>'
+      + (cur ? '<div class="upl-prev"><img src="'+cur.url+'" alt=""><div><p class="mini">'+esc(cur.name)+'</p>'
+              + '<button type="button" class="upl-x" data-clear="'+kind+'">شيل الصورة</button></div></div>' : '')
+      + (hint ? '<p class="mini">'+esc(hint)+'</p>' : '')
+      + '</div>';
+  }
   function idxOf(id){ for (var i=0;i<STAGES.length;i++){ if (STAGES[i].id===id) return i; } return 0; }
   function uniValue(){
     if (state.uni === 'أخرى'){ var o=(state.uniOther||'').trim(); return o || 'أخرى'; }
@@ -739,7 +838,7 @@
   function addsCount(){ return addsList().length; }
   function sizeTotal(){ var t=0; for (var k in state.sizes){ t += (parseInt(state.sizes[k],10)||0); } return t; }
   function sizeText(){ return SIZES.filter(function(s){ return (parseInt(state.sizes[s],10)||0) > 0; })
-      .map(function(s){ return s + ' ' + ar(state.sizes[s]); }).join(' · '); }
+      .map(function(s){ return iso(s + ' ' + ar(state.sizes[s])); }).join(' · '); }
   function sameSet(a, b){
     if (a.length !== b.length) return false;
     for (var i=0;i<a.length;i++){ if (b.indexOf(a[i]) < 0) return false; }
@@ -764,7 +863,7 @@
     if (id==='fabric')   return !!state.fabric;
     if (id==='exec')     return !!state.exec;
     if (id==='design')   return !!(state.dcontent && state.dplace && state.dnaming);
-    if (id==='size')     return !!(state.color && sizeTotal() > 0);
+    if (id==='size')     return !!(colorReady() && sizeTotal() > 0 && (!state.countNum || sizeTotal() === state.countNum));
     if (id==='add')      return addsCount() > 0;
     if (id==='tier')     return !!state.tier;
     if (id==='delivery') return !!(state.date && state.gov);
@@ -822,7 +921,8 @@
   }
 
   function productBody(){
-    var h = '<div class="prod-row">' + PRODUCTS.map(function(p){
+    var h = '<span class="refbadge">تصور مبدئي</span>';
+    h += '<div class="prod-row">' + PRODUCTS.map(function(p){
       var on = (state.product === p.name);
       return '<button class="ph'+(on?' on':'')+'" type="button" data-pick="product" data-v="'+esc(p.name)+'" aria-pressed="'+on+'">'
         + '<span class="frame"><img src="'+p.img+'" alt="'+esc(p.alt)+'" width="800" height="800" loading="lazy" decoding="async">'
@@ -830,6 +930,7 @@
         + '<span class="cap">'+esc(p.name)+'</span>'
         + '<span class="pdesc">'+esc(p.desc)+'</span></button>';
     }).join('') + '</div>';
+    h += '<p class="mini">الصور دي صور مرجعية للشكل اللي مستهدفينه، مش شغل تفصيلة النهائي.</p>';
     return h;
   }
 
@@ -841,13 +942,42 @@
   }
 
   function sizeBody(){
-    var h = '<div class="grp"><span class="grp-l">اللون</span>' + chips('color', COLORS, state.color) + '</div>';
+    var h = '<div class="grp"><span class="grp-l">اللون</span><div class="chips">'
+      + [['one','لون واحد للقطعة'],['mix','ألوان مختلطة (جسم وأكمام)']].map(function(m){
+          var on = (state.colorMode === m[0]);
+          return '<button class="chip'+(on?' on':'')+'" type="button" data-cmode="'+m[0]+'" aria-pressed="'+on+'">'+m[1]+'</button>';
+        }).join('') + '</div>';
+
+    if (state.colorMode === 'mix'){
+      h += '<div class="grp"><span class="grp-l">لون الجسم</span>' + palette('cBody', state.cBody)
+        + (state.cBody ? '<p class="mini">المختار: '+esc(state.cBody)+'</p>' : '') + '</div>';
+      h += '<div class="grp"><span class="grp-l">لون الأكمام</span>' + palette('cSleeve', state.cSleeve)
+        + (state.cSleeve ? '<p class="mini">المختار: '+esc(state.cSleeve)+'</p>' : '') + '</div>';
+    } else {
+      h += '<div class="grp"><span class="grp-l">اختار اللون من الباليتة</span>' + palette('color', state.color)
+        + (state.color ? '<p class="mini">المختار: '+esc(state.color)+'</p>' : '') + '</div>';
+    }
+
+    h += '<div class="grp"><span class="grp-l">لون مش في القايمة</span>'
+      + '<div class="field"><input id="colorNote" type="text" placeholder="اكتب اللون اللي في دماغك، مثال: تركواز غامق" value="'+esc(state.colorNote||'')+'"></div>'
+      + uploadHTML('colorImg', 'ارفع صورة اللون المرجعية', 'صورة اللون بتتعرض هنا وبتتبعت مع الطلب على واتساب.')
+      + '</div>';
+
     h += '<div class="grp"><span class="grp-l">توزيع المقاسات</span><div class="sizegrid">'
       + SIZES.map(function(s){
           var v = state.sizes[s] ? ar(state.sizes[s]) : '';
           return '<label class="sz"><span>'+s+'</span><input type="text" inputmode="numeric" data-size="'+s+'" value="'+esc(v)+'" placeholder="٠"></label>';
         }).join('') + '</div>';
-    h += '<p class="szsum" id="szSum">' + sizeSumText() + '</p></div>';
+    h += '<p class="szsum" id="szSum">' + sizeSumText() + '</p>';
+    h += '<details class="guide"><summary>دليل المقاسات: الوزن والطول والعرض</summary>'
+      + '<p class="mini" style="margin-top:0">المقاسات دي بتنطبق على الهودي والجاكيت والتيشرت.</p>'
+      + '<table class="gt"><thead><tr><th>المقاس</th><th>الوزن (كجم)</th><th>الطول (سم)</th><th>العرض (سم)</th></tr></thead><tbody>'
+      + SIZE_GUIDE.map(function(r){
+          return '<tr><td>'+r.s+'</td><td dir="ltr">'+r.w+'</td><td>'+r.l+'</td><td>'+r.d+'</td></tr>';
+        }).join('')
+      + '</tbody></table></details>';
+    h += '<p class="sznote" id="szErr"></p>';
+    h += '<button type="button" class="done-btn" data-done="size">تمام — كمّل</button></div>';
     return h;
   }
 
@@ -867,7 +997,9 @@
     var h = '<div class="grp"><span class="grp-l">إيه اللي بيتكتب</span>' + chips('dcontent', DES_CONTENT, state.dcontent) + '</div>';
     h += '<div class="grp"><span class="grp-l">مكانه فين</span>' + chips('dplace', DES_PLACE, state.dplace) + '</div>';
     h += '<div class="grp"><span class="grp-l">الأسماء</span>' + chips('dnaming', DES_NAMING, state.dnaming) + '</div>';
-    h += '<p class="mini">لو عندك لوجو الكلية، ابعته على واتساب مع الطلب وإحنا نظبطه على التصميم.</p>';
+    h += '<div class="grp"><span class="grp-l">صورة الديزاين</span>'
+      + uploadHTML('designImg', 'ارفع صورة الديزاين اللي عايزه', 'النسخة دي تجريبية ومفيش سيرفر: الصورة بتتعرض عندك وبتتبعت مع الطلب على واتساب.')
+      + '</div>';
     return h;
   }
 
@@ -890,7 +1022,7 @@
           + '<span class="tn">'+esc(t.name)+'</span><span class="td">'+esc(t.desc)+'</span>'
           + '<span class="td">'+(t.adds.length ? (ar(t.adds.length)+' إضافات') : 'من غير إضافات')+'</span></button>';
       }).join('') + '</div>'
-      + '<p class="mini">الباكدج بتحدد الإضافات، وتقدر تزوّد أو تشيل أي إضافة بعدها من خطوة الإضافات.</p>';
+      + '<p class="mini">الباكدج بتضيف إضافاتها من غير ما تشيل اللي انت مختاره، وبعدها تزوّد أو تشيل براحتك من خطوة الإضافات.</p>';
   }
 
   function deliveryBody(){
@@ -915,12 +1047,14 @@
       ['الخامة', state.fabric || '—'],
       ['التنفيذ', state.exec || '—'],
       ['الديزاين', [state.dcontent, state.dplace, state.dnaming].filter(function(x){return !!x;}).join(' · ') || '—'],
-      ['اللون', state.color || '—'],
+      ['اللون', colorLabel() || '—'],
       ['المقاسات', sizeText() || '—'],
+      state.designImg ? ['صورة الديزاين', state.designImg.name] : null,
+      state.colorImg ? ['صورة اللون', state.colorImg.name] : null,
       ['الإضافات', addsCount() ? addsList().map(function(a){ return a.name; }).join('، ') : '—'],
       ['الباكدج', tierName() || '—'],
-      ['التسليم', [state.date, state.gov].filter(function(x){return !!x;}).join(' · ') || '—']
-    ];
+      ['التسليم', [arDate(state.date), state.gov].filter(function(x){return !!x;}).join(' · ') || '—']
+    ].filter(function(r){ return !!r; });
     return rows.map(function(r){
       return '<div class="rl"><span class="rk">'+esc(r[0])+'</span><span class="rv">'+esc(r[1])+'</span></div>';
     }).join('');
@@ -954,10 +1088,10 @@
     if (id==='fabric')   return state.fabric || '';
     if (id==='exec')     return state.exec || '';
     if (id==='design')   return [state.dcontent, state.dplace].filter(function(x){return !!x;}).join(' · ');
-    if (id==='size')     return [state.color, sizeTotal() ? (ar(sizeTotal())+' قطعة') : ''].filter(function(x){return !!x;}).join(' · ');
+    if (id==='size')     return [colorLabel(), sizeTotal() ? (ar(sizeTotal())+' قطعة') : ''].filter(function(x){return !!x;}).join(' · ');
     if (id==='add')      return addsCount() ? (ar(addsCount()) + ' إضافات') : '';
     if (id==='tier')     return tierName();
-    if (id==='delivery') return [state.date, state.gov].filter(function(x){return !!x;}).join(' · ');
+    if (id==='delivery') return [arDate(state.date), state.gov].filter(function(x){return !!x;}).join(' · ');
     return '';
   }
 
@@ -997,10 +1131,10 @@
       rowHTML('الخامة', state.fabric || '', 3),
       rowHTML('التنفيذ', state.exec || '', 4),
       rowHTML('الديزاين', [state.dcontent, state.dplace, state.dnaming].filter(function(x){return !!x;}).join(' · '), 5),
-      rowHTML('اللون والمقاسات', [state.color, sizeText()].filter(function(x){return !!x;}).join(' · '), 6),
+      rowHTML('اللون والمقاسات', [colorLabel(), sizeText()].filter(function(x){return !!x;}).join(' · '), 6),
       rowHTML('الإضافات', addTxt, 7),
       rowHTML('الباكدج', tierName(), 8),
-      rowHTML('التسليم', [state.date, state.gov].filter(function(x){return !!x;}).join(' · '), 9)
+      rowHTML('التسليم', [arDate(state.date), state.gov].filter(function(x){return !!x;}).join(' · '), 9)
     ].join('');
 
     var n = filledCount(), total = STAGES.length;
@@ -1104,13 +1238,33 @@
         if (state.product !== v){ state.fabric = null; }
         state.product = (state.product === v) ? null : v;
       } else if (field === 'dcontent' || field === 'dplace' || field === 'dnaming' ||
-                 field === 'color' || field === 'fabric' || field === 'exec' || field === 'year'){
+                 field === 'color' || field === 'cBody' || field === 'cSleeve' ||
+                 field === 'fabric' || field === 'exec' || field === 'year'){
         state[field] = (state[field] === v) ? null : v;
       }
       var stage = {aud:'who', count:'who', year:'school', product:'product', fabric:'fabric', exec:'exec',
-                   dcontent:'design', dplace:'design', dnaming:'design', color:'size'}[field] || 'who';
+                   dcontent:'design', dplace:'design', dnaming:'design',
+                   color:'size', cBody:'size', cSleeve:'size'}[field] || 'who';
       render();
+      if (stage === 'size') return;   // size stage closes only on «تمام»
       touch(stage);
+      return;
+    }
+    var cm = e.target.closest('[data-cmode]');
+    if (cm){ state.colorMode = cm.getAttribute('data-cmode'); render(); return; }
+    var cl = e.target.closest('[data-clear]');
+    if (cl){ state[cl.getAttribute('data-clear')] = null; render(); return; }
+    var dn = e.target.closest('[data-done]');
+    if (dn){
+      var errEl = document.getElementById('szErr');
+      if (!colorReady()){ if (errEl) errEl.textContent = 'اختار اللون الأول، أو اكتب لون في الخانة.'; return; }
+      if (!sizeTotal()){ if (errEl) errEl.textContent = 'اكتب عدد القطع في مقاس واحد على الأقل.'; return; }
+      if (state.countNum && sizeTotal() !== state.countNum){
+        if (errEl) errEl.textContent = 'التوزيع ' + ar(sizeTotal()) + ' قطعة، والعدد المطلوب ' + ar(state.countNum) + '. ظبط المقاسات الأول.';
+        return;
+      }
+      if (errEl) errEl.textContent = '';
+      advance(idxOf('size'));
       return;
     }
     var a = e.target.closest('[data-add]');
@@ -1120,9 +1274,10 @@
       var tid = t.getAttribute('data-tier'), tier = null;
       for (var i=0;i<TIERS.length;i++){ if (TIERS[i].id===tid) tier = TIERS[i]; }
       if (tier){
-        var fresh = {};
-        tier.adds.forEach(function(x){ fresh[x] = true; });
-        state.adds = fresh; state.tier = tid;
+        var next = {};
+        for (var kk in state.adds){ if (state.adds[kk]) next[kk] = true; }
+        tier.adds.forEach(function(x){ next[x] = true; });
+        state.adds = next; state.tier = tid;
       }
       render(); touch('tier'); return;
     }
@@ -1178,9 +1333,23 @@
       if (n) state.sizes[s] = parseInt(n,10); else delete state.sizes[s];
       var el = document.getElementById('szSum');
       if (el) el.textContent = sizeSumText();
+      var er = document.getElementById('szErr');
+      if (er) er.textContent = '';
       renderSummary();
-      touch('size');
       return;
+    }
+    if (t.id === 'colorNote'){ state.colorNote = t.value; renderSummary(); return; }
+  });
+
+  stepsEl.addEventListener('change', function(e){
+    var f = e.target;
+    if (f && f.getAttribute && f.getAttribute('data-upload')){
+      var kind = f.getAttribute('data-upload');
+      var file = f.files && f.files[0];
+      if (!file) return;
+      if (file.type && file.type.indexOf('image') !== 0) return;
+      state[kind] = { name: file.name, url: URL.createObjectURL(file) };
+      render();
     }
   });
 
@@ -1230,9 +1399,12 @@
     L.push('المحتوى: ' + (state.dcontent || '—'));
     L.push('المكان: ' + (state.dplace || '—'));
     L.push('الأسماء: ' + (state.dnaming || '—'));
+    L.push('صورة الديزاين: ' + (state.designImg ? state.designImg.name + ' — هتتبعت مع الطلب في نفس المحادثة' : 'مفيش'));
     L.push('');
     L.push('— اللون والمقاسات —');
-    L.push('اللون: ' + (state.color || '—'));
+    L.push('طريقة اللون: ' + (state.colorMode === 'mix' ? 'ألوان مختلطة (جسم وأكمام)' : 'لون واحد للقطعة'));
+    L.push('اللون: ' + (colorLabel() || '—'));
+    if (state.colorImg) L.push('صورة اللون: ' + state.colorImg.name + ' — هتتبعت مع الطلب في نفس المحادثة');
     L.push('المقاسات: ' + (sizeText() || '—'));
     L.push('');
     L.push('— الإضافات (' + ar(addsCount()) + ') —');
@@ -1241,7 +1413,7 @@
     L.push('الباكدج: ' + (tierName() || '—'));
     L.push('');
     L.push('— التسليم —');
-    L.push('التاريخ المطلوب: ' + (state.date || '—'));
+    L.push('التاريخ المطلوب: ' + (arDate(state.date) || '—'));
     L.push('المحافظة: ' + (state.gov || '—'));
     L.push('');
     L.push('السعر بيتحدد بعد مراجعة الطلب.');
