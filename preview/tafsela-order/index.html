@@ -311,6 +311,18 @@
   .recap .rl:last-child{border-bottom:none;}
   .recap .rk{font-size:13px;font-weight:600;color:var(--faint);}
   .recap .rv{font-size:14px;font-weight:700;color:var(--cream);text-align:end;}
+
+  .ph{text-align:start;}
+  .ph .pdesc{display:block;margin-top:5px;font-size:11.5px;font-weight:600;color:var(--faint);line-height:1.6;}
+  .fab{display:grid;gap:8px;}
+  .fopt{width:100%;text-align:start;font-family:inherit;cursor:pointer;
+    background:rgba(255,250,227,.045);border:1.5px solid rgba(255,250,227,.16);border-radius:16px;
+    padding:11px 13px;transition:border-color .18s,background .18s;-webkit-tap-highlight-color:transparent;}
+  .fopt:hover{border-color:rgba(255,131,125,.45);}
+  .fopt.on{border-color:var(--coral);background:rgba(255,131,125,.10);}
+  .fopt .fn{display:block;font-size:14.5px;font-weight:800;color:var(--cream);line-height:1.4;}
+  .fopt.on .fn{color:var(--coral);}
+  .fopt .fd{display:block;margin-top:3px;font-size:12px;font-weight:600;color:var(--faint);line-height:1.65;}
 </style>
 </head>
 <body>
@@ -559,8 +571,25 @@
   ];
 
   var YEARS   = ['2026','2027','2028','2029','2030'];
-  var FABRICS = ['قطن ميلتون','مخلوط','أسبون','بلوش','محتاج ترشيح من تفصيلة'];
   var SIZES   = ['S','M','L','XL','2XL','3XL'];
+  var PRODUCTS = [
+    {name:'هودي', img:'prod-hoodie.jpg', alt:'هودي تفصيلة بلونين مع طبعة دفعة',
+     desc:'أتقله وأدفاه في التلاتة. بيتلبس الشتا كله، وبيفضل ملبوس بعد التخرج سنين.',
+     fab:[{n:'ميلتون', d:'تريكو تقيل بوبرة من جوه: أدفأ حاجة، وبيحافظ على شكله بعد الغسيل.'},
+          {n:'بلوش',   d:'وبرة طويلة ناعمة على الجلد: دافي جدًا، بس بيفقد نعومته بعد لبس قليل.'},
+          {n:'مخلوط',  d:'قطن مع بوليستر: في النص في السعر والدفا، وأقل انكماش من القطن الصافي.'}]},
+    {name:'جاكيت بيسبول', img:'prod-baseball.jpg', alt:'جاكيت بيسبول تفصيلة بخطوط على الكم',
+     desc:'سحاب وياقة وأكمام بلون تاني. بيتلبس فوق التيشرت في الربيع والخريف، وأخف من الهودي.',
+     fab:[{n:'شل ميلتون', d:'وش خارجي تقيل وماسك نفسه: أدفأ وأشكل، وبيستحمل الاستخدام اليومي.'},
+          {n:'شل قطن تريكو', d:'وش خفيف وناعم: مناسب للجو المعتدل، وبيطلع فيه الطبع أوضح.'},
+          {n:'شل مخلوط', d:'قطن مع بوليستر: أرخص من الاتنين، وبيلبس حلو لو الجو مش بارد قوي.'}]},
+    {name:'تيشرت', img:'prod-crewneck.jpg', alt:'تيشرت كرو نيك أسود بطبعة دفعة',
+     desc:'أخف وأرخص قطعة عندنا. بيتلبس طول الصيف، وبياخد الطبعة أوضح من التلاتة.',
+     fab:[{n:'قطن جيرسي', d:'قطن تريكو خفيف بيتهوى: الاستخدام اليومي، وأرخص خامة.'},
+          {n:'قطن ممشط',   d:'أملس وأنعم من الجيرسي العادي، وبيصمد في الغسيل أكتر.'},
+          {n:'مخلوط',      d:'قطن مع بوليستر: أقل تهوية، بس أقل كرمشة وأرخص في الدفعات الكبيرة.'}]}
+  ];
+  var FABRIC_HINT = 'الخامة بتتحدد على حسب القطعة، وكل واحدة ليها فرق حقيقي في الدفا والتقفيلة.';
   var ADDS = [
     {id:'hoodie',   name:'هودي مطبوع',     note:'عليه اسم الكلية والسنة، وبيتلبس بعد التخرج', img:'add-hoodie.jpg'},
     {id:'keychain', name:'ميدالية بالصورة', note:'أكريليك بصورة الطالب واسمه',                 img:'add-keychain.jpg'},
@@ -569,19 +598,19 @@
     {id:'cert',     name:'شهادة مطبوعة',    note:'شهادة تخرج باسم الطالب',                    img:'add-flat.jpg'}
   ];
   var TIERS = [
-    {id:'basic', name:'أساسي', desc:'الروب والتخصيص والشهادة',   adds:['cert']},
-    {id:'plus',  name:'مميز',  desc:'+ الهودي والميدالية',        adds:['cert','hoodie','keychain']},
-    {id:'full',  name:'كامل',  desc:'+ بروبس التصوير والنضارة',   adds:['cert','hoodie','keychain','props','shades']}
+    {id:'basic', name:'أساسي', desc:'القطعة والتخصيص عليها',        adds:[]},
+    {id:'plus',  name:'مميز',  desc:'+ الميدالية والشهادة',          adds:['keychain','cert']},
+    {id:'full',  name:'كامل',  desc:'+ بروبس التصوير والنضارة',      adds:['keychain','cert','props','shades']}
   ];
   var STAGES = [
-    {id:'gown',    label:'الروب',    q:'الروب: الخامة والمقاس',                  hint:'الخامة هي اللي بتفرق في التقفيلة والسعر. لو مش متأكد سيبها علينا.'},
+    {id:'product', label:'المنتج',   q:'المنتج: القطعة والمقاس',                hint:'اختار القطعة اللي دفعتكم محتاجاها. الصور دي من شغل تفصيلة الحقيقي.'},
     {id:'who',     label:'التخصيص',  q:'التخصيص: الاسم والجامعة والكلية والسنة', hint:'اللي بتكتبه هنا هو اللي بيتطبع على القطعة.'},
     {id:'add',     label:'الإضافات', q:'الإضافات',                               hint:'كل إضافة لوحدها، زوّد أو شيل براحتك.'},
     {id:'tier',    label:'الباكدج',  q:'الباكدج',                                hint:'الباكدج بتجمع لك إضافات جاهزة، وبعدها تقدر تعدل براحتك.'},
     {id:'confirm', label:'التأكيد',  q:'راجع الكيت',                             hint:'مراجعة سريعة قبل ما تبعت. الاسم والرقم تحت في الملخص.'}
   ];
 
-  var state = {fabric:null, size:null, pname:'', uni:null, uniOther:'', college:'', year:null,
+  var state = {product:null, fabric:null, size:null, pname:'', uni:null, uniOther:'', college:'', year:null,
                adds:{}, tier:null, contact:'', phone:'', qty:''};
   var openStep = 0;
 
@@ -625,7 +654,7 @@
     return sameSet(cur, t.adds) ? t.name : 'مخصص';
   }
   function done(id){
-    if (id==='gown')    return !!(state.fabric && state.size);
+    if (id==='product') return !!(state.product && state.fabric && state.size);
     if (id==='who')     return !!(state.pname.trim() && uniValue() && state.year);
     if (id==='add')     return addsCount() > 0;
     if (id==='tier')    return !!state.tier;
@@ -673,6 +702,7 @@
 
   function recapHTML(){
     var rows = [];
+    rows.push(['المنتج', state.product || '—']);
     rows.push(['الخامة', state.fabric || '—']);
     rows.push(['المقاس', state.size || '—']);
     rows.push(['الاسم على القطعة', (state.pname||'').trim() || '—']);
@@ -690,8 +720,28 @@
     var s = null;
     for (var i=0;i<STAGES.length;i++){ if (STAGES[i].id===id) s = STAGES[i]; }
     var h = '<p class="hint">' + esc(s.hint) + '</p>';
-    if (id === 'gown'){
-      h += '<div class="grp"><span class="grp-l">الخامة</span>' + chips('fabric', FABRICS, state.fabric) + '</div>';
+    if (id === 'product'){
+      h += '<div class="prod-row">' + PRODUCTS.map(function(p){
+        var on = (state.product === p.name);
+        return '<button class="ph'+(on?' on':'')+'" type="button" data-pick="product" data-v="'+esc(p.name)+'" aria-pressed="'+on+'">'
+          + '<span class="frame"><img src="'+p.img+'" alt="'+esc(p.alt)+'" width="800" height="800" loading="lazy" decoding="async">'
+          + '<span class="check">✓</span></span>'
+          + '<span class="cap">'+esc(p.name)+'</span>'
+          + '<span class="pdesc">'+esc(p.desc)+'</span></button>';
+      }).join('') + '</div>';
+      var cur = null;
+      for (var pi=0; pi<PRODUCTS.length; pi++){ if (PRODUCTS[pi].name === state.product) cur = PRODUCTS[pi]; }
+      h += '<div class="grp"><span class="grp-l">الخامة</span>';
+      if (!cur){
+        h += '<p class="mini">اختار القطعة الأول عشان تشوف الخامات اللي تنفع ليها.</p>';
+      } else {
+        h += '<div class="fab">' + cur.fab.map(function(f){
+          var on = (state.fabric === f.n);
+          return '<button class="fopt'+(on?' on':'')+'" type="button" data-pick="fabric" data-v="'+esc(f.n)+'" aria-pressed="'+on+'">'
+            + '<span class="fn">'+esc(f.n)+'</span><span class="fd">'+esc(f.d)+'</span></button>';
+        }).join('') + '</div>';
+      }
+      h += '</div>';
       h += '<div class="grp"><span class="grp-l">المقاس</span>' + chips('size', SIZES, state.size) + '</div>';
       h += '<p class="mini">المقاس النهائي بيتأكد معاك على واتساب قبل التنفيذ.</p>';
       return h;
@@ -720,7 +770,7 @@
         return '<button class="tier'+(on?' on':'')+'" type="button" data-tier="'+t.id+'" aria-pressed="'+on+'">'
           + '<span class="tn">'+esc(t.name)+'</span>'
           + '<span class="td">'+esc(t.desc)+'</span>'
-          + '<span class="td">'+ar(t.adds.length)+' إضافات + الروب</span>'
+          + '<span class="td">'+(t.adds.length ? (ar(t.adds.length)+' إضافات') : 'من غير إضافات')+'</span>'
           + '</button>';
       }).join('') + '</div>';
       h += '<p class="mini">الباكدج بتحدد الإضافات، وتقدر تزوّد أو تشيل أي إضافة بعدها من خطوة الإضافات.</p>';
@@ -735,7 +785,7 @@
   }
 
   function summaryLine(id){
-    if (id==='gown') return [state.fabric, state.size].filter(function(x){return !!x;}).join(' · ');
+    if (id==='product') return [state.product, state.fabric, state.size].filter(function(x){return !!x;}).join(' · ');
     if (id==='who')  return [(state.pname||'').trim(), uniValue(), state.year ? ('دفعة '+state.year) : ''].filter(function(x){return !!x;}).join(' · ');
     if (id==='add')  return addsCount() ? (ar(addsCount()) + ' إضافات') : '';
     if (id==='tier') return tierName();
@@ -771,6 +821,7 @@
       if (addNames.length > 2) addTxt += ' +' + ar(addNames.length-2);
     }
     rowsEl.innerHTML = [
+      rowHTML('المنتج', state.product || '', 0),
       rowHTML('الخامة', state.fabric || '', 0),
       rowHTML('المقاس', state.size || '', 0),
       rowHTML('الاسم على القطعة', (state.pname||'').trim(), 1),
@@ -881,10 +932,13 @@
     if (p){
       var field = p.getAttribute('data-pick');
       var v = p.getAttribute('data-v');
-      if (field === 'fabric' || field === 'size' || field === 'year'){
+      if (field === 'product'){
+        if (state.product !== v){ state.fabric = null; }
+        state.product = (state.product === v) ? null : v;
+      } else if (field === 'fabric' || field === 'size' || field === 'year'){
         state[field] = (state[field] === v) ? null : v;
       }
-      var stageId = (field === 'fabric' || field === 'size') ? 'gown' : 'who';
+      var stageId = (field === 'product' || field === 'size') ? 'product' : 'who';
       render();
       touch(stageId);
       return;
@@ -977,7 +1031,8 @@
     L.push('رقم الواتساب: ' + (state.phone.trim() || '—'));
     L.push('عدد الطلاب التقريبي: ' + (state.qty.trim() || '—'));
     L.push('');
-    L.push('— الروب —');
+    L.push('— المنتج —');
+    L.push('المنتج: ' + (state.product || '—'));
     L.push('الخامة: ' + (state.fabric || '—'));
     L.push('المقاس: ' + (state.size || '—'));
     L.push('');
@@ -1005,7 +1060,7 @@
     if (!name){ showError('اكتب اسمك الأول.'); nameEl.focus(); return; }
     if (digits(phone).length < 9){ showError('رقم الواتساب مش كامل — اكتبه بالكود زي 01xxxxxxxxx.'); phoneEl.focus(); return; }
     if (!qty){ showError('اكتب عدد الطلاب التقريبي.'); qtyEl.focus(); return; }
-    if (!state.fabric || !state.size){ showError('اختار الخامة والمقاس من خطوة الروب.'); openStep = 0; renderSteps(); return; }
+    if (!state.product || !state.fabric || !state.size){ showError('كمّل القطعة والخامة والمقاس من خطوة المنتج.'); openStep = 0; renderSteps(); return; }
     var url = waUrl();
     var w = window.open(url, '_blank');
     peekBody.textContent = buildMessage();
