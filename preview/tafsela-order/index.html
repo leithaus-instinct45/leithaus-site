@@ -953,7 +953,7 @@
       + [['one','لون واحد للقطعة'],['mix','ألوان مختلطة (جسم وأكمام)']].map(function(m){
           var on = (state.colorMode === m[0]);
           return '<button class="chip'+(on?' on':'')+'" type="button" data-cmode="'+m[0]+'" aria-pressed="'+on+'">'+m[1]+'</button>';
-        }).join('') + '</div>';
+        }).join('') + '</div></div>';
 
     if (state.colorMode === 'mix'){
       h += '<div class="grp"><span class="grp-l">لون الجسم</span>' + palette('cBody', state.cBody)
