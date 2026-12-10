@@ -172,18 +172,14 @@
     scroll-margin-top:16px;
   }
   @media (min-width:1000px){
-    .sum{position:sticky;top:18px;padding:22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.34);
-         max-height:calc(100vh - 36px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:auto;}
-    .sum::-webkit-scrollbar{width:10px;height:10px;background:transparent;}
-    .sum::-webkit-scrollbar-track{background:transparent;border:none;}
-    .sum::-webkit-scrollbar-thumb{background:rgba(255,250,227,.20);border-radius:999px;
-         border:3px solid transparent;background-clip:content-box;min-height:44px;}
-    .sum::-webkit-scrollbar-thumb:hover{background:rgba(255,250,227,.34);background-clip:content-box;}
-    .sum::-webkit-scrollbar-button{display:none;width:0;height:0;}
-    .sum::-webkit-scrollbar-corner{background:transparent;}
-    @supports (-moz-appearance:none){
-      .sum{scrollbar-width:thin;scrollbar-color:rgba(255,250,227,.20) transparent;}
-    }
+    .sum{padding:22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.34);}
+  }
+  /* sticky + internal scroll only when the panel actually fits the viewport;
+     on shorter screens the panel stays in normal flow so nothing is clipped */
+  @media (min-width:1000px) and (min-height:820px){
+    .sum{position:sticky;top:18px;max-height:calc(100vh - 36px);overflow-y:auto;
+         overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none;}
+    .sum::-webkit-scrollbar{width:0;height:0;display:none;}
   }
   .sum-head{display:flex;align-items:center;justify-content:space-between;gap:10px;}
   .sum-head h3{font-size:18px;font-weight:800;}
