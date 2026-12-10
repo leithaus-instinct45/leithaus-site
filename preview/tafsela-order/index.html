@@ -314,6 +314,8 @@
 
   .ph{text-align:start;}
   .ph .pdesc{display:block;margin-top:5px;font-size:11.5px;font-weight:600;color:var(--faint);line-height:1.6;}
+  .ph .pref{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:800;color:var(--lav);
+    border:1px solid rgba(189,199,255,.40);background:rgba(189,199,255,.10);border-radius:999px;padding:3px 9px;}
   .fab{display:grid;gap:8px;}
   .fopt{width:100%;text-align:start;font-family:inherit;cursor:pointer;
     background:rgba(255,250,227,.045);border:1.5px solid rgba(255,250,227,.16);border-radius:16px;
@@ -712,13 +714,13 @@
           {n:'بلوش',   d:'وبرة طويلة ناعمة على الجلد: دافي جدًا، بس بيفقد نعومته بعد لبس قليل.'},
           {n:'مخلوط',  d:'قطن مع بوليستر: في النص في السعر والدفا، وأقل انكماش من القطن الصافي.'},
            {n:'محتاج ترشيح من تفصيلة', d:'لو مش متأكد، اختارها وإحنا نرشح لك الخامة الأنسب حسب الجو واستخدام الدفعة.'}]},
-    {name:'جاكيت بيسبول', img:'prod-baseball.jpg?v=2', alt:'جاكيت بيسبول بجسم أسود وأكمام كريمي — تصور مبدئي',
+    {name:'جاكيت بيسبول', ref:1, img:'prod-baseball.jpg?v=2', alt:'جاكيت بيسبول بجسم أسود وأكمام كريمي — تصور مبدئي',
      desc:'سحاب وياقة وأكمام بلون تاني. بيتلبس فوق التيشرت في الربيع والخريف، وأخف من الهودي.',
      fab:[{n:'شل ميلتون', d:'وش خارجي تقيل وماسك نفسه: أدفأ وأشكل، وبيستحمل الاستخدام اليومي.'},
           {n:'شل قطن تريكو', d:'وش خفيف وناعم: مناسب للجو المعتدل، وبيطلع فيه الطبع أوضح.'},
           {n:'شل مخلوط', d:'قطن مع بوليستر: أرخص من الاتنين، وبيلبس حلو لو الجو مش بارد قوي.'},
            {n:'محتاج ترشيح من تفصيلة', d:'لو مش متأكد، اختارها وإحنا نرشح لك الخامة الأنسب حسب الجو واستخدام الدفعة.'}]},
-    {name:'تيشرت', img:'prod-tshirt.jpg?v=2', alt:'تيشرت أسود كرو نيك — تصور مبدئي',
+    {name:'تيشرت', ref:1, img:'prod-tshirt.jpg?v=2', alt:'تيشرت أسود كرو نيك — تصور مبدئي',
      desc:'أخف وأرخص قطعة عندنا. بيتلبس طول الصيف، وبياخد الطبعة أوضح من التلاتة.',
      fab:[{n:'قطن جيرسي', d:'قطن تريكو خفيف بيتهوى: الاستخدام اليومي، وأرخص خامة.'},
           {n:'قطن ممشط',   d:'أملس وأنعم من الجيرسي العادي، وبيصمد في الغسيل أكتر.'},
@@ -925,12 +927,13 @@
   }
 
   function productBody(){
-    var h = '<span class="refbadge">تصور مبدئي</span>';
+    var h = '';
     h += '<div class="prod-row">' + PRODUCTS.map(function(p){
       var on = (state.product === p.name);
       return '<button class="ph'+(on?' on':'')+'" type="button" data-pick="product" data-v="'+esc(p.name)+'" aria-pressed="'+on+'">'
         + '<span class="frame"><img src="'+p.img+'" alt="'+esc(p.alt)+'" width="800" height="800" loading="lazy" decoding="async">'
         + '<span class="check">✓</span></span>'
+        + (p.ref ? '<span class="pref">تصور مبدئي</span>' : '')
         + '<span class="cap">'+esc(p.name)+'</span>'
         + '<span class="pdesc">'+esc(p.desc)+'</span></button>';
     }).join('') + '</div>';
