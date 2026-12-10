@@ -755,7 +755,7 @@ function send(){
   setMsg('msg', '', false);
   if (!done('who'))   { setMsg('msg err', 'اختار الطلب لمين والعدد الأول.', false); goTo(0); return; }
   if (!state.product) { setMsg('msg err', 'اختار القطعة من خطوة المنتج.', false); goTo(idxOf('product')); return; }
-  if (!state.contact.trim()){ goTo(LAST, 'fName'); setMsg('msg err', 'اكتبوا اسمكم الأول.', false); return; }
+  if (!(state.contact || '').trim()){ goTo(LAST, 'fName'); setMsg('msg err', 'اكتبوا اسمكم الأول.', false); return; }
   if (digits(state.phone).length < 9){ goTo(LAST, 'fPhone'); setMsg('msg err', 'رقم الواتساب مش كامل — اكتبه بالكود زي 01xxxxxxxxx.', false); return; }
   var url = waUrl();
   var w = window.open(url, '_blank');

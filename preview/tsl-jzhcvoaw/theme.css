@@ -2,7 +2,7 @@
 :root,[data-theme="light"]{
   --bg:#FFFAE3; --fg:#191919; --bg-rgb:255,250,227; --fg-rgb:25,25,25;
   --coral:#FF837D; --coral-text:#A94240; --on-coral:#191919;
-  --sage:#376B5C; --lav:#4452C8; --lav-rgb:68,82,200;
+  --sage:#356857; --lav:#4452C8; --lav-rgb:68,82,200;
   --panel:#FFF3C9; --line:rgba(25,25,25,.16); --muted:rgba(25,25,25,.74); --faint:rgba(25,25,25,.62);
   --card:rgba(25,25,25,.04); --card-b:rgba(25,25,25,.16);
   color-scheme:light;
