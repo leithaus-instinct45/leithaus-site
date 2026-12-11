@@ -4,6 +4,7 @@ name: Preview sync (tsl-jzhcvoaw)
 # Triggers: schedule (GitHub's minimum is 5 minutes), manual dispatch, and a
 # repository_dispatch of type "preview-sync" so a push can trigger it instantly.
 # It only ever writes inside preview/tsl-jzhcvoaw/; the site root is untouched.
+# Server-side files (apps-script/, *.gs) are never published.
 
 on:
   schedule:
@@ -36,6 +37,7 @@ jobs:
           rsync -a --delete \
             --exclude='.git' --exclude='README.md' --exclude='hero.jpg' \
             --exclude='work-1.jpg' --exclude='work-2.jpg' --exclude='work-3.jpg' \
+            --exclude='apps-script/' --exclude='*.gs' --exclude='.github/' \
             /tmp/src/ preview/tsl-jzhcvoaw/
 
       - name: Commit if the preview changed
