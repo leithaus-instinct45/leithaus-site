@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#191919">
+<title>تفصيلة · جرّب تصميمك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fustat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><span class="mark">تفصيلة</span><span class="sub">TAFSELA · DEMO</span></div>
+  <button class="ghost" id="specTop">ملف التنفيذ</button>
+</header>
+
+<div class="stage">
+  <div class="frame" id="frame"><canvas id="cv" width="700" height="770"></canvas></div>
+  <div class="sideToggle">
+    <button data-side="front" class="on">الأمام</button>
+    <button data-side="back">الظهر</button>
+  </div>
+</div>
+
+<main class="panel">
+
+  <section class="block">
+    <h2><span class="n">1</span> القطعة</h2>
+    <div class="chips">
+      <button class="chip on" data-garment="jacket">جاكيت بيسبول</button>
+      <button class="chip" disabled>هودي · قريب</button>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2><span class="n">2</span> اللون</h2>
+    <div class="swatches" id="swatches"></div>
+    <p class="hint">اللون بيتغيّر على الصورة نفسها — مش مربّع جنبها.</p>
+  </section>
+
+  <section class="block">
+    <h2><span class="n">3</span> الاسم والرقم</h2>
+    <div class="field">
+      <label for="name">اسم الفصل / النشاط</label>
+      <input id="name" maxlength="14" placeholder="مثال: ALPHA" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="num">الرقم</label>
+      <input id="num" maxlength="2" inputmode="numeric" placeholder="23" autocomplete="off">
+    </div>
+    <p class="hint">بيظهروا على ظهر القطعة في مكان الطباعة الحقيقي.</p>
+  </section>
+
+  <section class="block">
+    <h2><span class="n">4</span> اللوجو</h2>
+    <div class="row">
+      <button class="chip" id="pickLogo">ارفع صورة اللوجو</button>
+      <button class="chip" id="sampleLogo">لوجو تجريبي</button>
+    </div>
+    <div class="place" id="placeRow" hidden>
+      <span>المكان:</span>
+      <button class="chip on" data-place="chest">الصدر</button>
+      <button class="chip" data-place="back">الظهر</button>
+      <button class="chip" id="clearLogo">مسح</button>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <p class="hint">أفضل نتيجة: صورة PNG بخلفية شفافة.</p>
+  </section>
+
+  <button class="cta" id="specBtn">ملف التنفيذ ↗</button>
+  <p class="fine">ديمو تجريبي — مش طلب حقيقي، ومفيش أي بيانات بتتبعت. الألوان على الشاشة تقريبية، وملف التنفيذ بيوضّح مناطق الطباعة والقياسات.</p>
+
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheetBar">
+    <button id="closeSheet" aria-label="إغلاق">×</button>
+    <span>ملف التنفيذ</span>
+    <a id="dl" download="tafsela-production.png">تحميل</a>
+  </div>
+  <div class="sheetBody"><img id="sheetImg" alt="ملف التنفيذ"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
