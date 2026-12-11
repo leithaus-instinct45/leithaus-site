@@ -155,3 +155,7 @@ section.s,#main [id]{scroll-margin-top:80px;}
 .shot .badge,.shot .tag,.shot .dots{z-index:2;}
 .shot .tag{bottom:46px;}
 .shot .tag{display:none;}
+
+/* hero headline: official tagline is longer, keep it readable at 390 */
+.hero h1{font-size:27px;line-height:1.5;}
+@media (min-width:900px){.hero h1{font-size:40px;line-height:1.35;}}
