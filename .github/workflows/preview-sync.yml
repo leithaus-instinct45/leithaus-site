@@ -1,0 +1,51 @@
+name: Preview sync (tsl-jzhcvoaw)
+
+# Keeps /preview/tsl-jzhcvoaw/ in step with the review branch with no manual step.
+# Triggers: schedule (GitHub's minimum is 5 minutes), manual dispatch, and a
+# repository_dispatch of type "preview-sync" so a push can trigger it instantly.
+# It only ever writes inside preview/tsl-jzhcvoaw/; the site root is untouched.
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [preview-sync]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: preview-sync-tsl
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the review branch
+        run: |
+          git clone --depth 1 --branch website-v1-review \
+            https://github.com/leithaus-instinct45/tafsela.git /tmp/src
+          echo "SOURCE_SHA=$(git -C /tmp/src rev-parse --short HEAD)" >> "$GITHUB_ENV"
+
+      - name: Sync into the preview path only
+        run: |
+          rsync -a --delete \
+            --exclude='.git' --exclude='README.md' --exclude='hero.jpg' \
+            --exclude='work-1.jpg' --exclude='work-2.jpg' --exclude='work-3.jpg' \
+            /tmp/src/ preview/tsl-jzhcvoaw/
+
+      - name: Commit if the preview changed
+        run: |
+          git config user.name "preview-sync"
+          git config user.email "preview-sync@users.noreply.github.com"
+          if [ -z "$(git status --porcelain -- preview/tsl-jzhcvoaw)" ]; then
+            echo "Preview already matches $SOURCE_SHA"
+            exit 0
+          fi
+          git add -A preview/tsl-jzhcvoaw
+          git commit -m "Preview sync: tafsela@website-v1-review $SOURCE_SHA"
+          git push
