@@ -1,6 +1,6 @@
 /* Swipe cards: scroll-snap (RTL-safe), dots, arrows. No autoplay. */
 (function () {
-  document.querySelectorAll(".card").forEach(function (card) {
+  document.querySelectorAll(".card, .shot").forEach(function (card) {
     var track = card.querySelector(".track"), imgs = [].slice.call(track.children);
     var dots = card.querySelector(".dots"), tag = card.querySelector(".tag");
     var prev = card.querySelector(".prev"), next = card.querySelector(".next"), cur = 0;

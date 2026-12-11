@@ -144,3 +144,14 @@ section.s,#main [id]{scroll-margin-top:80px;}
 .nowrap{white-space:nowrap;}
 .piece-tag{margin-top:-4px;font-size:13.5px;font-weight:800;letter-spacing:.04em;color:var(--sage);text-transform:none;}
 .piece .info .piece-tag{flex:0 0 auto;}
+.cards .piece{margin-top:0;}
+.piece.plain .info{padding:22px;justify-content:flex-start;gap:8px;min-height:180px;}
+.piece.plain h3{font-size:19px;}
+@media (min-width:900px){.piece.plain{grid-template-columns:1fr;}.piece.plain .info{padding:26px;}}
+
+/* hero: swipe between front and back */
+.shot .track{aspect-ratio:4/5;height:100%;border-radius:inherit;}
+.shot .track img{height:100%;}
+.shot .badge,.shot .tag,.shot .dots{z-index:2;}
+.shot .tag{bottom:46px;}
+.shot .tag{display:none;}
