@@ -3,7 +3,7 @@
    Content-Type is text/plain on purpose: it is a "simple" request, so no CORS preflight (Apps Script can't answer one). */
 (function () {
   // Paste the deployed Apps Script web app URL here (ends with /exec). See apps-script/Code.gs.
-  var ENDPOINT = "";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbz8mxWqqRTGPwFa3wDc9VbzdTHjMABPqhDH302Tab4SOgvQzWCJti91PbZIGNrd2ctb/exec";
   var TIMEOUT_MS = 20000;
 
   function newId() {
