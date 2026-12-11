@@ -157,8 +157,8 @@ function chips(field, opts, cur){
 function optList(field, opts, cur){
   return '<div class="fab">' + opts.map(function(o){
     var on = (cur === o.n);
-    return '<button class="fopt'+(on?' on':'')+'" type="button" data-pick="'+field+'" data-v="'+esc(o.n)+'" aria-pressed="'+on+'">'
-      + '<span class="fn">'+esc(o.n)+'</span><span class="fd">'+esc(o.d)+'</span></button>';
+    return '<button class="fopt'+(on?' on':'')+(o.d?'':' bare')+'" type="button" data-pick="'+field+'" data-v="'+esc(o.n)+'" aria-pressed="'+on+'">'
+      + '<span class="fn">'+esc(o.n)+'</span>'+(o.d ? '<span class="fd">'+esc(o.d)+'</span>' : '')+'</button>';
   }).join('') + '</div>';
 }
 function palette(field, cur){

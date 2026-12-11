@@ -114,3 +114,33 @@ section.s,#main [id]{scroll-margin-top:80px;}
 .review{scroll-margin-top:80px;}
 .track{overscroll-behavior-x:contain;}
 .shot .badge{position:absolute;bottom:14px;inset-inline-start:14px;font-size:13px;font-weight:800;background:rgba(var(--bg-rgb),.85);border:1px solid var(--line);border-radius:999px;padding:4px 12px;}
+
+
+/* featured real piece (شغل بيتلبس) */
+.piece{margin-top:24px;display:grid;grid-template-columns:1fr;border-radius:26px;}
+.piece .media{background:var(--panel);}
+.piece .track{aspect-ratio:4/5;}
+.piece .info{padding:18px 18px 22px;gap:10px;}
+.piece .info h3{font-size:20px;}
+.piece .info p{flex:0 0 auto;font-size:15.5px;}
+.piece .badge{position:absolute;top:12px;inset-inline-start:12px;font-size:12.5px;font-weight:800;background:rgba(var(--bg-rgb),.88);border:1px solid var(--line);border-radius:999px;padding:4px 12px;}
+.piece .tag{bottom:46px;}
+.dets{list-style:none;display:grid;gap:7px;margin:2px 0 4px;}
+.dets li{display:flex;gap:9px;font-size:15px;color:var(--muted);line-height:1.6;}
+.dets li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);margin-top:8px;flex:0 0 auto;}
+.piece .info .btn{margin-top:6px;align-self:stretch;}
+@media (min-width:900px){
+  .piece{grid-template-columns:1.08fr .92fr;align-items:stretch;}
+  .piece .track{aspect-ratio:auto;height:100%;min-height:520px;}
+  .piece .info{padding:34px 34px 30px;justify-content:center;gap:12px;}
+  .piece .info h3{font-size:26px;}
+  .piece .info p{font-size:17px;}
+  .piece .info .btn{align-self:flex-start;}
+  .dets li{font-size:16px;}
+}
+.piece-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
+.piece-acts .btn{flex:1 1 auto;}
+@media (min-width:900px){.piece-acts{justify-content:flex-start;}.piece-acts .btn{flex:0 0 auto;}}
+.nowrap{white-space:nowrap;}
+.piece-tag{margin-top:-4px;font-size:13.5px;font-weight:800;letter-spacing:.04em;color:var(--sage);text-transform:none;}
+.piece .info .piece-tag{flex:0 0 auto;}

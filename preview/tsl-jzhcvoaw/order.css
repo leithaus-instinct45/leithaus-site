@@ -288,3 +288,5 @@ footer a{color:var(--muted);}
 
 .hero{grid-template-columns:minmax(0,1fr) !important;}
 .hero-text{max-width:720px;}
+.fopt.bare{padding-block:15px;}
+.fopt.bare .fn{font-size:17px;}
