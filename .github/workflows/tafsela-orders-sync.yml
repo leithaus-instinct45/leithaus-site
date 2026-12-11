@@ -1,7 +1,7 @@
 name: Tafsela orders dashboard sync
 
-# Keeps /tafsela-orders/ in step with leithaus-instinct45/tafsela-orders-dashboard@main.
-# Only ever writes inside tafsela-orders/; the site root is untouched.
+# Keeps /tafsela/orders/ in step with leithaus-instinct45/tafsela-orders-dashboard@main.
+# Only ever writes inside tafsela/orders/; the site root is untouched.
 
 on:
   schedule:
@@ -28,19 +28,19 @@ jobs:
           git clone --depth 1 https://github.com/leithaus-instinct45/tafsela-orders-dashboard.git /tmp/dash
           echo "SOURCE_SHA=$(git -C /tmp/dash rev-parse --short HEAD)" >> "$GITHUB_ENV"
 
-      - name: Sync into tafsela-orders only
+      - name: Sync into tafsela/orders only
         run: |
-          mkdir -p tafsela-orders
-          rsync -a --delete --exclude='.git' --exclude='README.md' /tmp/dash/ tafsela-orders/
+          mkdir -p tafsela/orders
+          rsync -a --delete --exclude='.git' --exclude='README.md' /tmp/dash/ tafsela/orders/
 
       - name: Commit if the dashboard changed
         run: |
           git config user.name "dashboard-sync"
           git config user.email "dashboard-sync@users.noreply.github.com"
-          if [ -z "$(git status --porcelain -- tafsela-orders)" ]; then
+          if [ -z "$(git status --porcelain -- tafsela/orders)" ]; then
             echo "Dashboard already matches $SOURCE_SHA"
             exit 0
           fi
-          git add -A tafsela-orders
+          git add -A tafsela/orders
           git commit -m "Dashboard sync: tafsela-orders@$SOURCE_SHA"
           git push
