@@ -16,7 +16,7 @@ img{max-width:100%;}
 /* header */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .brand{display:flex;align-items:center;gap:10px;min-width:0;}
-.brand img{width:42px;height:42px;border-radius:13px;box-shadow:0 6px 18px rgba(255,131,125,.26);flex:0 0 auto;}
+.brand img{width:44px;height:44px;border-radius:13px;flex:0 0 auto;}
 .brand .nm{display:flex;flex-direction:column;line-height:1.25;min-width:0;}
 .brand .nm b{font-size:15.5px;font-weight:800;}
 .brand .nm span{font-size:12px;font-weight:500;color:var(--faint);}
