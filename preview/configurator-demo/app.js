@@ -105,18 +105,40 @@
     if (!def.hex) return c;
 
     var id = x.getImageData(0, 0, VIEW.w, VIEW.h);
-    var d = id.data, m = MASK[side], med = MED[side];
-    var T = hex2rgb(def.hex);
+    var d = id.data, m = MASK[side];
+    var Lref = Math.max(MED[side] / 255, 0.02);
+    var t = hex2rgb(def.hex);
+    var T0 = t[0] / 255, T1 = t[1] / 255, T2 = t[2] / 255;
+    var Lt = 0.3 * T0 + 0.59 * T1 + 0.11 * T2;
     for (var i = 0, p = 0; i < d.length; i += 4, p++) {
       var a = m[p] / 255;
       if (a < 0.004) continue;
       var r = d[i], g = d[i + 1], b = d[i + 2];
-      var L = lum(r, g, b) / med;
-      if (L < 0.22) L = 0.22; else if (L > 1.5) L = 1.5;
-      L = Math.pow(L, 0.92);
-      d[i]     = r + (T[0] * L - r) * a;
-      d[i + 1] = g + (T[1] * L - g) * a;
-      d[i + 2] = b + (T[2] * L - b) * a;
+      // keep the photo's own light and shade, scaled so the fabric's median
+      // tone lands exactly on the target colour
+      var Lp = (0.3 * r + 0.59 * g + 0.11 * b) / 255;
+      var ratio = Math.pow(Lp / Lref, 0.92);
+      if (ratio < 0.45) ratio = 0.45; else if (ratio > 1.35) ratio = 1.35;
+      var dL = Lt * (ratio - 1);
+      var cr = T0 + dL, cg = T1 + dL, cb = T2 + dL;
+      // W3C ClipColor: keep hue instead of hard-clipping one channel
+      var n = Math.min(cr, cg, cb), Lc = 0.3 * cr + 0.59 * cg + 0.11 * cb;
+      if (n < 0) {
+        var k1 = Lc - n;
+        cr = Lc + ((cr - Lc) * Lc) / k1;
+        cg = Lc + ((cg - Lc) * Lc) / k1;
+        cb = Lc + ((cb - Lc) * Lc) / k1;
+      }
+      var xm = Math.max(cr, cg, cb); Lc = 0.3 * cr + 0.59 * cg + 0.11 * cb;
+      if (xm > 1) {
+        var k2 = xm - Lc;
+        cr = Lc + ((cr - Lc) * (1 - Lc)) / k2;
+        cg = Lc + ((cg - Lc) * (1 - Lc)) / k2;
+        cb = Lc + ((cb - Lc) * (1 - Lc)) / k2;
+      }
+      d[i]     = r + (cr * 255 - r) * a;
+      d[i + 1] = g + (cg * 255 - g) * a;
+      d[i + 2] = b + (cb * 255 - b) * a;
     }
     x.putImageData(id, 0, 0);
     return c;
