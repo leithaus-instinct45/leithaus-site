@@ -146,7 +146,11 @@
   .msg{margin:14px 0 0;font-size:13.5px;line-height:1.7;border-radius:14px;padding:11px 14px}
   .msg.err{color:#FFD9D6;background:rgba(255,131,125,.16);border:1px solid rgba(255,131,125,.4)}
   .msg.info{color:rgba(255,250,227,.8);background:rgba(255,250,227,.07);border:1px solid rgba(255,250,227,.16)}
-  .gate-foot{margin:0;font-size:12px;color:var(--faint);text-align:center}
+  .gate-foot{margin:0;font-size:12px;color:var(--faint);text-align:center;
+    display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:nowrap}
+  .gate-mark{display:block;flex:none;width:66px}
+  .gate-mark svg{display:block;width:100%;height:auto;background:none;box-shadow:none;border-radius:0}
+  .gate-mark svg path{fill:currentColor}
   .gate-foot a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--coral)}
 
   /* ---------- app shell ---------- */
@@ -191,6 +195,20 @@
     display:grid;grid-template-columns:1fr 1fr;gap:16px;
   }
   .money .k{display:block;font-size:12px;font-weight:600;color:var(--inv-faint);margin-bottom:8px}
+  .devices h3{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .dev-count{font-size:11.5px;font-weight:700;color:var(--muted)}
+  .dev-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+  .dev{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;
+    padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+  .dev.dead{opacity:.55}
+  .dev-name{font-size:13.5px;font-weight:700}
+  .dev-me{font-style:normal;font-size:10.5px;font-weight:700;color:var(--accent,#FF837D);
+    border:1px solid currentColor;border-radius:999px;padding:1px 6px;margin-inline-start:6px}
+  .dev-meta{grid-column:1;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .dev-x{grid-row:1/3;grid-column:2;font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+    background:none;border:1px solid var(--line);color:inherit;border-radius:999px;padding:6px 12px}
+  .dev-off{grid-row:1/3;grid-column:2;font-size:11.5px;font-weight:700;color:var(--muted)}
+  .dev-note{margin:10px 0 0;font-size:11.5px;color:var(--muted)}
   .money .v{display:block;font-size:clamp(24px,6.4vw,32px);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
   .money .v small{font-size:12px;font-weight:600;color:var(--inv-faint);margin-inline-start:4px}
   .money .hint{display:block;margin-top:8px;font-size:12px;line-height:1.65;color:var(--inv-dim);font-weight:500}
@@ -409,7 +427,7 @@
       <p class="msg err" id="loginMsg" role="alert" hidden></p>
     </form>
   </section>
-  <p class="gate-foot">نظام من <a href="https://leithaus.business" target="_blank" rel="noopener">لايت هاوس</a></p>
+  <p class="gate-foot" id="gateCredit"><span class="gate-mark" aria-hidden="true"></span><span>نظام من <a href="https://leithaus.business" target="_blank" rel="noopener">لايت هاوس</a></span></p>
 </main>
 
 <div id="app" hidden>
@@ -554,6 +572,94 @@
   var state = { token: null, orders: [], query: "", filter: "all", loading: false, busy: false };
   var $ = function (id) { return document.getElementById(id); };
   var loginEl = $("login"), appEl = $("app");
+
+  /* ---- device sessions ---- */
+  var DEV_KEY = "tafsela.device";
+  function deviceId() {
+    var id = null;
+    try { id = localStorage.getItem(DEV_KEY); } catch (e) {}
+    if (!id) {
+      id = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      try { localStorage.setItem(DEV_KEY, id); } catch (e) {}
+    }
+    return id;
+  }
+  function deviceLabel() {
+    var ua = navigator.userAgent || "";
+    var os = /iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) ? "iPad"
+      : /Android/.test(ua) ? "Android" : /Mac/.test(ua) ? "Mac"
+      : /Windows/.test(ua) ? "Windows" : "جهاز";
+    var br = /CriOS|Chrome/.test(ua) ? "Chrome" : /Firefox/.test(ua) ? "Firefox"
+      : /Safari/.test(ua) ? "Safari" : "";
+    return br ? os + " · " + br : os;
+  }
+  function post(action, extra) {
+    var body = { action: action, token: state.token, dev: deviceId() };
+    for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) body[k] = extra[k];
+    return fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(body),
+      redirect: "follow"
+    }).then(function (r) { return r.json(); });
+  }
+  function startSession(token) {
+    return fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "start-session", token: token, device_id: deviceId(), label: deviceLabel() }),
+      redirect: "follow"
+    }).then(function (r) { return r.json(); });
+  }
+  function apiSessions() {
+    var url = ENDPOINT + "?token=" + encodeURIComponent(state.token) + "&dev=" + encodeURIComponent(deviceId()) + "&action=sessions&_=" + Date.now();
+    return fetch(url, { cache: "no-store", redirect: "follow" }).then(function (r) { return r.json(); });
+  }
+  function devicesPanel() {
+    var el = $("devicesPanel");
+    if (el) return el;
+    el = document.createElement("section");
+    el.className = "panel card devices";
+    el.id = "devicesPanel";
+    var f = appEl.querySelector("footer");
+    if (f) appEl.insertBefore(el, f); else appEl.appendChild(el);
+    return el;
+  }
+  function renderDevices() {
+    if (!state.token) return;
+    apiSessions().then(function (d) {
+      if (!d || d.ok !== true) return;
+      var list = Array.isArray(d.sessions) ? d.sessions : [];
+      var me = deviceId();
+      var rows = list.map(function (s) {
+        var mine = s.id === me;
+        var dead = s.revoked === true;
+        return '<li class="dev' + (dead ? " dead" : "") + '">' +
+          '<span class="dev-name">' + esc(s.label || "جهاز") + (mine ? ' <em class="dev-me">هذا الجهاز</em>' : '') + '</span>' +
+          '<span class="dev-meta">دخل ' + esc(fmtWhen(s.created)) + ' · آخر ظهور ' + esc(fmtWhen(s.last_seen)) + '</span>' +
+          (dead ? '<span class="dev-off">ملغي</span>'
+                : '<button class="dev-x" data-dev="' + esc(s.id) + '">إلغاء</button>') +
+        '</li>';
+      }).join("");
+      devicesPanel().innerHTML =
+        '<h3>الأجهزة المسجّلة <span class="dev-count">' + list.filter(function (x) { return !x.revoked; }).length + ' شغّال</span></h3>' +
+        '<ul class="dev-list">' + (rows || '<li class="dev"><span class="dev-meta">مفيش أجهزة مسجّلة.</span></li>') + '</ul>' +
+        '<p class="dev-note">لما تلغي جهاز، الطلبات بتقف عليه من أول طلب جديد.</p>';
+      Array.prototype.forEach.call(devicesPanel().querySelectorAll(".dev-x"), function (b) {
+        b.addEventListener("click", function () {
+          var id = b.getAttribute("data-dev");
+          b.disabled = true; b.textContent = "…";
+          post("revoke-session", { target: id }).then(function (r) {
+            if (r && r.ok) {
+              toast("الجهاز اتلغى.");
+              if (id === deviceId()) { signOut("الجلسة دي اتلغت من جهاز تاني."); return; }
+              renderDevices();
+            } else { toast("معرفناش نلغي الجهاز، جرّب تاني."); b.disabled = false; b.textContent = "إلغاء"; }
+          }).catch(function () { toast("معرفناش نلغي الجهاز، جرّب تاني."); b.disabled = false; b.textContent = "إلغاء"; });
+        });
+      });
+    }).catch(function () {});
+  }
 
   function esc(v) {
     return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;")
@@ -743,7 +849,7 @@
   }
 
   function apiGet(token) {
-    var url = ENDPOINT + "?token=" + encodeURIComponent(token) + "&_=" + Date.now();
+    var url = ENDPOINT + "?token=" + encodeURIComponent(token) + "&dev=" + encodeURIComponent(deviceId()) + "&_=" + Date.now();
     return fetch(url, { cache: "no-store", redirect: "follow" }).then(function (r) {
       if (!r.ok) throw new Error("http " + r.status);
       return r.json();
@@ -784,6 +890,7 @@
     loginEl.hidden = true; appEl.hidden = false;
     $("skeleton").hidden = false;
     load(true);
+    renderDevices();
   }
   function signOut(note) {
     state.token = null; state.orders = [];
@@ -801,8 +908,8 @@
     var btn = $("loginBtn");
     btn.disabled = true; btn.textContent = "بنتأكد…";
     setMsg($("loginMsg"), "", null);
-    apiGet(pw).then(function (data) {
-      if (data && data.ok === true) enterApp(pw);
+    startSession(pw).then(function (data) {
+      if (data && data.ok === true) { enterApp(pw); }
       else { setMsg($("loginMsg"), "الباسورد مش صح. جرّب تاني.", "err"); $("pw").select(); }
     }).catch(function () {
       setMsg($("loginMsg"), "مش عارفين نوصل للسيرفر. اتأكد من النت وجرّب تاني.", "err");
@@ -820,7 +927,9 @@
   });
 
   $("refreshBtn").addEventListener("click", function () { load(false); });
-  $("logoutBtn").addEventListener("click", function () { signOut(""); });
+  $("logoutBtn").addEventListener("click", function () {
+    post("revoke-session", { target: deviceId() }).catch(function () {}).then(function () { signOut(""); });
+  });
   $("q").addEventListener("input", function () { state.query = this.value; render(); });
 
   Array.prototype.forEach.call(document.querySelectorAll(".st"), function (b) {
@@ -936,6 +1045,12 @@
     });
   });
   applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+
+  (function () {
+    var src = document.querySelector("footer.credit .lh");
+    var host = document.querySelector("#gateCredit .gate-mark");
+    if (src && host) host.innerHTML = src.innerHTML;
+  })();
 
   var saved = null;
   try { saved = sessionStorage.getItem(STORE_KEY); } catch (e) {}
