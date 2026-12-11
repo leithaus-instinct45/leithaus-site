@@ -621,12 +621,13 @@
     el = document.createElement("section");
     el.className = "panel card devices";
     el.id = "devicesPanel";
-    var f = appEl.querySelector("footer");
-    if (f) appEl.insertBefore(el, f); else appEl.appendChild(el);
+    var f = appEl.querySelector("footer.credit");
+    if (f && f.parentNode) f.parentNode.insertBefore(el, f); else appEl.appendChild(el);
     return el;
   }
   function renderDevices() {
     if (!state.token) return;
+    try {
     apiSessions().then(function (d) {
       if (!d || d.ok !== true) return;
       var list = Array.isArray(d.sessions) ? d.sessions : [];
@@ -659,6 +660,7 @@
         });
       });
     }).catch(function () {});
+    } catch (e) {}
   }
 
   function esc(v) {
