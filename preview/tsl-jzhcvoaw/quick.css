@@ -19,3 +19,6 @@
 #go{margin-top:18px;width:100%;}
 .full{margin-top:20px;text-align:center;color:var(--muted);}
 .full a{color:var(--coral-text);font-weight:800;}
+
+.err.ok{color:var(--fg);}
+.err .retry{margin-inline-start:8px;font:inherit;font-weight:700;color:var(--fg);background:transparent;border:1.5px solid currentColor;border-radius:999px;padding:6px 14px;cursor:pointer;}

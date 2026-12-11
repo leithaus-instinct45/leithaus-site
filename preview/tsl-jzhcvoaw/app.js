@@ -751,22 +751,63 @@ function setMsg(cls, text, isHtml){
     if (isHtml) el.innerHTML = text; else el.textContent = text;
   });
 }
+var orderId = null, sending = false;
+function plain(t){ return String(t||'').replace(/[⁦-⁩]/g,''); }
+function orderPayload(){
+  if (!orderId) orderId = TafselaSubmit.newId();
+  return {
+    id: orderId, source: 'الطلب الكامل',
+    audience: state.aud || '', count: countLabel() || '', product: state.product || '',
+    sizes: plain(sizeText()), date: arDate(state.date) || '', governorate: state.gov || '',
+    name: state.contact.trim(), phone: state.phone.trim(),
+    adds: addsList().map(function(a){ return a.name; }).join(' | '),
+    notes: [(state.notes||'').trim(), (state.colorNote||'').trim()].filter(Boolean).join(' | '),
+    message: plain(buildMessage())
+  };
+}
+function setBusy(on){
+  sending = on;
+  [].forEach.call(document.querySelectorAll('#sendBtn, [data-send]'), function(b){
+    if (on){ b.setAttribute('data-label', b.textContent); b.textContent = 'بنحفظ طلبك…'; b.disabled = true; }
+    else { if (b.hasAttribute('data-label')) b.textContent = b.getAttribute('data-label'); b.removeAttribute('data-label'); b.disabled = false; }
+  });
+}
 function send(){
+  if (sending) return;
   setMsg('msg', '', false);
   if (!done('who'))   { setMsg('msg err', 'اختار الطلب لمين والعدد الأول.', false); goTo(0); return; }
   if (!state.product) { setMsg('msg err', 'اختار القطعة من خطوة المنتج.', false); goTo(idxOf('product')); return; }
   if (!(state.contact || '').trim()){ goTo(LAST, 'fName'); setMsg('msg err', 'اكتبوا اسمكم الأول.', false); return; }
   if (digits(state.phone).length < 9){ goTo(LAST, 'fPhone'); setMsg('msg err', 'رقم الواتساب مش كامل — اكتبه بالكود زي 01xxxxxxxxx.', false); return; }
-  var url = waUrl();
-  var w = window.open(url, '_blank');
-  peekBody.textContent = buildMessage();
-  var att = [];
-  if (state.designImg) att.push('صورة الديزاين');
-  if (state.colorImg) att.push('صورة اللون');
-  var tail = att.length ? ' ولا تنسى ترفق في نفس المحادثة: ' + att.join(' و') + '.' : '';
-  if (w) setMsg('msg', 'فتحنا واتساب والرسالة جاهزة — دوس إرسال هناك.' + tail, false);
-  else setMsg('msg', 'المتصفح منع الفتح التلقائي. <a href="' + esc(url) + '" target="_blank" rel="noopener">دوس هنا لفتح واتساب</a>.' + esc(tail), true);
+  if (!TafselaSubmit.enabled){ openWhatsApp(false); return; }
+  setBusy(true);
+  setMsg('msg', 'بنحفظ طلبك… استنى ثواني.', false);
+  TafselaSubmit.save(orderPayload()).then(function(){
+    orderId = null;
+    setBusy(false);
+    openWhatsApp(true);
+  }).catch(function(){
+    setBusy(false);
+    setMsg('msg err', 'ماقدرناش نسجل طلبك، ومافتحناش واتساب. اتأكد من النت وجرب تاني. <button type="button" class="btn ghost" data-retry="1">جرب تاني</button>', true);
+  });
 }
+function openWhatsApp(saved){
+  {
+    var url = waUrl();
+    var w = window.open(url, '_blank');
+    peekBody.textContent = buildMessage();
+    var att = [];
+    if (state.designImg) att.push('صورة الديزاين');
+    if (state.colorImg) att.push('صورة اللون');
+    var tail = att.length ? ' ولا تنسى ترفق في نفس المحادثة: ' + att.join(' و') + '.' : '';
+    var lead = saved ? 'طلبك اتسجل عندنا. ' : '';
+    if (w) setMsg('msg', lead + 'فتحنا واتساب والرسالة جاهزة — دوس إرسال هناك.' + tail, false);
+    else setMsg('msg', lead + 'المتصفح منع الفتح التلقائي. <a href="' + esc(url) + '" target="_blank" rel="noopener">دوس هنا لفتح واتساب</a>.' + esc(tail), true);
+  }
+}
+document.addEventListener('click', function(e){
+  if (e.target && e.target.closest && e.target.closest('[data-retry]')) send();
+});
 document.getElementById('sendBtn').addEventListener('click', send);
 
 /* ---------- start ---------- */
