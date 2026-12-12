@@ -162,3 +162,13 @@ main{position:relative;z-index:1;}
 /* hero headline: official tagline is longer, keep it readable at 390 */
 .hero h1{font-size:27px;line-height:1.5;}
 @media (min-width:900px){.hero h1{font-size:40px;line-height:1.35;}}
+
+/* hero photo: feathered edges so it melts into the page instead of a hard frame */
+.shot{background:transparent;outline:0;border-radius:0;overflow:visible;}
+.shot .track{
+  border-radius:0;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 17%,#000 88%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 17%,#000 88%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
