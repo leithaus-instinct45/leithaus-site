@@ -28,3 +28,13 @@
 .band.b-bot{bottom:0;background-image:url(band-bot.png);animation-direction:reverse;-webkit-mask-image:linear-gradient(transparent,#000 80%);mask-image:linear-gradient(transparent,#000 80%);}
 @keyframes drift{from{background-position-x:0}to{background-position-x:1714px}}
 @media (prefers-reduced-motion:reduce){.band{animation:none!important}}
+
+/* footer — social icons + credit (shared by every visible page) */
+.social{display:flex;justify-content:center;align-items:center;gap:14px;margin:0 0 14px;}
+.social a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);color:var(--muted);text-decoration:none;}
+.social a:hover{color:var(--fg);background:var(--card);}
+.social a:focus-visible{outline:3px solid var(--lav);outline-offset:3px;}
+.social svg{width:19px;height:19px;display:block;fill:currentColor;}
+.credit{font-size:12.5px;color:var(--faint);line-height:1.7;margin:0 0 8px;}
+.credit a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;}
+.credit a:hover{color:var(--fg);}
