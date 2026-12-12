@@ -222,7 +222,8 @@ function productBody(){
     return '<button class="ph'+(on?' on':'')+'" type="button" data-pick="product" data-v="'+esc(p.name)+'" aria-pressed="'+on+'">'
       + '<span class="frame'+(p.img?'':' empty')+'">'+media
       + '<span class="check">✓</span></span>'
-      + '<span class="cap">'+esc(p.name)+'</span></button>';
+      + '<span class="cap">'+esc(p.name)+'</span>'
+      + '<span class="pdesc">'+esc(p.desc)+'</span></button>';
   }).join('') + '</div>';
   h += '<p class="mini">كل القطع دي من شغل تفصيلة الفعلي. اختار اللي قريبة من اللي دفعتك محتاجاها، ولو مش موجودة اختار «حاجة تانية».</p>';
   return h;

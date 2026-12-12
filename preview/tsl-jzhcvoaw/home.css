@@ -112,8 +112,6 @@ section.s{padding:44px 0;}
 
 section.s,#main [id]{scroll-margin-top:80px;}
 #main{scroll-margin-top:80px;}
-/* content sits above the fixed calligraphy band (same as order.css .wrap) */
-main{position:relative;z-index:1;}
 .review{scroll-margin-top:80px;}
 .track{overscroll-behavior-x:contain;}
 .shot .badge{position:absolute;bottom:14px;inset-inline-start:14px;font-size:13px;font-weight:800;background:rgba(var(--bg-rgb),.85);border:1px solid var(--line);border-radius:999px;padding:4px 12px;}
