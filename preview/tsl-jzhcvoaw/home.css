@@ -102,10 +102,10 @@ section.s{padding:44px 0;}
 .after-cards{margin-top:26px;display:flex;justify-content:center;}
 .belong{text-align:center;}
 .belong .wrap{max-width:760px;}
-.belong h2{margin-top:0;font-size:38px;line-height:1.3;text-wrap:balance;}
+.belong h2{margin-top:0;font-size:38px;font-weight:700;line-height:1.3;text-wrap:balance;}
 .belong .sub{margin:14px auto 0;font-size:17px;max-width:52ch;}
 .thread{display:block;width:120px;height:3px;border-radius:3px;background:var(--coral);margin:26px auto 0;}
-@media (min-width:900px){.belong h2{font-size:58px;}.belong .sub{font-size:19px;}}
+@media (min-width:900px){.belong h2{font-size:58px;font-weight:700;}.belong .sub{font-size:19px;}}
 
 /* desktop: no scroll-snap, no angle hint chip (arrows + dots stay) */
 @media (min-width:900px){.track{scroll-snap-type:none;}.track img{scroll-snap-stop:normal;}.tag{display:none;}}
