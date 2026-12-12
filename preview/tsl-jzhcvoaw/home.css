@@ -77,6 +77,9 @@ section.s{padding:44px 0;}
 .info p{font-size:15px;color:var(--muted);flex:1;}
 .info .btn{margin-top:auto;align-self:flex-start;}
 
+/* content sits above the fixed calligraphy band (same as order.css .wrap) */
+main{position:relative;z-index:1;}
+
 /* how */
 .steps{margin-top:22px;display:grid;gap:12px;counter-reset:s;list-style:none;}
 .steps li{display:flex;gap:14px;align-items:flex-start;border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:16px;}

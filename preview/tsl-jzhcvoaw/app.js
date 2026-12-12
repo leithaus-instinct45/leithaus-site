@@ -223,9 +223,9 @@ function productBody(){
       + '<span class="frame'+(p.img?'':' empty')+'">'+media
       + '<span class="check">✓</span></span>'
       + '<span class="cap">'+esc(p.name)+'</span>'
-      + '<span class="pdesc">'+esc(p.desc)+'</span></button>';
+      + '</button>';
   }).join('') + '</div>';
-  h += '<p class="mini">كل القطع دي من شغل تفصيلة الفعلي. اختار اللي قريبة من اللي دفعتك محتاجاها، ولو مش موجودة اختار «حاجة تانية».</p>';
+  h += '<p class="mini">كل القطع دي من شغل تفصيلة الفعلي. اختار اللي قريبة من اللي دفعتك محتاجاها، ولو مش موجودة كلمنا وإحنا نرشح لك.</p>';
   return h;
 }
 function fabricBody(){
@@ -824,8 +824,8 @@ function preselectFromQuery(){
   if (!qp) return;
   var q = qp.trim();
   for (var j=0;j<PRODUCTS.length;j++){ if (PRODUCTS[j].name === q){ state.product = PRODUCTS[j].name; return; } }
-  var keys = [['بيسبول','بيسبول جاكت كحلي'], ['هودي أخضر','هودي أخضر'], ['هودي أبيض','هودي أبيض'],
-              ['هودي','هودي أخضر'], ['سويت','سويت كحلي'], ['تيشرت','حاجة تانية']];
+  var keys = [['بيسبول','جاكيت بيسبول'], ['جاكيت','جاكيت بيسبول'],
+              ['هودي','هودي'], ['سويت','سويت شيرت']];
   for (var i=0;i<keys.length;i++){
     if (q.indexOf(keys[i][0]) > -1){
       for (var k=0;k<PRODUCTS.length;k++){ if (PRODUCTS[k].name.indexOf(keys[i][1]) === 0){ state.product = PRODUCTS[k].name; return; } }
