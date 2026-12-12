@@ -23,14 +23,14 @@
 .theme-toggle:focus-visible{outline:3px solid var(--lav);outline-offset:3px;}
 
 /* calligraphy band — shared by every page (moved from order.css, same values) */
-/* softer, longer fade so the pattern melts into the page instead of ending on a hard edge */
-.band{position:fixed;left:0;right:0;height:300px;z-index:0;pointer-events:none;background-repeat:repeat-x;background-size:auto 150px;opacity:.14;animation:drift 190s linear infinite;}
+/* the pattern fades to zero exactly at the tile's own cut edge, so no hard strip line shows */
+.band{position:fixed;left:0;right:0;height:150px;z-index:0;pointer-events:none;background-repeat:repeat-x;background-size:auto 150px;opacity:.14;animation:drift 190s linear infinite;}
 .band.b-top{top:0;background-image:url(band-top.png);background-position:top center;
-  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,1) 0%,rgba(0,0,0,1) 21%,rgba(0,0,0,.9) 31%,rgba(0,0,0,.62) 47%,rgba(0,0,0,.34) 63%,rgba(0,0,0,.14) 77%,rgba(0,0,0,.04) 89%,rgba(0,0,0,0) 99%);
-  mask-image:linear-gradient(to bottom,rgba(0,0,0,1) 0%,rgba(0,0,0,1) 21%,rgba(0,0,0,.9) 31%,rgba(0,0,0,.62) 47%,rgba(0,0,0,.34) 63%,rgba(0,0,0,.14) 77%,rgba(0,0,0,.04) 89%,rgba(0,0,0,0) 99%);}
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,1) 0%,rgba(0,0,0,.9) 10%,rgba(0,0,0,.72) 22%,rgba(0,0,0,.52) 34%,rgba(0,0,0,.34) 46%,rgba(0,0,0,.19) 58%,rgba(0,0,0,.09) 70%,rgba(0,0,0,.03) 82%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,1) 0%,rgba(0,0,0,.9) 10%,rgba(0,0,0,.72) 22%,rgba(0,0,0,.52) 34%,rgba(0,0,0,.34) 46%,rgba(0,0,0,.19) 58%,rgba(0,0,0,.09) 70%,rgba(0,0,0,.03) 82%,rgba(0,0,0,0) 100%);}
 .band.b-bot{bottom:0;background-image:url(band-bot.png);background-position:bottom center;animation-direction:reverse;
-  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,1) 0%,rgba(0,0,0,.9) 10%,rgba(0,0,0,.62) 26%,rgba(0,0,0,.34) 42%,rgba(0,0,0,.14) 56%,rgba(0,0,0,.04) 68%,rgba(0,0,0,0) 78%);
-  mask-image:linear-gradient(to top,rgba(0,0,0,1) 0%,rgba(0,0,0,.9) 10%,rgba(0,0,0,.62) 26%,rgba(0,0,0,.34) 42%,rgba(0,0,0,.14) 56%,rgba(0,0,0,.04) 68%,rgba(0,0,0,0) 78%);}
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,1) 0%,rgba(0,0,0,.9) 10%,rgba(0,0,0,.72) 22%,rgba(0,0,0,.52) 34%,rgba(0,0,0,.34) 46%,rgba(0,0,0,.19) 58%,rgba(0,0,0,.09) 70%,rgba(0,0,0,.03) 82%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to top,rgba(0,0,0,1) 0%,rgba(0,0,0,.9) 10%,rgba(0,0,0,.72) 22%,rgba(0,0,0,.52) 34%,rgba(0,0,0,.34) 46%,rgba(0,0,0,.19) 58%,rgba(0,0,0,.09) 70%,rgba(0,0,0,.03) 82%,rgba(0,0,0,0) 100%);}
 @keyframes drift{from{background-position-x:0}to{background-position-x:1714px}}
 @media (prefers-reduced-motion:reduce){.band{animation:none!important}}
 
