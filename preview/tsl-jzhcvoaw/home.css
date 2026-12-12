@@ -75,7 +75,7 @@ section.s{padding:44px 0;}
 .info{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1;}
 .info h3{font-size:18px;font-weight:800;line-height:1.35;}
 .info p{font-size:15px;color:var(--muted);flex:1;}
-.info .btn{margin-top:8px;align-self:flex-start;}
+.info .btn{margin-top:auto;align-self:flex-start;}
 
 /* how */
 .steps{margin-top:22px;display:grid;gap:12px;counter-reset:s;list-style:none;}

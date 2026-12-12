@@ -813,5 +813,17 @@ document.getElementById('sendBtn').addEventListener('click', send);
 /* ---------- start ---------- */
 var restored = load();
 openStep = restored ? firstIncomplete() : 0;
+preselectFromQuery();
 render();
+
+function preselectFromQuery(){
+  var qp = '';
+  try { qp = new URLSearchParams(location.search).get('p') || ''; } catch (e) { qp = ''; }
+  if (!qp) return;
+  var map = [['بيسبول','جاكيت بيسبول'], ['هودي','هودي'], ['تيشرت','تيشرت']];
+  var target = null;
+  for (var i=0;i<map.length;i++){ if (qp.indexOf(map[i][0]) > -1) { target = map[i][1]; break; } }
+  if (!target) return;
+  for (var j=0;j<PRODUCTS.length;j++){ if (PRODUCTS[j].name === target){ state.product = target; return; } }
+}
 })();
