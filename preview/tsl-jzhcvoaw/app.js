@@ -216,14 +216,16 @@ function prevSubText(){
 function productBody(){
   var h = '<div class="prod-row">' + PRODUCTS.map(function(p){
     var on = (state.product === p.name);
+    var media = p.img
+      ? '<img src="'+p.img.split('?')[0]+'" alt="'+esc(p.alt)+'" width="900" height="1350" loading="lazy" decoding="async">'
+      : '<span class="q" aria-hidden="true">؟</span>';
     return '<button class="ph'+(on?' on':'')+'" type="button" data-pick="product" data-v="'+esc(p.name)+'" aria-pressed="'+on+'">'
-      + '<span class="frame"><img src="'+p.img.split('?')[0]+'" alt="'+esc(p.alt)+'" width="800" height="600" loading="lazy" decoding="async">'
+      + '<span class="frame'+(p.img?'':' empty')+'">'+media
       + '<span class="check">✓</span></span>'
-      + (p.ref ? '<span class="pref">تصور مبدئي</span>' : '')
       + '<span class="cap">'+esc(p.name)+'</span>'
       + '<span class="pdesc">'+esc(p.desc)+'</span></button>';
   }).join('') + '</div>';
-  h += '<p class="mini">الهودي المطبوع في الصورة من شغل تفصيلة. الجاكيت والتيشرت صور مرجعية للشكل اللي مستهدفينه، مش شغل تفصيلة النهائي.</p>';
+  h += '<p class="mini">كل القطع دي من شغل تفصيلة الفعلي. اختار اللي قريبة من اللي دفعتك محتاجاها، ولو مش موجودة اختار «حاجة تانية».</p>';
   return h;
 }
 function fabricBody(){
@@ -820,10 +822,14 @@ function preselectFromQuery(){
   var qp = '';
   try { qp = new URLSearchParams(location.search).get('p') || ''; } catch (e) { qp = ''; }
   if (!qp) return;
-  var map = [['بيسبول','جاكيت بيسبول'], ['هودي','هودي'], ['تيشرت','تيشرت']];
-  var target = null;
-  for (var i=0;i<map.length;i++){ if (qp.indexOf(map[i][0]) > -1) { target = map[i][1]; break; } }
-  if (!target) return;
-  for (var j=0;j<PRODUCTS.length;j++){ if (PRODUCTS[j].name === target){ state.product = target; return; } }
+  var q = qp.trim();
+  for (var j=0;j<PRODUCTS.length;j++){ if (PRODUCTS[j].name === q){ state.product = PRODUCTS[j].name; return; } }
+  var keys = [['بيسبول','بيسبول جاكت كحلي'], ['هودي أخضر','هودي أخضر'], ['هودي أبيض','هودي أبيض'],
+              ['هودي','هودي أخضر'], ['سويت','سويت كحلي'], ['تيشرت','حاجة تانية']];
+  for (var i=0;i<keys.length;i++){
+    if (q.indexOf(keys[i][0]) > -1){
+      for (var k=0;k<PRODUCTS.length;k++){ if (PRODUCTS[k].name.indexOf(keys[i][1]) === 0){ state.product = PRODUCTS[k].name; return; } }
+    }
+  }
 }
 })();
