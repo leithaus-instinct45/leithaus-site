@@ -163,3 +163,19 @@ section.s,#main [id]{scroll-margin-top:80px;}
 /* hero headline: official tagline is longer, keep it readable at 390 */
 .hero h1{font-size:27px;line-height:1.5;}
 @media (min-width:900px){.hero h1{font-size:40px;line-height:1.35;}}
+
+/* customer stories */
+.tales-grid{margin-top:26px;display:grid;gap:16px;}
+.tales-side{display:grid;gap:16px;}
+@media (min-width:900px){.tales-grid{grid-template-columns:1.3fr .7fr;gap:20px;align-items:stretch;}.tales-side{grid-auto-rows:1fr;}}
+.tale{margin:0;padding:20px 18px 16px;border:1.5px solid var(--card-b);border-radius:24px;background:var(--card);display:flex;flex-direction:column;gap:14px;}
+.tale.big{padding:26px 24px 20px;border-color:var(--coral);background:var(--panel);justify-content:space-between;gap:18px;}
+.src{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--muted);background:rgba(var(--bg-rgb),.7);border:1px solid var(--line);border-radius:999px;padding:4px 11px;line-height:1.4;}
+.bubble{margin:0;background:rgba(var(--bg-rgb),.88);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:16px;line-height:1.85;font-weight:600;color:var(--fg);}
+.tale.big .bubble{font-size:19px;padding:18px 20px;}
+@media (min-width:900px){.tale.big .bubble{font-size:23px;line-height:1.8;}}
+.tfoot{display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
+.who{margin:0;font-size:13px;color:var(--faint);}
+.who .nm{border-bottom:1.5px dotted var(--line);padding-bottom:1px;}
+.tlink{font-size:13.5px;font-weight:700;color:var(--coral-text);text-decoration:none;}
+.tlink:hover{text-decoration:underline;text-underline-offset:3px;}
