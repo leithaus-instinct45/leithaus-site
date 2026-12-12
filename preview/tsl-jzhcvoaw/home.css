@@ -169,8 +169,7 @@ section.s,#main [id]{scroll-margin-top:80px;}
 .tales-side{display:grid;gap:16px;}
 @media (min-width:900px){.tales-grid{grid-template-columns:1.3fr .7fr;gap:20px;align-items:stretch;}.tales-side{grid-auto-rows:1fr;}}
 .tale{margin:0;padding:20px 18px 16px;border:1.5px solid var(--card-b);border-radius:24px;background:var(--card);display:flex;flex-direction:column;gap:14px;}
-.tale.big{padding:26px 24px 20px;border-color:var(--coral);background:var(--panel);justify-content:space-between;gap:18px;}
-.src{align-self:flex-start;font-size:12.5px;font-weight:700;color:var(--muted);background:rgba(var(--bg-rgb),.7);border:1px solid var(--line);border-radius:999px;padding:4px 11px;line-height:1.4;}
+.tale.big{padding:26px 24px 20px;border-color:var(--coral);background:var(--panel);justify-content:center;gap:18px;}
 .bubble{margin:0;background:rgba(var(--bg-rgb),.88);border:1px solid var(--line);border-radius:18px;padding:14px 16px;font-size:16px;line-height:1.85;font-weight:600;color:var(--fg);}
 .tale.big .bubble{font-size:19px;padding:18px 20px;}
 @media (min-width:900px){.tale.big .bubble{font-size:23px;line-height:1.8;}}
