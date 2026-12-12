@@ -25,6 +25,10 @@
     });
 
     var rtl = getComputedStyle(track).direction === "rtl";
+    var settle = 0, touched = false;
+    ["pointerdown", "touchstart", "wheel"].forEach(function (ev) {
+      track.addEventListener(ev, function () { touched = true; }, { passive: true });
+    });
 
     function go(i) {
       i = Math.max(0, Math.min(imgs.length - 1, i));
@@ -32,8 +36,17 @@
       var max = track.scrollWidth - track.clientWidth;
       var target = step * i;
       target = rtl ? Math.max(-max, Math.min(0, target)) : Math.max(0, Math.min(max, target));
+      touched = false;
+      clearTimeout(settle);
       if (reduce || !track.scrollTo) track.scrollLeft = target;
-      else track.scrollTo({ left: target, behavior: "smooth" });
+      else {
+        track.scrollTo({ left: target, behavior: "smooth" });
+        settle = setTimeout(function () {
+          settle = 0;
+          if (!touched && Math.abs(track.scrollLeft - target) > 2) track.scrollLeft = target;
+          cur = nearest(); paint();
+        }, 700);
+      }
       cur = i;
       paint();
     }
@@ -64,7 +77,7 @@
 
     if (prev) prev.addEventListener("click", function () { go(cur - 1); });
     if (next) next.addEventListener("click", function () { go(cur + 1); });
-    track.addEventListener("scroll", function () { window.requestAnimationFrame(function () { cur = nearest(); paint(); }); }, { passive: true });
+    track.addEventListener("scroll", function () { window.requestAnimationFrame(function () { if (settle) return; cur = nearest(); paint(); }); }, { passive: true });
     track.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") { go(cur + 1); e.preventDefault(); }   /* RTL: left = next */
       if (e.key === "ArrowRight") { go(cur - 1); e.preventDefault(); }
