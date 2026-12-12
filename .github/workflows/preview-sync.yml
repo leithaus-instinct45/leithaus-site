@@ -7,8 +7,11 @@ name: Preview sync (tsl-jzhcvoaw)
 # Server-side files (apps-script/, *.gs) are never published.
 
 on:
-  schedule:
-    - cron: '*/5 * * * *'
+  # Cron disabled 2026-12-12: the 5-minute schedule rsync-overwrote hand-made
+  # preview edits (favicons, band, footer) on every run. Manual and
+  # repository_dispatch still work. To re-enable, uncomment the two lines below.
+  # schedule:
+  #   - cron: '*/5 * * * *'
   workflow_dispatch:
   repository_dispatch:
     types: [preview-sync]
