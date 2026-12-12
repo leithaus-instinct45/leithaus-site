@@ -822,7 +822,7 @@ function preselectFromQuery(){
   if (!qp) return;
   var q = qp.trim();
   for (var j=0;j<PRODUCTS.length;j++){ if (PRODUCTS[j].name === q){ state.product = PRODUCTS[j].name; return; } }
-  var keys = [['بيسبول','جاكيت بيسبول'], ['جاكيت','جاكيت بيسبول'], ['هودي','هودي'], ['تيشرت','تيشرت']];
+  var keys = [['بيسبول','جاكيت بيسبول'], ['جاكيت','جاكيت بيسبول'], ['هودي','هودي'], ['سويت','سويت شيرت'], ['تيشرت','سويت شيرت']];
   for (var i=0;i<keys.length;i++){
     if (q.indexOf(keys[i][0]) > -1){
       for (var k=0;k<PRODUCTS.length;k++){ if (PRODUCTS[k].name.indexOf(keys[i][1]) === 0){ state.product = PRODUCTS[k].name; return; } }

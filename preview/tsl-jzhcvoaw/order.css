@@ -292,5 +292,5 @@ footer a{color:var(--muted);}
 .ph .frame{aspect-ratio:3/4;}
 .ph .frame.empty{display:flex;align-items:center;justify-content:center;background:rgba(255,131,125,.12);}
 .ph .frame.empty .q{font-size:46px;font-weight:800;color:var(--coral-text);opacity:.55;line-height:1;}
-.ph .cap{padding:12px 13px 16px;font-size:16px;font-weight:800;line-height:1.45;}
+.ph .cap{padding:13px 14px 18px;font-size:16px;font-weight:800;line-height:1.5;}
 .ph .pdesc{padding:5px 13px 14px;font-size:13px;line-height:1.6;}
